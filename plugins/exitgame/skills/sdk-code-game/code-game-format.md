@@ -57,10 +57,10 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
 
 ```json
 {
-  "title": { "de": "Der Gegentrank", "en": "The antidote" },
+  "title": { "de": "Das Leuchtturm-Rätsel", "en": "The lighthouse puzzle" },
   "description": {
-    "de": "Mische das Gegenmittel, bevor die Zeit abläuft.",
-    "en": "Mix the antidote before time runs out."
+    "de": "Bring das Licht wieder an, bevor das Schiff kommt.",
+    "en": "Turn the light back on before the ship arrives."
   },
   "subject": "math",
   "topics": ["fractions"],
