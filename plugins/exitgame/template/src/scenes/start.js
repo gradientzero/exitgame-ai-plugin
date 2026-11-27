@@ -1,0 +1,27 @@
+/** Scene "start": one answer puzzle. Texts come from texts/<lang>.json, numbers from content.json. */
+export async function startScene(game, root) {
+  const { maxTries } = game.context.content ?? { maxTries: 5 };
+  const state = (await game.loadState()) ?? { tries: 0 };
+  root.innerHTML = `<h1></h1><form><input autocomplete="off" /><button></button></form><p></p>`;
+  const [title, form, result] = [
+    root.querySelector('h1'),
+    root.querySelector('form'),
+    root.querySelector('p'),
+  ];
+  title.textContent = game.t('start.title');
+  form.querySelector('button').textContent = game.t('start.check');
+  await game.puzzle.start('door');
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (state.tries >= maxTries) return;
+    const attempt = await game.puzzle.attempt('door', form.querySelector('input').value);
+    if (attempt.correct) {
+      result.textContent = attempt.unlock?.text ?? '';
+      if (attempt.solved) await game.finish({ score: 1 });
+      return;
+    }
+    state.tries += 1;
+    await game.saveState(state);
+    result.textContent = `${game.t('start.wrong')} ${game.t('start.tries', { count: state.tries, max: maxTries })}`;
+  };
+}

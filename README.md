@@ -1,10 +1,62 @@
 # exitgame-ai-plugin
 
-Claude Code plugin and marketplace for building code games for the Exit-Game Editor with AI.
+A Claude Code plugin marketplace with one plugin, `exitgame`. The plugin helps you build code
+games for the [Exit-Game Editor](https://exitgames-editor.com): games made of your own HTML and
+JavaScript, uploaded as a zip. Claude writes the game from the template, checks it with the game
+doctor, lets you play it in a local preview, and uploads it to the platform.
 
-Status: empty. Set-up is tracked in EGM-369 (exitgame-editor repo).
+German how-to for the content team: [docs/anleitung.md](docs/anleitung.md).
 
-Planned:
-- `skills/sdk-*`: game SDK, package format, doctor and preview (owned by gradientzero)
-- content skills (owned by the content team), with CODEOWNERS
-- CI: validate the plugin, check a sample game with the current doctor
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add gradientzero/exitgame-ai-plugin
+/plugin install exitgame@exitgame-ai
+```
+
+The repository is private: you need read access on GitHub and a stored git credential
+(`gh auth login`, then `gh auth setup-git`). Update with `/plugin marketplace update exitgame-ai`.
+
+## What is inside
+
+| Path | Owner | Content |
+| --- | --- | --- |
+| `.claude-plugin/marketplace.json` | gradientzero | the marketplace `exitgame-ai` |
+| `plugins/exitgame/skills/sdk-code-game/` | gradientzero | skill: package format, game SDK, doctor, preview |
+| `plugins/exitgame/skills/sdk-upload/` | gradientzero | skill: upload and publish through the MCP server |
+| `plugins/exitgame/template/` | gradientzero | a small game that passes every check (copied from the editor) |
+| `plugins/exitgame/tools/` | gradientzero | `doctor.mjs` and `preview.mjs` (built in the editor repo) |
+| `plugins/exitgame/.mcp.json` | gradientzero | the platform's MCP server |
+| `plugins/exitgame/content-skills/` | content team | content skills |
+
+## What the plugin runs, sends and fetches
+
+- `tools/doctor.mjs` reads a game folder or zip on your computer and prints findings. No network.
+- `tools/preview.mjs` serves a game folder on `127.0.0.1` (only your computer can open it). No
+  outside network. With `--state <file>` it writes the saved game state to that file.
+- The MCP server `exit-games` is `https://exitgames-editor.com/mcp`. It reads and changes games
+  in your Exit-Game Editor account. Until sign-in with OAuth is ready, it uses a key from
+  **Settings → Profile → Keys for your AI tools**, stored in the plugin option `api_key`
+  (secure credential store) and sent as `Authorization: Bearer <key>`. Leave the key empty if you
+  do not upload: everything else works without an account.
+- An upload sends the game zip to the one-time upload link of the platform, with the header
+  `X-Game-Doctor: <version>`.
+
+The bundled `doctor.mjs` and `preview.mjs` are minified builds of `packages/game-doctor` in the
+editor repo (`tools/SOURCE.txt` names the commit).
+
+## Maintain
+
+- `scripts/sync-from-editor.sh <editor-checkout>`: copy doctor, preview, template and format docs
+  from a local editor checkout.
+- `scripts/smoke-preview.sh`: start the preview on the template and check it answers.
+- `scripts/build-skill-pack.sh`: build `dist/exitgame-skill-pack-<version>.zip`, the skill
+  without MCP for claude.ai and other AI tools (EGM-389). CI uploads it as an artifact.
+- Release: [docs/release.md](docs/release.md).
+
+CI (`.github/workflows/ci.yml`) validates the marketplace and plugin, runs the doctor on the
+template, smoke-tests the preview and builds the skill pack. It does not need the editor repo.
+
+License: see [LICENSE](LICENSE) (to be decided).

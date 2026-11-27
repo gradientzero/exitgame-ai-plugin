@@ -1,0 +1,17 @@
+# Review rules. Requires "Require review from Code Owners" in the branch protection of main.
+#
+# Technical parts: gradientzero.
+# TODO(Dominic): confirm the team. gradient0-developers is the org's developer team today.
+*                           @gradientzero/gradient0-developers
+/.github/                   @gradientzero/gradient0-developers
+/scripts/                   @gradientzero/gradient0-developers
+/plugins/exitgame/skills/   @gradientzero/gradient0-developers
+/plugins/exitgame/tools/    @gradientzero/gradient0-developers
+/plugins/exitgame/template/ @gradientzero/gradient0-developers
+/plugins/exitgame/.mcp.json @gradientzero/gradient0-developers
+/plugins/exitgame/.claude-plugin/ @gradientzero/gradient0-developers
+
+# Content skills: the content team (Daniel's team). No owner yet, so no required review.
+# TODO: add their GitHub team or handles behind these paths.
+/plugins/exitgame/content-skills/
+/docs/anleitung.md

@@ -1,0 +1,14 @@
+{
+  "name": "exitgame-ai",
+  "description": "Build code games for the Exit-Game Editor with AI",
+  "owner": {
+    "name": "gradientzero"
+  },
+  "plugins": [
+    {
+      "name": "exitgame",
+      "source": "./plugins/exitgame",
+      "description": "Make, check, preview and upload code games for the Exit-Game Editor"
+    }
+  ]
+}

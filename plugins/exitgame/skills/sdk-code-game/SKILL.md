@@ -1,0 +1,65 @@
+---
+name: sdk-code-game
+description: Make or change a code game for the Exit-Game Editor (a game of your own HTML/JS, uploaded as a zip), check it with the game doctor and play it in the local preview. Use when the user asks to build, change, fix, check or preview an exit game, escape room or code game for the Exit-Game Editor.
+---
+
+# Make a code game
+
+A code game is a folder of static files (HTML, JS, CSS, media) plus a few JSON files. The
+platform runs it in a sandboxed frame and talks to it through the game SDK. You need Node 22 or
+newer. You do not need an account until you upload.
+
+Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
+
+- `${CLAUDE_PLUGIN_ROOT}/skills/sdk-code-game/code-game-format.md`: the package format (folder,
+  `manifest.json`, `meta.json`, texts, `content.json`, `puzzles.json`, limits, offline rule).
+  Read it before you write a file.
+- `${CLAUDE_PLUGIN_ROOT}/skills/sdk-code-game/game-sdk.md`: the game SDK API (`connect`, `t`,
+  `saveState`, `puzzle.attempt`, hints, `finish`). It is written for code scenes; in a code game
+  the texts come from `texts/<lang>.json`, and `scene.goto` and variables are for code scenes only.
+- `${CLAUDE_PLUGIN_ROOT}/template/`: a small game that passes every check. Start from it.
+- `${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs`: the game doctor.
+- `${CLAUDE_PLUGIN_ROOT}/tools/preview.mjs`: the local preview.
+
+## Steps
+
+1. **Start.** New game: copy the template into a new folder (`cp -R
+   "${CLAUDE_PLUGIN_ROOT}/template" <game-folder>`). Existing game: work in its folder, read its
+   `GAME.md` and `AGENTS.md` first.
+2. **Plan** in a few lines: scenes, the puzzle in each scene, its answer, how the player gets to
+   the end. Write the plan into `GAME.md`.
+3. **Write the game.** Keep the house rules of the format: player texts only in
+   `texts/<lang>.json`, teacher values in `content.json`, answers only in `puzzles.json`, code in
+   `src/` (one file per scene), media in `assets/` loaded with `game.asset(path)`. No files from
+   other sites.
+4. **Check** with the game doctor. It checks the same way the upload does:
+
+   ```bash
+   node "${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs" <game-folder>
+   ```
+
+   The first line names the doctor version (for example `game-doctor 1.0.0`); `--json` gives
+   `{ version, ok, findings }`. The doctor knows the package format of that version. Fix every
+   `error` (the upload refuses the package) and every `warning` (a platform feature does not
+   work). Fix `tip`s when cheap. Run it again until it says `ready to upload`.
+5. **Preview** on your computer, without an account and without a connection:
+
+   ```bash
+   node "${CLAUDE_PLUGIN_ROOT}/tools/preview.mjs" <game-folder> --port 0
+   ```
+
+   It runs the doctor, then prints the URL (only your computer can open it). Answers are checked
+   against `puzzles.json` like on the platform. Puzzle attempts, events and the finish show in
+   the terminal. `GET /__preview/status` gives the puzzle states; `finished: true` means the
+   game can be won. Restart the preview after you change `puzzles.json`, texts or `content.json`.
+6. **Upload** when the doctor has no errors. With the plugin's MCP server: use the skill
+   `sdk-upload`. Without it: zip the folder contents (files at the zip root) and upload the zip
+   on the game's page on the platform.
+
+## Rules
+
+- Never write a plain answer into a served file (HTML, JS, CSS, JSON, TXT, SVG). Only
+  `puzzles.json` holds answers.
+- The game must work offline after it loaded: load media with `game.asset(path)`.
+- Talk to the platform only through the SDK (`/vendor/game-sdk/game-sdk.js`).
+- Make it work with touch and mouse: buttons at least 48 px, no hover-only controls.

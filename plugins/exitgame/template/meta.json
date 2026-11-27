@@ -1,0 +1,15 @@
+{
+  "title": { "de": "Mein Spiel", "en": "My game" },
+  "description": {
+    "de": "Ein kurzes Rätsel zum Ausprobieren.",
+    "en": "A short puzzle to try things out."
+  },
+  "subject": "math",
+  "topics": ["logic"],
+  "grades": ["5-6"],
+  "playTime": 15,
+  "players": "team",
+  "gameType": "escape-room",
+  "tags": [],
+  "authors": []
+}
