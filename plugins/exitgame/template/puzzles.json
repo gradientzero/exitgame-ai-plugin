@@ -1,0 +1,13 @@
+[
+  {
+    "id": "door",
+    "name": "Door",
+    "sceneId": "start",
+    "solution": {
+      "kind": "answer",
+      "inputs": [{ "match": { "type": "text", "answers": ["secret"], "normalize": "loose" } }]
+    },
+    "hints": [{ "id": "h1", "text": "Look at the title.", "afterSeconds": 60 }],
+    "unlock": { "text": "The door opens." }
+  }
+]

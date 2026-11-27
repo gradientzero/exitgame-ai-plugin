@@ -1,0 +1,6 @@
+# Game map
+
+- Scenes: `start` (`src/scenes/start.js`): one answer puzzle `door`.
+- Start: `index.html` loads `src/main.js`, which connects to the SDK and opens the scene.
+- Special mechanics: at most `content.json` → `maxTries` wrong tries.
+- Test: `node doctor.mjs .`, then upload and play the preview.

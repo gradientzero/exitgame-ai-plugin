@@ -1,0 +1,8 @@
+{
+  "start": {
+    "title": "Mein Spiel",
+    "check": "Prüfen",
+    "wrong": "Noch nicht.",
+    "tries": "Versuche: {count} von {max}"
+  }
+}

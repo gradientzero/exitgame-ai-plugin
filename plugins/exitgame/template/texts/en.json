@@ -1,0 +1,8 @@
+{
+  "start": {
+    "title": "My game",
+    "check": "Check",
+    "wrong": "Not yet.",
+    "tries": "Tries: {count} of {max}"
+  }
+}

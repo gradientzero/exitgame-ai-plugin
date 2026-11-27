@@ -1,0 +1,191 @@
+# Code game: package format
+
+A code game is a whole game made of your own HTML/JS, not of blocks. You upload it as a **zip of one static folder**. The platform checks it, stores it as a new version and shows a report. Machine-readable rules: `/vendor/game-sdk/manifest.schema.json` (JSON schema of every package file, plus `standardLists`). Check a package before you upload it with the game doctor (below).
+
+This page describes **format 2** (`"format": 2`). Format 1 packages still work exactly as before; the doctor gives them a tip to move (see "Format 1" at the end). A starting template is in the plugin (and `packages/game-doctor/template/` in the platform repo): copy it and change it.
+
+## Folder
+
+Every game has the same shape, so a person or an AI agent finds things fast: a text change touches only `texts/`, a number change only `content.json`.
+
+| Path                | Content                                                                                                                          |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `manifest.json`     | the technical part: format, languages, SDK version, scenes and more (below). Required.                                           |
+| `meta.json`         | catalog data: title, description, subject, grades, play time and more (below). Optional; the doctor warns for missing fields.    |
+| `texts/<lang>.json` | every text a player sees, one file per language in `languages`. Keys may nest; the game reads them with `game.t('intro.title')`. |
+| `content.json`      | numbers, data and settings a teacher may change. Optional. The game reads it as `game.context.content`.                          |
+| `puzzles.json`      | your puzzles with their plain answers. Required (may be `[]`). **Never served to players.**                                      |
+| `index.html`        | start page (or the file in `entry`).                                                                                             |
+| `src/`              | your code; one file per scene: `src/scenes/<sceneId>.js`.                                                                        |
+| `assets/`           | pictures, sounds, films, fonts.                                                                                                  |
+| `AGENTS.md`         | a few lines of house rules for AI agents, and "Read GAME.md first". Never served.                                                |
+| `CLAUDE.md`         | only the line `@AGENTS.md` (Claude Code imports it). A copy, not a link: the upload refuses links. Never served.                 |
+| `GAME.md`           | a short map: scenes, where the logic lives, special mechanics, how to test. Never served.                                        |
+
+The files sit at the zip root, not in a sub-folder. `.md` files stay in the source and are never served to players. A missing `AGENTS.md`, `CLAUDE.md` or `GAME.md`, or code and media outside `src/` and `assets/`, is a tip, not an error.
+
+## manifest.json
+
+```json
+{
+  "format": 2,
+  "languages": ["de", "en"],
+  "sdk": [1],
+  "entry": "index.html",
+  "version": "1.2",
+  "poster": "assets/poster.webp",
+  "aspect": "4:3",
+  "scenes": [{ "id": "lab", "name": "Labor" }],
+  "parameters": {
+    "rounds": { "type": "number", "default": 3, "min": 1, "max": 5, "label": "Rounds" }
+  }
+}
+```
+
+- `format`: `2`.
+- `languages`: two-letter codes (`de`, `en`, …). The first one is the original language.
+- `sdk`: the game SDK API versions your game speaks. Today `[1]`.
+- `entry`: start page. Default `index.html`.
+- `version`: your own label. The game gets it as `game.context.gameVersion`, so it can migrate an old saved state.
+- `poster`: the picture on the game card and the start page.
+- `aspect`: `4:3` (default, iPad) or `16:9`.
+- `scenes`: names for puzzle `sceneId` and for the teacher's statistics.
+- `parameters`: values a teacher may change later. Same keys as widget settings (`label`, `description`, `min`, `max`, `step`, `integer`, `options`, `control`), plus `type` (`number`, `string`, `boolean`) and `default`. No editor form yet.
+- `title` is allowed here too (per language), but its place is `meta.json`.
+
+## meta.json
+
+```json
+{
+  "title": { "de": "Das Leuchtturm-Rätsel", "en": "The lighthouse puzzle" },
+  "description": {
+    "de": "Bring das Licht wieder an, bevor das Schiff kommt.",
+    "en": "Turn the light back on before the ship arrives."
+  },
+  "subject": "math",
+  "topics": ["fractions"],
+  "grades": ["7-8"],
+  "playTime": 30,
+  "players": "team",
+  "gameType": "escape-room",
+  "tags": ["chemistry", "lab"],
+  "authors": ["Class 7b"],
+  "licence": "CC BY 4.0"
+}
+```
+
+Every field is optional; the doctor warns when `title`, `description` (in the first language), `subject`, `grades` or `playTime` is missing, because the game then misses from the catalog filters.
+
+Standard lists (also in the schema as `standardLists`). A value outside them is fine (a tip only), but the platform takes only standard values into its catalog fields. Free words go into `tags`.
+
+- `subject`: `math`, `other`. `topics` of `math`: `arithmetic`, `fractions`, `percentages`, `geometry`, `measures`, `algebra`, `functions`, `stochastics`, `logic`.
+- `grades`: `1-2`, `3-4`, `5-6`, `7-8`, `9-10`, `11-13`.
+- `playTime` (minutes): `15`, `20`, `30`, `45`, `60`.
+- `players`: `solo`, `team`, `both`.
+- `gameType`: `escape-room`, `quiz`, `adventure`, `puzzle`, `simulation`.
+
+**The platform is the source of truth.** At publish, `meta.json` fills only the game fields that are empty on the platform: description, subject, topics, grades, play time. The title is never empty (you give one at create time), so the first publish replaces it with the package title (first language, at most 50 characters); later publishes keep the platform title. When a later upload differs from a value set on the platform, the report says "the platform keeps X". The export (download) and the MCP tool `get_game` give you `meta.json` with the current platform values: write it into your folder before you change the game.
+
+## texts/&lt;lang&gt;.json
+
+```json
+{ "intro": { "title": "Das Labor", "start": "Los geht's" }, "wrong": "Noch nicht." }
+```
+
+Keys: at most 64 letters, digits, `_` and `-` per level (no dots inside a key); nest objects for groups. The game reads `game.t('intro.title')` and `game.t('wrong')`. `{name}` placeholders are filled from `game.t(key, { name })`. Every text a player sees belongs here, so the platform can translate it.
+
+## content.json
+
+```json
+{ "rounds": 3, "targetSum": 120, "items": ["jar", "flask"] }
+```
+
+One JSON object. The game gets it as `game.context.content` (no fetch needed). Later, teachers will change these values on the platform. An answer never goes here: it is served like every other file.
+
+## puzzles.json
+
+```json
+[
+  {
+    "id": "safe",
+    "name": "Safe",
+    "sceneId": "lab",
+    "solution": {
+      "kind": "answer",
+      "inputs": [{ "match": { "type": "number", "answers": [42], "tolerance": 0 } }]
+    },
+    "hints": [{ "id": "h1", "text": "Count the jars.", "afterSeconds": 60 }],
+    "wrongFeedback": "Not yet.",
+    "unlock": { "text": "The door opens." }
+  },
+  { "id": "scale", "name": "Scale", "solution": { "kind": "manual" } }
+]
+```
+
+- `id`: letters, digits, `_`, `-`. Unique.
+- `solution`: `answer` (the platform checks what your code passes to `game.puzzle.attempt`) or `manual` (your code decides and calls `game.puzzle.report`).
+  - text match: `{ "type": "text", "answers": ["..."], "normalize": "loose" | "exact" }`
+  - number match: `{ "type": "number", "answers": [42], "tolerance": 0 }`
+  - one `inputs` entry per value the player gives (`attempt` with an array).
+- `hints`: optional ladder. `afterSeconds`, `afterWrongAttempts`, `autoShow` as in block games.
+- `unlock`: optional content your code gets back from a right `attempt`. It is stored encrypted with the answer, so the right answer is the only key. Only for exact answers (text, or number with `tolerance: 0`).
+
+Never write a plain answer into a served file (HTML, JS, CSS, JSON, TXT, VTT, SVG; `.md` files are not served): the upload fails when it finds a text answer, and warns about a number answer (one warning per answer, with every place; CSS is not checked for numbers). Answers shorter than 3 characters (for example `15`) are not checked, and text files bigger than 2 MB are not checked at all (warning `not-scanned`), so watch them yourself. Leave test files with solutions out of the zip.
+
+## Check before you upload (game doctor)
+
+The game doctor checks a package the same way the upload does, without the platform and without an account: `node doctor.mjs <folder-or-zip>` (add `--json` for the machine-readable result). Get the script from `/vendor/game-doctor/doctor.mjs`. It needs Node 22 or newer and nothing else. It prints its version, every finding and a summary; the exit code is 1 when there are errors. With the MCP server, `check_package` runs the same check on a base64 zip (small games), and stores nothing.
+
+Each finding: `{ level, code, file, line, column, message, fix }`.
+
+- `error`: the upload refuses the package (format, safety, plain answers).
+- `warning`: the game uploads, but a platform feature does not work (for example no saving without the SDK).
+- `tip`: a convention that makes the game easier to change later.
+
+`fix` says what to change. The upload runs the doctor again (the platform's copy is the authority) and names its version in the report; send your local version as the header `X-Game-Doctor: <version>` and the report says when yours is older.
+
+## Preview locally
+
+Play the game on your computer before you upload it, without the platform, an account or a connection: `node preview.mjs <folder>` (get it from `/vendor/game-doctor/preview.mjs`; Node 22 or newer, nothing to install). It runs the doctor first and prints its findings, then serves the game at `http://127.0.0.1:8790/` (only your computer can open it) in a host page that speaks the same SDK as the platform:
+
+- puzzles are checked against `puzzles.json` with the platform's answer check (same normalizing, number reading, hints and `unlock`);
+- `texts/<lang>.json` (nested keys flattened, as on the platform), `content.json` as `context.content`, `asset()`, `restart()` and `finish()` work as on the platform;
+- the saved state and the puzzle progress stay in memory; `--state state.json` also keeps them in a file;
+- puzzle attempts, `logEvent()` events, the finish and restarts are printed in the terminal.
+
+Options: `--port <n>` (default 8790), `--lang <code>` (default: the first manifest language), `--state <file>`. Game files are read on every request, so a page reload shows your changes; restart the preview after you change `puzzles.json`, texts or `content.json`. The preview does not apply the game host's security rules (CSP): the doctor and the upload check those.
+
+**Test hook** (Playwright, the play-test skill): the game frame is `[data-testid="code-game-frame"]`; at the finish the page gets the attribute `data-game-finished` (as on the platform), `window.__egeTest.isFinished()` is `true`, and `GET /__preview/status` (or `window.__egeTest.status()`) answers `{ finished, score, state, puzzles: { <id>: { status, attempts, wrongAttempts, hintsUnlocked, hintsShown } }, events }`.
+
+## Upload
+
+`POST /api/games/<gameId>/code-versions` with the zip as the request body and a `Content-Length` header (curl and browsers send it; without it the answer is 411). The answer is the build report: `{ ok, versionId, doctor, errors: [{ code, file, line, column, message, fix }], warnings: [...], tips: [...], files, bytes }`. A new version is not live until you publish it (`POST /api/games/<gameId>/code-versions/<versionId>/publish`).
+
+With the MCP server: `create_code_game`, then `get_upload_url` (a one-time link: `curl --data-binary @game.zip <uploadUrl>`), then `publish_version`. At most 10 uploads per hour, 1 GB of versions per workspace.
+
+## Limits
+
+- Zip at most 50 MB, at most 500 files, one file at most 25 MB, all files unpacked at most 100 MB.
+- Paths: at most 200 characters of `A–Z a–z 0–9 . _ - /`. No `..`, no leading `/`, no links, no file twice.
+- Dot files (`.DS_Store`) and `__MACOSX/` are dropped.
+- File types: `html js mjs css json txt vtt webp png jpg jpeg gif svg mp3 m4a ogg wav mp4 webm woff woff2`, and `md` (kept in the source, never served). Anything else stops the upload.
+
+## What the game can and cannot do
+
+The game runs in a sandboxed frame on its own site. It cannot read cookies, call the platform, use `localStorage`, register a service worker or load anything from other hosts. Saved state, puzzles, hints and the finish go through the game SDK (`import { connect } from '/vendor/game-sdk/game-sdk.js'`; the game site forwards that path to the platform). `await connect()` first loads every file of the game (the player shows a loading bar) and keeps it in memory. `game.asset('pics/door.webp')` gives a URL of the kept file (path relative to the page), so pictures, sounds and films keep working when the connection drops, also on iPad. Plain relative links work offline only in Chrome: see iPad below. A right `puzzle.attempt()` gives the puzzle's `unlock` as `result.unlock`.
+
+Saved state: `saveState()` keeps one JSON value (max 64 KB) in the player's savegame, together with the puzzle progress. In public play the savegame stays on the device (the player sees "Continue?" on the next visit); in a class session it is stored with the team's session, so the team can continue on another device. A new published version keeps the saved state and the puzzle progress (by puzzle id; removed puzzles are dropped), and the player sees "This game has a new version". So read `game.context.gameVersion` and migrate an older state yourself. `finish()` deletes the savegame and counts a finished play. `logEvent()` is accepted but not stored yet. In a preview of an unpublished version (`mode: 'preview'`) nothing is saved or counted. One page per game: when the frame opens another page, the game stops.
+
+Saving: every `saveState()` is saved at once; in a class session it goes to the server. Call it after a player's action, not on a timer (a clock that saves every second sends a request every second).
+
+Restart: a page reload (`location.reload()`, a link to another page) stops the game. To start over, call `game.restart()`: the platform clears the saved state and the puzzle progress and loads your page again. `restart()` loads the page from the network, so it needs a connection: offline the player refuses it with a short message.
+
+iPad (Safari): Safari does not use its cache for files the game loads later, and a `<video>` loads its film in parts from the network. So set `src` of pictures, sounds and films to `game.asset(path)`, not to the plain path, if the game must keep working without a connection. Files your page links in its HTML (scripts, styles) are loaded before `connect()` and need nothing.
+
+## Offline rule
+
+After the load, the game must work without a connection. Load pictures, sounds and films with `game.asset(path)`, and never load files from other sites or files that are not in the package. In format 2 the doctor warns (`offline-media`, `offline-missing-file`) about media paths in your code that do not go through `game.asset()`, films and sounds linked in HTML, and local paths (code, HTML `src`/`href`, CSS `url()`) that point to no file in the package. The play test checks the rest by playing with the network off.
+
+## Format 1
+
+Format 1 (`"format": 1`) still builds as before: `title` in `manifest.json` is required, `texts/<lang>.json` is flat (`{ "key": "text" }`, no nesting), and there is no `meta.json`, `content.json` or layout check. The doctor gives the tip `format-old`. To move: set `"format": 2`, move `title` into `meta.json` and add the other catalog fields, nest the texts if you like, put teacher values into `content.json`, move code into `src/` and media into `assets/`, and add `AGENTS.md`, `CLAUDE.md` and `GAME.md`. Run the doctor until it has no warnings.
