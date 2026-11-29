@@ -59,4 +59,15 @@ editor repo (`tools/SOURCE.txt` names the commit).
 CI (`.github/workflows/ci.yml`) validates the marketplace and plugin, runs the doctor on the
 template, smoke-tests the preview and builds the skill pack. It does not need the editor repo.
 
-License: see [LICENSE](LICENSE) (to be decided).
+## Licence
+
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), © Gradient Zero Deutschland GmbH.
+Full text: [LICENSE](LICENSE). In plain words:
+
+- You can use the plugin and share it for free, if you name the source.
+- You must not change it and share the changed version.
+- You must not sell it or use it for commercial purposes.
+
+For any other use, contact office@gradient0.com.
+
+Store listing texts and requirements: [docs/listings.md](docs/listings.md).

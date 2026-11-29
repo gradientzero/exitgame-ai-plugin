@@ -13,6 +13,7 @@ rm -rf "$out"
 mkdir -p "$pack"
 cp "$plugin/skills/sdk-code-game/"*.md "$pack/"
 cp -R "$plugin/template" "$plugin/tools" "$pack/"
+cp "$root/LICENSE" "$pack/"
 rm -f "$pack/tools/SOURCE.txt"
 # In the pack every file sits in the skill folder, not in a plugin.
 sed -i.bak \
