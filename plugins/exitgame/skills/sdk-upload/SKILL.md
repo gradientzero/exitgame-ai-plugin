@@ -14,11 +14,14 @@ the skill `sdk-code-game` first: the doctor must report no errors.
   The editor opens a page; the user logs in and clicks **Allow**. No key to copy. The connection
   shows in **Settings → Profile → Keys for your AI tools** as "Connected app"; the user can turn
   it off there.
-- The default connection can read and change games, but **not publish**. To publish, either:
+- The connection can read and change games. It can **publish** only if the user ticked
+  **"Allow this app to publish games"** on the login page. Without that, either:
   - give the user the `manageUrl` (from `create_code_game` or `get_play_url`): they publish the
     version on that page; or
-  - the user connects with publish rights (for example a key from **Settings → Profile → Keys
-    for your AI tools** with "Read and change games", added by the user in their own terminal).
+  - the user logs in again (`/mcp` → `exit-games` → re-authenticate) and ticks the box; or
+  - the user adds a key from **Settings → Profile → Keys for your AI tools** in their own
+    terminal, as a second server:
+    `claude mcp add --transport http exit-games-key https://exitgames-editor.com/mcp --header "Authorization: Bearer <key>"`
 - Never ask the user to paste a key into the chat, and never write a key into a file.
 
 ## Steps
