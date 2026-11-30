@@ -37,7 +37,7 @@ await game.puzzle.hints('puzzleId'); // { unlocked: [{ level, text }], next? }
 await game.puzzle.showHint('puzzleId'); // { level, text } of the next unlocked hint, or null
 await game.puzzle.start('puzzleId');
 
-game.logEvent('opened-drawer', { drawer: 2 }); // fire-and-forget, max 2 KB
+game.track('opened-drawer', { drawer: 2 }); // fire-and-forget; code scenes do not store it yet (code games do, EGM-430)
 await game.finish(); // ends the game
 await game.scene.goto(sceneId);
 ```

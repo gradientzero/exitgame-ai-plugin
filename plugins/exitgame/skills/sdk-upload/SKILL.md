@@ -10,37 +10,53 @@ the skill `sdk-code-game` first: the doctor must report no errors.
 
 ## Connect
 
-- Sign-in with OAuth is coming. Until then the server takes a key: in the editor, open
-  **Settings → Profile → Keys for your AI tools**, create a key with "Read and change games",
-  and enter it in the plugin's option `api_key` (`/plugin` → the `exitgame` plugin → configure,
-  or `claude plugin configure exitgame`). Claude Code keeps it in the secure credential store
-  and sends it as `Authorization: Bearer <key>`.
-- Never ask the user to paste the key into the chat, and never write it into a file.
+- Connect once with login (OAuth): in Claude Code, run `/mcp`, pick `exit-games` and log in.
+  The editor opens a page; the user logs in and clicks **Allow**. No key to copy. The connection
+  shows in **Settings → Profile → Keys for your AI tools** as "Connected app"; the user can turn
+  it off there.
+- The default connection can read and change games, but **not publish**. To publish, either:
+  - give the user the `manageUrl` (from `create_code_game` or `get_play_url`): they publish the
+    version on that page; or
+  - the user connects with publish rights (for example a key from **Settings → Profile → Keys
+    for your AI tools** with "Read and change games", added by the user in their own terminal).
+- Never ask the user to paste a key into the chat, and never write a key into a file.
 
 ## Steps
 
 1. **Check** once more: `node "${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs" <game-folder>`. Note the
-   version from the first line (`game-doctor <version>`).
+   version from the first line (`game-doctor <version>`). Use the local doctor for real games:
+   the MCP tool `check_package` takes only small zips (base64 in the request, about 3.9 MB), so
+   it fails for most games with media.
 2. **Zip** the folder contents, files at the zip root, no dot files:
 
    ```bash
    (cd <game-folder> && zip -r -X ../game.zip . -x '.*' -x '*/.*')
    ```
 
-3. **Game.** New game: `create_code_game` (answers `gameId`). Existing game: `list_games` or
-   `get_game`. Before you change an existing game, write the `metaJson` of `get_game` into
-   `meta.json`: the platform's values win.
-4. **Upload.** `get_upload_url` gives a one-time link (15 minutes). Send the zip with the
-   doctor version as header, so the report says when your doctor is older than the platform's:
+3. **Game.** New game: `create_code_game` with `title` (and optional `workspaceId`); it answers
+   `gameId`, `manageUrl`, `playUrl`. Existing game: `list_games`, then `get_game` with `gameId`.
+   Before you change an existing game, write the `metaJson` of `get_game` into `meta.json`: the
+   platform's values win.
+4. **Upload.** `get_upload_url` with `gameId` gives a one-time link (15 minutes, up to 50 MB).
+   Send the zip with the doctor version as header, so the report says when your doctor is older
+   than the platform's:
 
    ```bash
-   curl --data-binary @game.zip -H "X-Game-Doctor: <version>" "<uploadUrl>"
+   curl --data-binary @game.zip -H 'content-type: application/zip' -H "X-Game-Doctor: <version>" "<uploadUrl>"
    ```
 
-   The answer is the build report: `{ ok, versionId, doctor, errors, warnings, tips }`. Fix the
-   errors, check again, and get a new link for the next try.
-5. **Publish.** `publish_version` with the `versionId` makes the version live. The older
-   version stays and is the undo. Give the user `playUrl` and `manageUrl`.
+   The answer is the build report: `{ ok, versionId, checkState, doctor, errors, warnings, tips }`.
+   Fix the errors, check again, and get a new link for the next try.
+5. **Wait for the checks.** `get_version_status` with `gameId` (and `versionId`) answers the
+   content check `state`: `checking` (ask again in a few seconds), `ready`, `needs-review` (a
+   person looks at it) or `blocked`, with the reasons. Change the flagged texts or pictures and
+   upload again. It also gives `playthrough`: the result of `tests/playthrough.json` in a real
+   browser (`passed` / `failed` / `not-run`). `run_playthrough` plays it again (10 per hour) and
+   returns the failing step and a screenshot. A failed playthrough is a warning, not a block.
+6. **Publish.** Only a `ready` version can be published. `publish_version` with `gameId` and
+   `versionId` makes it live; the older version stays and is the undo. If the connection may not
+   publish, give the user the `manageUrl` and let them publish there. Give the user `playUrl` and
+   `manageUrl`.
 
 Limits: at most 10 uploads per hour, zip at most 50 MB. Code games work only in workspaces
 where code games are turned on.

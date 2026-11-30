@@ -55,10 +55,12 @@ und ohne Internet. Ändere etwas, lade die Seite neu, und du siehst die Änderun
 
 ## Hochladen
 
-Schreib: „Lade das Spiel hoch.“ Beim ersten Mal brauchst du einen Schlüssel: Öffne im Editor
-**Kontoeinstellungen → Profil → Schlüssel für deine KI-Tools** und erstelle einen Schlüssel mit
-„Spiele lesen und ändern“. Tippe dann in Claude Code `/plugin`, wähle das Plugin `exitgame` und
-trage den Schlüssel bei „Exit-Game Editor key“ ein. Schreib den Schlüssel nie in den Chat.
+Schreib: „Lade das Spiel hoch.“ Beim ersten Mal meldest du dich an: Tippe in Claude Code `/mcp`,
+wähle `exit-games` und melde dich im Browser beim Editor an. Klicke dort auf **Erlauben**. Einen
+Schlüssel brauchst du nicht.
+
+Claude lädt das Spiel hoch, aber veröffentlicht es nicht. Claude gibt dir den Link zur
+Verwaltungsseite des Spiels. Dort klickst du auf „Veröffentlichen“, sobald die Prüfung fertig ist.
 
 ## Eigene Inhalts-Skills
 

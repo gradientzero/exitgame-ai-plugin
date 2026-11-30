@@ -37,10 +37,10 @@ The repository is private: you need read access on GitHub and a stored git crede
 - `tools/preview.mjs` serves a game folder on `127.0.0.1` (only your computer can open it). No
   outside network. With `--state <file>` it writes the saved game state to that file.
 - The MCP server `exit-games` is `https://exitgames-editor.com/mcp`. It reads and changes games
-  in your Exit-Game Editor account. Until sign-in with OAuth is ready, it uses a key from
-  **Settings → Profile → Keys for your AI tools**, stored in the plugin option `api_key`
-  (secure credential store) and sent as `Authorization: Bearer <key>`. Leave the key empty if you
-  do not upload: everything else works without an account.
+  in your Exit-Game Editor account. You connect once with login (OAuth: `/mcp` → `exit-games` →
+  log in → **Allow**); Claude Code keeps the token. The default connection can read and change
+  games but not publish: you publish on the game's manage page. Skip the login if you do not
+  upload: everything else works without an account.
 - An upload sends the game zip to the one-time upload link of the platform, with the header
   `X-Game-Doctor: <version>`.
 

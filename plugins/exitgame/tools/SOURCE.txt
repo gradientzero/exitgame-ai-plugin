@@ -1,2 +1,2 @@
-editor commit: f88db5b38cb7e76c0095b157615bc10d3dae673a
+editor commit: 8e87295372b78dd22e0a9d94cf03ced09d47a9b4 (feature/EGM-437-platform-playthrough)
 doctor: game-doctor 1.0.0

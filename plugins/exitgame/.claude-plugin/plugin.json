@@ -1,7 +1,7 @@
 {
   "name": "exitgame",
   "displayName": "Exit-Game Editor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Make code games for the Exit-Game Editor: format, game SDK, game doctor, local preview and upload through the platform's MCP server",
   "author": {
     "name": "gradientzero"
@@ -11,14 +11,13 @@
   "license": "CC-BY-NC-ND-4.0",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://mathe-escape-games.de/datenschutzrichtlinien/",
-  "keywords": ["exit-game", "escape-room", "education", "game"],
-  "skills": ["./content-skills/"],
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Exit-Game Editor key",
-      "description": "Key from Settings > Profile > Keys for your AI tools (starts with ege_pat_). Only needed to upload games.",
-      "sensitive": true
-    }
-  }
+  "keywords": [
+    "exit-game",
+    "escape-room",
+    "education",
+    "game"
+  ],
+  "skills": [
+    "./content-skills/"
+  ]
 }

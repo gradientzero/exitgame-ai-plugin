@@ -2,10 +2,7 @@
   "mcpServers": {
     "exit-games": {
       "type": "http",
-      "url": "https://exitgames-editor.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}"
-      }
+      "url": "https://exitgames-editor.com/mcp"
     }
   }
 }
