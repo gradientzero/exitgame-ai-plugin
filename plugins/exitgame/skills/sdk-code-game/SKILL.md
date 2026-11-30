@@ -12,10 +12,10 @@ newer. You do not need an account until you upload.
 Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/sdk-code-game/code-game-format.md`: the package format (folder,
-  `manifest.json`, `meta.json`, texts, `content.json`, `puzzles.json`, limits, offline rule).
-  Read it before you write a file.
+  `manifest.json`, `meta.json`, texts, `content.json`, `puzzles.json`, `tests/playthrough.json`,
+  statistics events, limits, offline rule). Read it before you write a file.
 - `${CLAUDE_PLUGIN_ROOT}/skills/sdk-code-game/game-sdk.md`: the game SDK API (`connect`, `t`,
-  `saveState`, `puzzle.attempt`, hints, `finish`). It is written for code scenes; in a code game
+  `saveState`, `puzzle.attempt`, hints, `track`, `finish`). It is written for code scenes; in a code game
   the texts come from `texts/<lang>.json`, and `scene.goto` and variables are for code scenes only.
 - `${CLAUDE_PLUGIN_ROOT}/template/`: a small game that passes every check. Start from it.
 - `${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs`: the game doctor.
@@ -31,8 +31,11 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
 3. **Write the game.** Keep the house rules of the format: player texts only in
    `texts/<lang>.json`, teacher values in `content.json`, answers only in `puzzles.json`, code in
    `src/` (one file per scene), media in `assets/` loaded with `game.asset(path)`. No files from
-   other sites.
-4. **Check** with the game doctor. It checks the same way the upload does:
+   other sites. For statistics beyond puzzles, hints and the finish (counted without code),
+   declare events in `manifest.json` `events` and send them with `game.track(name, data)`.
+4. **Playthrough.** Write `tests/playthrough.json` with the game: the steps that finish it (fill
+   each puzzle's `answer`, click, `expectFinished`). Keep it up to date when the game changes.
+5. **Check** with the game doctor. It checks the same way the upload does:
 
    ```bash
    node "${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs" <game-folder>
@@ -42,7 +45,7 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
    `{ version, ok, findings }`. The doctor knows the package format of that version. Fix every
    `error` (the upload refuses the package) and every `warning` (a platform feature does not
    work). Fix `tip`s when cheap. Run it again until it says `ready to upload`.
-5. **Preview** on your computer, without an account and without a connection:
+6. **Preview** on your computer, without an account and without a connection:
 
    ```bash
    node "${CLAUDE_PLUGIN_ROOT}/tools/preview.mjs" <game-folder> --port 0
@@ -52,7 +55,10 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
    against `puzzles.json` like on the platform. Puzzle attempts, events and the finish show in
    the terminal. `GET /__preview/status` gives the puzzle states; `finished: true` means the
    game can be won. Restart the preview after you change `puzzles.json`, texts or `content.json`.
-6. **Upload** when the doctor has no errors. With the plugin's MCP server: use the skill
+   `--playthrough` plays `tests/playthrough.json` headless and prints `PASS`/`FAIL` per step
+   (needs Playwright on this computer: exit code 3 means no browser; then skip it, the platform
+   plays the file after the upload).
+7. **Upload** when the doctor has no errors. With the plugin's MCP server: use the skill
    `sdk-upload`. Without it: zip the folder contents (files at the zip root) and upload the zip
    on the game's page on the platform.
 
@@ -60,6 +66,8 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
 
 - Never write a plain answer into a served file (HTML, JS, CSS, JSON, TXT, SVG). Only
   `puzzles.json` holds answers.
-- The game must work offline after it loaded: load media with `game.asset(path)`.
+- The game must work offline after it loaded: load media with `game.asset(path)`. Put the URL
+  directly into `src` of `img`, `audio` and `video`. `fetch()` of such a URL may fail on the
+  platform until its security rules allow it; prefer `src`.
 - Talk to the platform only through the SDK (`/vendor/game-sdk/game-sdk.js`).
 - Make it work with touch and mouse: buttons at least 48 px, no hover-only controls.

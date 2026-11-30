@@ -28,7 +28,8 @@ Blockers and gaps found today:
 - **ChatGPT:** **blocked: no terms of service URL exists yet (owner, 2026-11-30).** Also needs a demo video, 5 positive + 3 negative test cases,
   a verified OpenAI organisation and a project without EU data residency.
 - **Claude connector directory:** needs OAuth (EGM-432) and `title` + `readOnlyHint` /
-  `destructiveHint` on every tool.
+  `destructiveHint` on every tool. Both are built on the platform (2026-11-30); submit once they
+  are live in production.
 
 ## 2. Shared facts
 

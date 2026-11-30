@@ -14,8 +14,8 @@ In Claude Code:
 /plugin install exitgame@exitgame-ai
 ```
 
-Uploads need an Exit-Game Editor account and a key from **Settings → Profile → Keys for your AI
-tools** (plugin option `api_key`). Everything else works without an account.
+Uploads need an Exit-Game Editor account: connect once with `/mcp` → `exit-games` → log in.
+Everything else works without an account.
 
 What the plugin runs, sends and fetches: see the [repository README](../../README.md).
 

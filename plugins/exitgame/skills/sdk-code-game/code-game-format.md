@@ -21,6 +21,7 @@ Every game has the same shape, so a person or an AI agent finds things fast: a t
 | `AGENTS.md`         | a few lines of house rules for AI agents, and "Read GAME.md first". Never served.                                                |
 | `CLAUDE.md`         | only the line `@AGENTS.md` (Claude Code imports it). A copy, not a link: the upload refuses links. Never served.                 |
 | `GAME.md`           | a short map: scenes, where the logic lives, special mechanics, how to test. Never served.                                        |
+| `tests/`            | `tests/playthrough.json`: the steps that finish the game automatically (below). May hold answers. Never served.                  |
 
 The files sit at the zip root, not in a sub-folder. `.md` files stay in the source and are never served to players. A missing `AGENTS.md`, `CLAUDE.md` or `GAME.md`, or code and media outside `src/` and `assets/`, is a tip, not an error.
 
@@ -38,6 +39,9 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
   "scenes": [{ "id": "lab", "name": "Labor" }],
   "parameters": {
     "rounds": { "type": "number", "default": 3, "min": 1, "max": 5, "label": "Rounds" }
+  },
+  "events": {
+    "potion-mixed": { "fields": { "amount": "number", "color": ["red", "blue"], "hot": "boolean" } }
   }
 }
 ```
@@ -51,6 +55,7 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
 - `aspect`: `4:3` (default, iPad) or `16:9`.
 - `scenes`: names for puzzle `sceneId` and for the teacher's statistics.
 - `parameters`: values a teacher may change later. Same keys as widget settings (`label`, `description`, `min`, `max`, `step`, `integer`, `options`, `control`), plus `type` (`number`, `string`, `boolean`) and `default`. No editor form yet.
+- `events`: the game's own events for the teacher's statistics (see "Statistics" below). Name: `a–z`, `0–9`, `-`, at most 40 characters. Field types: `"number"`, `"boolean"` or a list of allowed texts. No free text (pupil privacy). At most 30 events, 8 fields each.
 - `title` is allowed here too (per language), but its place is `meta.json`.
 
 ## meta.json
@@ -151,11 +156,42 @@ Play the game on your computer before you upload it, without the platform, an ac
 - puzzles are checked against `puzzles.json` with the platform's answer check (same normalizing, number reading, hints and `unlock`);
 - `texts/<lang>.json` (nested keys flattened, as on the platform), `content.json` as `context.content`, `asset()`, `restart()` and `finish()` work as on the platform;
 - the saved state and the puzzle progress stay in memory; `--state state.json` also keeps them in a file;
-- puzzle attempts, `logEvent()` events, the finish and restarts are printed in the terminal.
+- puzzle attempts, `game.track()` events (checked against `events`; a dropped one says why), the finish and restarts are printed in the terminal.
 
 Options: `--port <n>` (default 8790), `--lang <code>` (default: the first manifest language), `--state <file>`. Game files are read on every request, so a page reload shows your changes; restart the preview after you change `puzzles.json`, texts or `content.json`. The preview does not apply the game host's security rules (CSP): the doctor and the upload check those.
 
 **Test hook** (Playwright, the play-test skill): the game frame is `[data-testid="code-game-frame"]`; at the finish the page gets the attribute `data-game-finished` (as on the platform), `window.__egeTest.isFinished()` is `true`, and `GET /__preview/status` (or `window.__egeTest.status()`) answers `{ finished, score, state, puzzles: { <id>: { status, attempts, wrongAttempts, hintsUnlocked, hintsShown } }, events }`.
+
+## Automatic playthrough
+
+`tests/playthrough.json` proves that the game can be finished: an automatic player runs its steps in a real browser. Write it together with the game and keep it up to date. It is never served, so it may hold answers; better, let a step type the answer from `puzzles.json`.
+
+```json
+{
+  "language": "en",
+  "steps": [
+    { "waitFor": "h1", "text": "My game" },
+    { "fill": "input", "answer": "door" },
+    { "click": "button" },
+    { "expectSolved": "door" },
+    { "expectFinished": true }
+  ]
+}
+```
+
+- Selectors are CSS selectors inside the game frame; a step uses the first match.
+- `click`: click it. `fill` + `text`: type the text. `fill` + `answer`: type the first right answer of that puzzle (`"input": 1` for the second input of a puzzle with several).
+- `waitFor`: wait until it is visible (and contains `text`, when given). Wait for something your code sets after the game is ready, for example a title it writes after it set up the form.
+- `expectSolved`: the puzzle is solved. `expectFinished`: the game called `finish()`. Both read the test hook.
+- `wait`: wait a fixed number of ms (max 10000); prefer `waitFor`.
+- Every step except `wait` takes `"timeout"` in ms (default 10000, max 60000). The run stops at the first failed step.
+- `language`: optional, default the first manifest language. At most 200 steps. Schema: `$defs.playthrough`.
+
+The doctor warns (`playthrough-invalid`) about a wrong shape, an unknown puzzle id or language, and `answer` on a manual puzzle; a format-2 package without the file gets a tip (`playthrough-missing`).
+
+**Run it locally** (optional): `node preview.mjs <folder> --playthrough` runs the doctor, starts the preview, plays the steps headless and prints `PASS`/`FAIL` per step. Exit code 0 = passed, 1 = failed (or the file has errors), 3 = no browser on this computer. It needs Playwright, found from the game folder, the current folder or the global npm modules: `npm install -g playwright && npx playwright install chromium`. With `CHROME_PATH=/path/to/chrome` it uses an installed Chrome instead of Playwright's Chromium. Nothing else of the plugin needs Playwright.
+
+**On the platform**: after each upload the platform plays the file in a real browser (at most 25 s) and shows the result on the manage page: passed, failed (the step, its error and a screenshot) or not run (no browser free; says nothing about the game). MCP: `get_version_status` → `playthrough`, `run_playthrough` plays it again (at most 60 s, 10 per hour) and returns the screenshot. A failure is a warning: the version can still be published.
 
 ## Upload
 
@@ -174,13 +210,27 @@ With the MCP server: `create_code_game`, then `get_upload_url` (a one-time link:
 
 The game runs in a sandboxed frame on its own site. It cannot read cookies, call the platform, use `localStorage`, register a service worker or load anything from other hosts. Saved state, puzzles, hints and the finish go through the game SDK (`import { connect } from '/vendor/game-sdk/game-sdk.js'`; the game site forwards that path to the platform). `await connect()` first loads every file of the game (the player shows a loading bar) and keeps it in memory. `game.asset('pics/door.webp')` gives a URL of the kept file (path relative to the page), so pictures, sounds and films keep working when the connection drops, also on iPad. Plain relative links work offline only in Chrome: see iPad below. A right `puzzle.attempt()` gives the puzzle's `unlock` as `result.unlock`.
 
-Saved state: `saveState()` keeps one JSON value (max 64 KB) in the player's savegame, together with the puzzle progress. In public play the savegame stays on the device (the player sees "Continue?" on the next visit); in a class session it is stored with the team's session, so the team can continue on another device. A new published version keeps the saved state and the puzzle progress (by puzzle id; removed puzzles are dropped), and the player sees "This game has a new version". So read `game.context.gameVersion` and migrate an older state yourself. `finish()` deletes the savegame and counts a finished play. `logEvent()` is accepted but not stored yet. In a preview of an unpublished version (`mode: 'preview'`) nothing is saved or counted. One page per game: when the frame opens another page, the game stops.
+Saved state: `saveState()` keeps one JSON value (max 64 KB) in the player's savegame, together with the puzzle progress. In public play the savegame stays on the device (the player sees "Continue?" on the next visit); in a class session it is stored with the team's session, so the team can continue on another device. A new published version keeps the saved state and the puzzle progress (by puzzle id; removed puzzles are dropped), and the player sees "This game has a new version". So read `game.context.gameVersion` and migrate an older state yourself. `finish()` deletes the savegame and counts a finished play. In a preview of an unpublished version (`mode: 'preview'`) nothing is saved or counted. One page per game: when the frame opens another page, the game stops.
 
 Saving: every `saveState()` is saved at once; in a class session it goes to the server. Call it after a player's action, not on a timer (a clock that saves every second sends a request every second).
 
 Restart: a page reload (`location.reload()`, a link to another page) stops the game. To start over, call `game.restart()`: the platform clears the saved state and the puzzle progress and loads your page again. `restart()` loads the page from the network, so it needs a connection: offline the player refuses it with a short message.
 
 iPad (Safari): Safari does not use its cache for files the game loads later, and a `<video>` loads its film in parts from the network. So set `src` of pictures, sounds and films to `game.asset(path)`, not to the plain path, if the game must keep working without a connection. Files your page links in its HTML (scripts, styles) are loaded before `connect()` and need nothing.
+
+## Statistics (game events)
+
+The platform records how the game is played, without code from you: the start, puzzle attempts (right or wrong; a wrong answer only as a rounded number or a short hash, never the text), hints shown, the scene (from the `sceneId` of the puzzle the game works on), restarts, the finish and idle time (no input for a minute or more). For anything else, declare an event in `manifest.json` `events` and send it:
+
+```js
+game.track('potion-mixed', { amount: 3, color: 'red' });
+```
+
+- Only declared events with declared fields of the right type are kept; the server drops the rest. The doctor warns (`event-undeclared`) about a `track('name'…)` whose name is not declared, and refuses unknown field types (`events-invalid`).
+- Never send names or typed text. Events carry the team's session (class session) or a random id (public play), nothing else about the player.
+- Class sessions keep the events of each team for 6 months (the teacher sees a timeline), then only the totals. Public play keeps only totals.
+- `track()` is fire-and-forget. The player sends events in batches (every 20 events or 15 s, and when the page closes) and keeps them while offline. A preview of an unpublished version sends nothing.
+- Limits: one event at most 512 bytes, 5,000 events per player session; more are dropped.
 
 ## Offline rule
 

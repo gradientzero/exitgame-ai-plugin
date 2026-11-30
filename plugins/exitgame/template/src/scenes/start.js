@@ -10,10 +10,9 @@ export async function startScene(game, root) {
   ];
   title.textContent = game.t('start.title');
   form.querySelector('button').textContent = game.t('start.check');
-  await game.puzzle.start('door');
   form.onsubmit = async (event) => {
     event.preventDefault();
-    if (state.tries >= maxTries) return;
+    if (state.tries >= maxTries) return game.track('gave-up', { tries: state.tries });
     const attempt = await game.puzzle.attempt('door', form.querySelector('input').value);
     if (attempt.correct) {
       result.textContent = attempt.unlock?.text ?? '';
@@ -24,4 +23,6 @@ export async function startScene(game, root) {
     await game.saveState(state);
     result.textContent = `${game.t('start.wrong')} ${game.t('start.tries', { count: state.tries, max: maxTries })}`;
   };
+  // After onsubmit: once the title shows, the form works (tests/playthrough.json waits for it).
+  await game.puzzle.start('door');
 }
