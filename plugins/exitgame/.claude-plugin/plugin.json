@@ -9,6 +9,7 @@
   "homepage": "https://exitgames-editor.com",
   "repository": "https://github.com/gradientzero/exitgame-ai-plugin",
   "license": "CC-BY-NC-ND-4.0",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://mathe-escape-games.de/datenschutzrichtlinien/",
   "keywords": ["exit-game", "escape-room", "education", "game"],
   "skills": ["./content-skills/"],

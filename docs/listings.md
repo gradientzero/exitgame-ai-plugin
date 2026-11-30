@@ -22,10 +22,10 @@ Blockers and gaps found today:
 - **Claude plugin directory:** the repo must become public before the listing goes live.
   The bundled `tools/doctor.mjs` and `tools/preview.mjs` are minified, so the security scan holds
   each version for a reviewer ("commit readable source"). The plugin folder has no README of its
-  own (the validator falls back to the repo README) and no icon (`.claude-plugin/icon.png`,
-  512–2048 px square PNG; the first icon saved in the portal stays the listing icon).
+  own README and icon now (`plugins/exitgame/README.md`, `plugins/exitgame/.claude-plugin/icon.png`).
+  The first icon saved in the portal stays the listing icon.
 - **Cursor Marketplace:** not possible with CC BY-NC-ND (needs open source). Deep links work.
-- **ChatGPT:** needs a terms of service URL, a demo video, 5 positive + 3 negative test cases,
+- **ChatGPT:** **blocked: no terms of service URL exists yet (owner, 2026-11-30).** Also needs a demo video, 5 positive + 3 negative test cases,
   a verified OpenAI organisation and a project without EU data residency.
 - **Claude connector directory:** needs OAuth (EGM-432) and `title` + `readOnlyHint` /
   `destructiveHint` on every tool.
@@ -39,10 +39,12 @@ Blockers and gaps found today:
 | Publisher | Gradient Zero Deutschland GmbH |
 | Website | https://exitgames-editor.com |
 | Docs URL | open: a public page for the AI connection (setup, usage, troubleshooting) |
-| Support | open: support URL or address (fallback: office@gradient0.com) |
+| Support URL | https://mathe-escape-games.de/impressum/ (contact page of the site; owner, 2026-11-30) |
+| Support email | open: the Impressum lists only a personal address, not added here. Fallback: office@gradient0.com |
 | Privacy policy | https://mathe-escape-games.de/datenschutzrichtlinien/ |
-| Terms of service | open (ChatGPT needs it) |
-| Licence | CC-BY-NC-ND-4.0 |
+| Terms of service | **none yet: blocks ChatGPT** |
+| Licence | CC-BY-NC-ND-4.0, © Gradient Zero Deutschland GmbH |
+| Icon | `plugins/exitgame/.claude-plugin/icon.png` (1024 px square, transparent; from the editor's `apps/editor/public/logo.svg`), set as `icon` in `plugin.json` |
 | Target user | teachers and adult game authors, not pupils (Claude form asks "under 18", ChatGPT bans targeting under 13) |
 | What users need first | an Exit-Game Editor account; uploads need code games turned on for the workspace |
 | Reads / writes | both: reads games, creates and changes games, uploads and publishes code games |
@@ -160,10 +162,9 @@ names.
 
 ## 5. Still open
 
-- Docs URL, support URL and terms of service URL.
+- Docs URL and support email.
+- **Terms of service URL: none exists yet. Blocks the ChatGPT submission.**
 - Reviewer test account (teacher role, sample games, no MFA, does not expire).
-- Icon 512 px square PNG at `plugins/exitgame/.claude-plugin/icon.png`.
 - Decision to make this repo public (needed for the Claude plugin directory).
 - Readable (non-minified) builds of `doctor.mjs` and `preview.mjs`, or accept a reviewer hold on
   each version.
-- A README inside `plugins/exitgame/` for the directory listing.
