@@ -50,16 +50,21 @@ the skill `sdk-code-game` first: the doctor must report no errors.
 
    The answer is the build report: `{ ok, versionId, checkState, doctor, errors, warnings, tips }`.
    Fix the errors, check again, and get a new link for the next try.
-5. **Wait for the checks.** `get_version_status` with `gameId` (and `versionId`) answers the
-   content check `state`: `checking` (ask again in a few seconds), `ready`, `needs-review` (a
-   person looks at it) or `blocked`, with the reasons. Change the flagged texts or pictures and
-   upload again. It also gives `playthrough`: the result of `tests/playthrough.json` in a real
-   browser (`passed` / `failed` / `not-run`). `run_playthrough` plays it again (10 per hour) and
-   returns the failing step and a screenshot. A failed playthrough is a warning, not a block.
-6. **Publish.** Only a `ready` version can be published. `publish_version` with `gameId` and
-   `versionId` makes it live; the older version stays and is the undo. If the connection may not
-   publish, give the user the `manageUrl` and let them publish there. Give the user `playUrl` and
-   `manageUrl`.
+5. **Look at the checks.** `get_version_status` with `gameId` (and `versionId`) answers the
+   content check `state`: `unchecked` (no check yet: normal for a new upload), `checking` (ask
+   again in a few seconds), `ready`, `needs-review` (a person looks at it) or `blocked`, with the
+   reasons. It also gives `playthrough`: the result of `tests/playthrough.json` in a real browser
+   (`passed` / `failed` / `not-run`). `run_playthrough` plays it again (10 per hour) and returns
+   the failing step and a screenshot. A failed playthrough is a warning, not a block.
+6. **Publish.** Every version that is not `blocked` can be published: do not wait for a check.
+   `publish_version` with `gameId` and `versionId` makes it live for the user's team and their
+   classes; the older version stays and is the undo. If the connection may not publish, give the
+   user the `manageUrl` and let them publish there. Give the user `playUrl` and `manageUrl`.
+
+   The content check runs only when the game is public (or a moderator starts it): when the user
+   makes the game public, or publishes a version on a public game. Until that version is `ready`,
+   people outside the team keep the last checked version. On `needs-review` or `blocked`, change
+   the flagged texts or pictures and upload again.
 
 Limits: at most 10 uploads per hour, zip at most 50 MB. Code games work only in workspaces
 where code games are turned on.
