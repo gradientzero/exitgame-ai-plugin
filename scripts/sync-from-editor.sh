@@ -23,8 +23,8 @@ fi
 cp "$doctor/dist/doctor.mjs" "$doctor/dist/preview.mjs" "$plugin/tools/"
 rm -rf "$plugin/template"
 cp -R "$doctor/template" "$plugin/template"
-cp "$skills/code-game-format.md" "$plugin/skills/sdk-code-game/code-game-format.md"
-cp "$skills/code-scene.md" "$plugin/skills/sdk-code-game/game-sdk.md"
+cp "$skills/code-game-format.md" "$plugin/skills/make-game/code-game-format.md"
+cp "$skills/code-scene.md" "$plugin/skills/make-game/game-sdk.md"
 
 # Record where the copy came from, so a reviewer can compare.
 {

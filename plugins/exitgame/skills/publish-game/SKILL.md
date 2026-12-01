@@ -1,12 +1,12 @@
 ---
-name: sdk-upload
+name: publish-game
 description: Upload a checked code game to the Exit-Game Editor through the platform's MCP server (exit-games) and publish it. Use when the user asks to upload, publish or put a code game online.
 ---
 
-# Upload a code game
+# Publish a code game
 
 Needs the MCP server `exit-games` of this plugin and a connected account. Check the game with
-the skill `sdk-code-game` first: the doctor must report no errors.
+the skill `make-game` first: the doctor must report no errors.
 
 ## Connect
 
