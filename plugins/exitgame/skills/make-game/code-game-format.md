@@ -8,20 +8,20 @@ This page describes **format 2** (`"format": 2`). Format 1 packages still work e
 
 Every game has the same shape, so a person or an AI agent finds things fast: a text change touches only `texts/`, a number change only `content.json`.
 
-| Path                | Content                                                                                                                          |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `manifest.json`     | the technical part: format, languages, SDK version, scenes and more (below). Required.                                           |
-| `meta.json`         | catalog data: title, description, subject, grades, play time and more (below). Optional; the doctor warns for missing fields.    |
-| `texts/<lang>.json` | every text a player sees, one file per language in `languages`. Keys may nest; the game reads them with `game.t('intro.title')`. |
-| `content.json`      | numbers, data and settings a teacher may change. Optional. The game reads it as `game.context.content`.                          |
-| `puzzles.json`      | your puzzles with their plain answers. Required (may be `[]`). **Never served to players.**                                      |
-| `index.html`        | start page (or the file in `entry`).                                                                                             |
-| `src/`              | your code; one file per scene: `src/scenes/<sceneId>.js`.                                                                        |
-| `assets/`           | pictures, sounds, films, fonts.                                                                                                  |
-| `AGENTS.md`         | a few lines of house rules for AI agents, and "Read GAME.md first". Never served.                                                |
-| `CLAUDE.md`         | only the line `@AGENTS.md` (Claude Code imports it). A copy, not a link: the upload refuses links. Never served.                 |
-| `GAME.md`           | a short map: scenes, where the logic lives, special mechanics, how to test. Never served.                                        |
-| `tests/`            | `tests/playthrough.json`: the steps that finish the game automatically (below). May hold answers. Never served.                  |
+| Path                | Content                                                                                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `manifest.json`     | the technical part: format, languages, SDK version, scenes and more (below). Required.                                                                                        |
+| `meta.json`         | catalog data: title, description, subject, grades, play time and more (below). Optional; the doctor warns for missing fields. Never served (the platform reads it at upload). |
+| `texts/<lang>.json` | every text a player sees, one file per language in `languages`. Keys may nest; the game reads them with `game.t('intro.title')`.                                              |
+| `content.json`      | numbers, data and settings a teacher may change. Optional. The game reads it as `game.context.content`.                                                                       |
+| `puzzles.json`      | your puzzles with their plain answers. Required (may be `[]`). **Never served to players.**                                                                                   |
+| `index.html`        | start page (or the file in `entry`).                                                                                                                                          |
+| `src/`              | your code; one file per scene: `src/scenes/<sceneId>.js`.                                                                                                                     |
+| `assets/`           | pictures, sounds, films, fonts.                                                                                                                                               |
+| `AGENTS.md`         | a few lines of house rules for AI agents, and "Read GAME.md first". Never served.                                                                                             |
+| `CLAUDE.md`         | only the line `@AGENTS.md` (Claude Code imports it). A copy, not a link: the upload refuses links. Never served.                                                              |
+| `GAME.md`           | a short map: scenes, where the logic lives, special mechanics, how to test. Never served.                                                                                     |
+| `tests/`            | `tests/playthrough.json`: the steps that finish the game automatically (below). May hold answers. Never served.                                                               |
 
 The files sit at the zip root, not in a sub-folder. `.md` files stay in the source and are never served to players. A missing `AGENTS.md`, `CLAUDE.md` or `GAME.md`, or code and media outside `src/` and `assets/`, is a tip, not an error.
 
@@ -89,7 +89,7 @@ Standard lists (also in the schema as `standardLists`). A value outside them is 
 - `players`: `solo`, `team`, `both`.
 - `gameType`: `escape-room`, `quiz`, `adventure`, `puzzle`, `simulation`.
 
-**The platform is the source of truth.** At publish, `meta.json` fills only the game fields that are empty on the platform: description, subject, topics, grades, play time. The title is never empty (you give one at create time), so the first publish replaces it with the package title (first language, at most 50 characters); later publishes keep the platform title. When a later upload differs from a value set on the platform, the report says "the platform keeps X". The export (download) and the MCP tool `get_game` give you `meta.json` with the current platform values: write it into your folder before you change the game.
+**The platform is the source of truth.** At every upload, `meta.json` fills only the game fields that are empty on the platform: description, subject, topics, grades, play time, players, game type, tags and authors (authors are kept for exports, never shown). Until the first publish, the `poster` of the latest upload is the game's card picture. The title is never empty (you give one at create time), so the first publish replaces it with the package title (first language, at most 50 characters); later publishes keep the platform title. When a later upload differs from a value set on the platform, the report says "the platform keeps X". The export (download) and the MCP tool `get_game` give you `meta.json` with the current platform values: write it into your folder before you change the game.
 
 ## texts/&lt;lang&gt;.json
 
@@ -105,7 +105,7 @@ Keys: at most 64 letters, digits, `_` and `-` per level (no dots inside a key); 
 { "rounds": 3, "targetSum": 120, "items": ["jar", "flask"] }
 ```
 
-One JSON object. The game gets it as `game.context.content` (no fetch needed). Later, teachers will change these values on the platform. An answer never goes here: it is served like every other file.
+One JSON object. The game gets it as `game.context.content` (no fetch needed). Later, teachers will change these values on the platform. An answer never goes here: it is served like every other file. At most 256 KB (error `content-too-big`): every play reads it, so keep big data in its own file and load it with `fetch(game.asset(path))`.
 
 ## puzzles.json
 
@@ -204,6 +204,7 @@ With the MCP server: `create_code_game`, then `get_upload_url` (a one-time link:
 - Zip at most 50 MB, at most 500 files, one file at most 25 MB, all files unpacked at most 100 MB.
 - Paths: at most 200 characters of `A–Z a–z 0–9 . _ - /`. No `..`, no leading `/`, no links, no file twice.
 - Dot files (`.DS_Store`) and `__MACOSX/` are dropped.
+- `content.json` at most 256 KB. Per puzzle input at most 50 answers; one `unlock` at most 64 KB as JSON.
 - File types: `html js mjs css json txt vtt webp png jpg jpeg gif svg mp3 m4a ogg wav mp4 webm woff woff2`, and `md` (kept in the source, never served). Anything else stops the upload.
 
 ## What the game can and cannot do
