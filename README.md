@@ -24,8 +24,8 @@ The repository is private: you need read access on GitHub and a stored git crede
 | Path | Owner | Content |
 | --- | --- | --- |
 | `.claude-plugin/marketplace.json` | gradientzero | the marketplace `exitgame-ai` |
-| `plugins/exitgame/skills/sdk-code-game/` | gradientzero | skill: package format, game SDK, doctor, preview |
-| `plugins/exitgame/skills/sdk-upload/` | gradientzero | skill: upload and publish through the MCP server |
+| `plugins/exitgame/skills/make-game/` | gradientzero | skill: package format, game SDK, doctor, preview |
+| `plugins/exitgame/skills/publish-game/` | gradientzero | skill: upload and publish through the MCP server |
 | `plugins/exitgame/template/` | gradientzero | a small game that passes every check (copied from the editor) |
 | `plugins/exitgame/tools/` | gradientzero | `doctor.mjs` and `preview.mjs` (built in the editor repo) |
 | `plugins/exitgame/.mcp.json` | gradientzero | the platform's MCP server |

@@ -1,5 +1,5 @@
 ---
-name: sdk-code-game
+name: make-game
 description: Make or change a code game for the Exit-Game Editor (a game of your own HTML/JS, uploaded as a zip), check it with the game doctor and play it in the local preview. Use when the user asks to build, change, fix, check or preview an exit game, escape room or code game for the Exit-Game Editor.
 ---
 
@@ -11,10 +11,10 @@ newer. You do not need an account until you upload.
 
 Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
 
-- `${CLAUDE_PLUGIN_ROOT}/skills/sdk-code-game/code-game-format.md`: the package format (folder,
+- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/code-game-format.md`: the package format (folder,
   `manifest.json`, `meta.json`, texts, `content.json`, `puzzles.json`, `tests/playthrough.json`,
   statistics events, limits, offline rule). Read it before you write a file.
-- `${CLAUDE_PLUGIN_ROOT}/skills/sdk-code-game/game-sdk.md`: the game SDK API (`connect`, `t`,
+- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/game-sdk.md`: the game SDK API (`connect`, `t`,
   `saveState`, `puzzle.attempt`, hints, `track`, `finish`). It is written for code scenes; in a code game
   the texts come from `texts/<lang>.json`, and `scene.goto` and variables are for code scenes only.
 - `${CLAUDE_PLUGIN_ROOT}/template/`: a small game that passes every check. Start from it.
@@ -59,7 +59,7 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
    (needs Playwright on this computer: exit code 3 means no browser; then skip it, the platform
    plays the file after the upload).
 7. **Upload** when the doctor has no errors. With the plugin's MCP server: use the skill
-   `sdk-upload`. Without it: zip the folder contents (files at the zip root) and upload the zip
+   `publish-game`. Without it: zip the folder contents (files at the zip root) and upload the zip
    on the game's page on the platform.
 
 ## Rules
