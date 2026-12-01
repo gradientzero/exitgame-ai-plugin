@@ -1,7 +1,7 @@
 {
   "name": "exitgame",
   "displayName": "Exit-Game Editor",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Make code games for the Exit-Game Editor: format, game SDK, game doctor, local preview and upload through the platform's MCP server",
   "author": {
     "name": "gradientzero"
