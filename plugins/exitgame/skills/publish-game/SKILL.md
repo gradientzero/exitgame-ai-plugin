@@ -27,7 +27,8 @@ the skill `make-game` first: the doctor must report no errors.
 ## Steps
 
 1. **Check** once more: `node "${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs" <game-folder>`. Note the
-   version from the first line (`game-doctor <version>`). Use the local doctor for real games:
+   version from the first line (`game-doctor <version>`). On `poster-missing`, make the poster first
+   (skill `make-game`, step 3): without it the game card stays empty. Use the local doctor for real games:
    the MCP tool `check_package` takes only small zips (base64 in the request, about 3.9 MB), so
    it fails for most games with media.
 2. **Zip** the folder contents, files at the zip root, no dot files:

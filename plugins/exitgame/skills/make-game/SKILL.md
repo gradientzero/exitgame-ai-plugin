@@ -33,6 +33,10 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
    `src/` (one file per scene), media in `assets/` loaded with `game.asset(path)`. No files from
    other sites. For statistics beyond puzzles, hints and the finish (counted without code),
    declare events in `manifest.json` `events` and send them with `game.track(name, data)`.
+   **Poster:** replace the template's placeholder `assets/poster.svg` with a picture of this
+   game (its setting, mood and title) in the manifest `aspect` (1200×900 for 4:3). Teachers
+   pick games by it on the game card and the start page. An SVG you draw is fine; a `webp`,
+   `png` or `jpg` too. No answer in it. Keep `poster` in `manifest.json` pointing at it.
 4. **Playthrough.** Write `tests/playthrough.json` with the game: the steps that finish it (fill
    each puzzle's `answer`, click, `expectFinished`). Keep it up to date when the game changes.
 5. **Check** with the game doctor. It checks the same way the upload does:

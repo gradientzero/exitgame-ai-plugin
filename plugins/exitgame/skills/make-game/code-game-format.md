@@ -52,7 +52,7 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
 - `sdk`: the game SDK API versions your game speaks. Today `[1]`.
 - `entry`: start page. Default `index.html`.
 - `version`: your own label. The game gets it as `game.context.gameVersion`, so it can migrate an old saved state.
-- `poster`: the picture on the game card and the start page.
+- `poster`: the picture on the game card and the start page (`webp`, `png`, `jpg` or `svg` in `assets/`, in the game's aspect: 1200×900 for 4:3). Not required, but the doctor warns without one (`poster-missing`): a game without it shows an empty card.
 - `aspect`: `4:3` (default, iPad) or `16:9`.
 - `scenes`: names for puzzle `sceneId` and for the teacher's statistics.
 - `parameters`: values a teacher may change later. Same keys as widget settings (`label`, `description`, `min`, `max`, `step`, `integer`, `options`, `control`), plus `type` (`number`, `string`, `boolean`) and `default`. No editor form yet.

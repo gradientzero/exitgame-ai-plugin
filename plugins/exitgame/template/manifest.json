@@ -4,6 +4,7 @@
   "sdk": [1],
   "version": "1.0",
   "aspect": "4:3",
+  "poster": "assets/poster.svg",
   "scenes": [{ "id": "start", "name": "Start" }],
   "events": { "gave-up": { "fields": { "tries": "number" } } }
 }
