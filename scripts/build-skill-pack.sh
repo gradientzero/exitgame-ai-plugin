@@ -21,15 +21,31 @@ mkdir -p "$pack" "$chat/files"
 cp "$plugin/skills/make-game/"*.md "$pack/"
 cp -R "$plugin/template" "$plugin/tools" "$pack/"
 cp "$root/LICENSE" "$pack/"
-rm -f "$pack/tools/SOURCE.txt"
+# A chat has no local preview (nobody can open a link into the sandbox) and no MCP server.
+rm -f "$pack/tools/SOURCE.txt" "$pack/tools/preview.mjs"
 # In the pack every file sits in the skill folder, not in a plugin.
 sed -i.bak \
   -e 's#${CLAUDE_PLUGIN_ROOT}/skills/make-game/#${CLAUDE_PLUGIN_ROOT}/#g' \
   -e 's#${CLAUDE_PLUGIN_ROOT}#<skill folder>#g' \
+  -e 's#, check it with the game doctor and play it in the local preview\.# and check it with the game doctor.#' \
+  -e 's#, check or preview an#, or check an#' \
+  -e '/tools\/preview\.mjs`: the local preview/d' \
   "$pack/SKILL.md"
 rm "$pack/SKILL.md.bak"
-grep -q 'CLAUDE_PLUGIN_ROOT' "$pack/SKILL.md" && { echo "SKILL.md still names the plugin root" >&2; exit 1; }
+# Steps 6 (preview) and 7 (upload with publish-game) become the chat steps.
+node -e '
+  const fs = require("fs");
+  const [file, steps] = process.argv.slice(1);
+  const s = fs.readFileSync(file, "utf8");
+  const from = s.indexOf("6. **Preview**"), to = s.indexOf("## Rules");
+  if (from < 0 || to < from) { console.error("SKILL.md: steps 6-7 not found"); process.exit(1); }
+  fs.writeFileSync(file, s.slice(0, from) + fs.readFileSync(steps, "utf8") + s.slice(to));
+' "$pack/SKILL.md" "$root/skill-pack/chat-steps.md"
 cat "$root/skill-pack/chat-notes.md" >> "$pack/SKILL.md"
+if grep -nE 'CLAUDE_PLUGIN_ROOT|preview|publish-game|MCP' "$pack/SKILL.md"; then
+  echo "SKILL.md of the pack still names something the pack lacks (lines above)" >&2
+  exit 1
+fi
 find "$out" -name .DS_Store -delete
 (cd "$out" && zip -qr -X "exitgame-skill-pack-$version.zip" make-game)
 

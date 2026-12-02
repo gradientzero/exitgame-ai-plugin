@@ -1,7 +1,8 @@
 # Manual tests: skill pack (EGM-389)
 
-CI builds both packs and runs the doctor from the claude.ai pack's template. It cannot test the
-packs inside the AI tools: that needs paid accounts and a person. Run these before you tell
+CI builds both packs and checks that the pack's `SKILL.md` names no preview, MCP or
+`publish-game`. It runs nothing from inside the packs (the doctor runs on the plugin's template),
+and it cannot test the packs inside the AI tools: that needs paid accounts and a person. Run these before you tell
 teachers about a new pack, and write the result (date, tool, plan, pass/fail, notes) in the
 table at the end.
 

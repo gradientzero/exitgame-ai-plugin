@@ -25,7 +25,8 @@ Die Menünamen können in deiner Sprache etwas anders heißen.
 1. Öffne claude.ai → **Einstellungen** → **Fähigkeiten** und schalte
    **Code-Ausführung und Dateierstellung** ein.
 2. Geh zu **Anpassen** → **Skills** → **+** → **Skill erstellen** → **Skill hochladen**.
-3. Wähle `exitgame-skill-pack-….zip`. Entpacke die Datei vorher nicht.
+3. Wähle `exitgame-skill-pack-….zip`. Entpacke die Datei vorher nicht. (Siehst du nur einen
+   Ordner? Siehe „Wenn etwas nicht klappt“ ganz unten.)
 4. Der Skill `make-game` steht jetzt in deiner Liste. Lass ihn eingeschaltet.
 
 ### ChatGPT (und andere KI-Tools)
@@ -56,7 +57,8 @@ Mach es dort genauso.
 > die neue ZIP-Datei.
 
 Die KI plant das Spiel, schreibt es und prüft es. Am Ende bekommst du eine ZIP-Datei zum
-Herunterladen. Speichere sie auf deinem Computer. Entpacke sie nicht.
+Herunterladen. Speichere sie auf deinem Computer. Entpacke sie nicht. (Safari entpackt von
+selbst: siehe „Wenn etwas nicht klappt“.)
 
 Tipp: Bleib in einem Chat, solange du an einem Spiel arbeitest. Dann weiß die KI noch, was sie
 gebaut hat.
@@ -82,6 +84,16 @@ Der Editor prüft die Datei und zeigt dir einen Bericht:
   Herunterladen.“ Bei Claude muss die Code-Ausführung eingeschaltet sein (Schritt 1).
 - **Der Skill lässt sich nicht hochladen:** Lade die ZIP-Datei so hoch, wie du sie bekommen
   hast, ohne sie zu entpacken oder umzubenennen.
+- **Statt einer ZIP-Datei liegt ein Ordner in „Downloads“ (Safari auf dem Mac):** Safari
+  entpackt Downloads von selbst. So machst du wieder eine ZIP-Datei:
+  - Skill für Claude (Ordner `make-game`): Klick den Ordner mit der rechten Maustaste an →
+    **„make-game“ komprimieren**.
+  - Spiel: Öffne den Ordner, markiere alle Dateien darin (cmd + A), rechte Maustaste →
+    **Komprimieren**. Wichtig: die Dateien, nicht den Ordner selbst.
+
+  Für immer abschalten: Safari →
+  **Einstellungen** → **Allgemein** → Haken bei **„Sichere“ Dateien nach dem Laden öffnen**
+  entfernen.
 - **„Code-Spiele sind für diesen Workspace noch nicht eingeschaltet“:** Melde dich bei uns,
   dann schalten wir sie ein.
 - **Du hast eine neue Version der Datei bekommen:** Bei Claude den alten Skill löschen und den
