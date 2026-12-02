@@ -257,6 +257,10 @@ Restart: a page reload (`location.reload()`, a link to another page) stops the g
 
 iPad (Safari): Safari does not use its cache for files the game loads later, and a `<video>` loads its film in parts from the network. So set `src` of pictures, sounds and films to `game.asset(path)`, not to the plain path, if the game must keep working without a connection. Files your page links in its HTML (scripts, styles) are loaded before `connect()` and need nothing.
 
+## Element ids (AI studio)
+
+In the platform's AI studio a teacher clicks an element in the preview to say what to change. The SDK then reports the clicked element's tag and text and the nearest `data-id` (else `id`) on it or a parent. So give every element a teacher may want to change (titles, buttons, pictures, inputs, characters) a short, unique `data-id` or `id` that is also in your code, for example `<button data-id="door">`. While the teacher picks, the game gets no clicks, taps or keys.
+
 ## Statistics (game events)
 
 The platform records how the game is played, without code from you: the start, puzzle attempts (right or wrong; a wrong answer only as a rounded number or a short hash, never the text), hints shown, the scene (from the `sceneId` of the puzzle the game works on), restarts, the finish and idle time (no input for a minute or more). For anything else, declare an event in `manifest.json` `events` and send it:
