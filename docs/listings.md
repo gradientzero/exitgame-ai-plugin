@@ -1,7 +1,9 @@
 # Store listings (EGM-434)
 
 Texts and material for the store listings of the `exitgame` plugin and the platform's MCP server
-(`https://exitgames-editor.com/mcp`). Requirements checked on **2026-11-29**. Store rules change
+(`https://exitgames-editor.com/mcp`). Requirements checked on **2026-11-29**, re-checked on **2026-12-02** (Claude plugin
+checklist, Claude connector submission, ChatGPT plugin submission). No submission made yet: the
+owner decides the timing. Store rules change
 often: check the linked pages again before each submission.
 
 ## 1. What each store requires
@@ -17,16 +19,22 @@ often: check the linked pages again before each submission.
 | VS Code install link (`vscode:mcp/install`) | a link on our docs page | No | No | [VS Code MCP](https://code.visualstudio.com/api/extension-guides/ai/mcp) |
 | Open MCP Registry (preview) | `server.json` with a remote URL, no package | No | No | [registry quickstart](https://modelcontextprotocol.io/registry/quickstart) |
 
-Blockers and gaps found today:
+Blockers and gaps (2026-12-02):
 
 - **Claude plugin directory:** the repo must become public before the listing goes live.
   The bundled `tools/doctor.mjs` and `tools/preview.mjs` are minified, so the security scan holds
-  each version for a reviewer ("commit readable source"). The plugin folder has no README of its
-  own README and icon now (`plugins/exitgame/README.md`, `plugins/exitgame/.claude-plugin/icon.png`).
-  The first icon saved in the portal stays the listing icon.
+  each version for a reviewer ("commit readable source"). Both stay under the 256 KiB hold limit
+  (125 KB and 147 KB). The plugin folder has its own README and icon
+  (`plugins/exitgame/README.md`, `plugins/exitgame/.claude-plugin/icon.png`). The first icon saved
+  in the portal stays the listing icon. A marketplace repo with several plugins: submit each plugin
+  folder on its own (we have one).
 - **Cursor Marketplace:** not possible with CC BY-NC-ND (needs open source). Deep links work.
 - **ChatGPT:** **blocked: no terms of service URL exists yet (owner, 2026-11-30).** Also needs a demo video, 5 positive + 3 negative test cases,
-  a verified OpenAI organisation and a project without EU data residency.
+  a verified OpenAI organisation, a project without EU data residency (2026-11-27; not mentioned
+  on the submission page on 2026-12-02, check again) and, new on 2026-12-02, **domain
+  verification**: a challenge token as plain text at
+  `https://exitgames-editor.com/.well-known/openai-apps-challenge`. Starter prompts
+  (`defaultPrompt`): at most 3, each ≤ 128 characters.
 - **Claude connector directory:** needs OAuth (EGM-432) and `title` + `readOnlyHint` /
   `destructiveHint` on every tool. Both are built on the platform (2026-11-30); submit once they
   are live in production.
@@ -161,7 +169,112 @@ licence changes) and a ChatGPT demo video, prepare these:
 Use a test account with neutral sample games. No real pupils' or customers' data, no real
 names.
 
-## 5. Still open
+## 5. Tools and safety annotations
+
+Source: `apps/editor/server/utils/mcp/tools.ts` in the editor repo (develop `3736330`,
+2026-12-02). Every tool sets `title`, `readOnlyHint`, `destructiveHint`, `idempotentHint` and
+`openWorldHint: false` (only our own data). A tool without an entry in `TOOL_META` fails at
+startup, so the list cannot drift silently. The Claude portal syncs these from the server; this
+table is for the ChatGPT form and our docs page. "Publish" tools need a connection where the user
+ticked "Allow this app to publish games".
+
+| Tool | Title | Kind | Read-only | Destructive | What it does (listing text) |
+| --- | --- | --- | --- | --- | --- |
+| `list_workspaces` | List workspaces | read | yes | no | Lists the workspaces you can work in and your role. |
+| `list_games` | List games | read | yes | no | Lists the games of a workspace, newest change first. |
+| `get_game` | Get game summary | read | yes | no | Shows a game's scenes, languages, counts and links. |
+| `get_scene` | Get scene | read | yes | no | Shows the elements of one scene. |
+| `get_element` | Get element | read | yes | no | Shows one element with all its settings. |
+| `get_rules` | Get rules | read | yes | no | Shows the game rules (triggers, conditions, actions). |
+| `get_variables` | Get variables | read | yes | no | Shows the game variables. |
+| `list_widgets` | List widgets | read | yes | no | Lists the puzzle widgets a game can use. |
+| `list_assets` | List media files | read | yes | no | Lists your pictures, sounds and videos. |
+| `list_asset_tags` | List media tags | read | yes | no | Lists the tags of your media files. |
+| `view_asset` | View media file | read | yes | no | Shows one picture from your media. |
+| `validate_game` | Check game for errors | read | yes | no | Checks a game for broken links and errors. |
+| `check_playthrough` | Check that the game can be won | read | yes | no | Walks the rules and tells whether the game can be finished. |
+| `view_scene` | View scene picture | read | yes | no | Shows the last saved picture of a scene. |
+| `get_play_url` | Get play links | read | yes | no | Gives the links to play and to edit a game. |
+| `export_game` | Export game | read | yes | no | Gives the game as a file. |
+| `list_snapshots` | List saved copies | read | yes | no | Lists the copies saved before each change. |
+| `get_translations` | Get translations | read | yes | no | Shows the texts of one language and their state. |
+| `check_package` | Check code-game package | read | yes | no | Checks a code-game zip without saving it. |
+| `get_version_status` | Get code-game version check | read | yes | no | Shows the content check of a code-game version. |
+| `pencil_status` | Get pencil status | read | yes | no | Shows who may edit a shared game right now. |
+| `create_game` | Create game | write | no | no | Creates an empty game. |
+| `duplicate_game` | Duplicate game | write | no | no | Copies a game. |
+| `import_game` | Import game | write | no | no | Creates a game from a game file. |
+| `create_code_game` | Create code game | write | no | no | Creates an empty code game. |
+| `get_upload_url` | Get upload link | write | no | no | Gives a one-time link to upload a code-game version. |
+| `run_playthrough` | Play code-game version in a browser | write | no | no | Plays the test steps of a version in a browser on the platform. |
+| `add_language` | Add language | write | no | no | Adds a language to a game. |
+| `request_pencil` | Request pencil | write | no | no | Asks the editor of a shared game for the right to edit. |
+| `take_pencil` | Take pencil | write | no | no | Takes the right to edit a shared game when nobody has it. |
+| `release_pencil` | Release pencil | write | no | no | Gives the right to edit back. |
+| `apply_operations` | Change game | write | no | **yes** | Changes scenes, elements and rules (a copy is saved first). |
+| `set_translations` | Set translations | write | no | **yes** | Writes texts of one language. |
+| `restore_snapshot` | Restore saved copy | write | no | **yes** | Brings back a saved copy (the current state is saved first). |
+| `delete_game` | Delete game | write | no | **yes** | Deletes a game for good (asks for confirmation). |
+| `publish_version` | Publish code-game version | publish | no | **yes** | Makes a code-game version the one players get. |
+
+Totals: 21 read-only, 15 write (5 destructive). No tool generates pictures, video or sound
+(Claude compliance item "AI media generation").
+
+## 6. Reviewer test account (placeholder)
+
+Not created yet. Do not put credentials in this repo or in the Claude portal: Claude reviewers
+ask by email (Verified review only), ChatGPT takes them in the dashboard form "Review details".
+
+- Account: `<TODO: e-mail of a dedicated reviewer account, not a person>`
+- Login URL: `<TODO: confirm the login page, https://exitgames-editor.com/…>`
+- Password: `<TODO: stored in the team password manager, entry "MCP reviewer">`
+- Must have: teacher role, a personal workspace with code games turned on, 2–3 neutral sample
+  games (one block game, one code game with a published version, one with two languages), no
+  real pupils' or customers' data.
+- Must not have: MFA, e-mail or SMS codes, magic links, an expiry date, a sign-up step.
+- Sign-in steps for the reviewer: `<TODO: 1. connect the server URL https://exitgames-editor.com/mcp,
+  2. log in with the account above, 3. click Allow (tick "Allow this app to publish games" to
+  test publish_version)>`
+- After each review: reset the sample games (`restore_snapshot` or re-import).
+
+## 7. Policy checklist (before any submission)
+
+Claude directory ([policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy),
+[terms](https://support.claude.com/en/articles/13145338-anthropic-software-directory-terms),
+[review criteria](https://claude.com/docs/connectors/building/review-criteria)):
+
+- [ ] Every tool has `title` and `readOnlyHint`/`destructiveHint` (done on the platform, see §5).
+- [ ] OAuth 2.0 live in production (EGM-432), WAF lets `160.79.104.0/21` reach `/mcp` and OAuth.
+- [ ] Tool descriptions describe behaviour only: no instructions to the model, no promotion.
+- [ ] Errors say what to do (no bare "Internal Server Error").
+- [ ] No AI picture, video or sound generation exposed as a tool.
+- [ ] No reading of chat history, Claude memory or user files; no profiles from conversations.
+- [ ] Public docs page for the AI connection (setup, use, troubleshooting) by publish date.
+- [ ] Privacy policy covers the AI connection: data, purpose, storage, sharing, retention, contact.
+- [ ] Support contact (e-mail or URL).
+- [ ] At least three working example prompts (§3).
+- [ ] Plugin: repo public before go-live; README describes everything run, sent, fetched (done);
+      `LICENSE` (done); no `.DS_Store`; files < 256 KiB or accept a reviewer hold.
+- [ ] Data-handling question "intended for people under 18": answer **no** (teachers and adult
+      authors).
+
+ChatGPT ([guidelines](https://developers.openai.com/apps-sdk/app-submission-guidelines),
+[submission](https://developers.openai.com/plugins/deploy/submission)):
+
+- [ ] Terms of service URL exists (**blocker**).
+- [ ] Organisation verified; domain challenge served; project without EU data residency.
+- [ ] `readOnlyHint`, `destructiveHint`, `openWorldHint` set on every tool (done, §5).
+- [ ] Suitable for 13–17, does not target under 13: listing says "for teachers".
+- [ ] No sales, plans or upgrades shown inside tool answers.
+- [ ] Demo video URL; 5 positive + 3 negative test cases run with the test account (§3, §6).
+
+Schools and legal:
+
+- [ ] Privacy policy section "AI tools": the AI provider (Anthropic, OpenAI) is chosen by the
+      user and is under the user's or school's own contract.
+- [ ] Data processing note for schools (school = controller, we = processor).
+
+## 8. Still open
 
 - Docs URL and support email.
 - **Terms of service URL: none exists yet. Blocks the ChatGPT submission.**

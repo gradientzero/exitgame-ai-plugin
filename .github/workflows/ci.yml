@@ -31,6 +31,9 @@ jobs:
           claude plugin validate .
           claude plugin validate plugins/exitgame
 
+      - name: Skills have a valid name and description (ours and the content team's)
+        run: node scripts/check-skills.mjs
+
       - name: Doctor on the template
         run: node plugins/exitgame/tools/doctor.mjs plugins/exitgame/template
 
@@ -44,3 +47,33 @@ jobs:
         with:
           name: skill-pack
           path: dist/*.zip
+
+  # A tag exitgame--v<version> (from `claude plugin tag`) makes a GitHub release with both skill
+  # packs as assets. Plugin users do not need it: they update through the marketplace.
+  release:
+    needs: check
+    if: startsWith(github.ref, 'refs/tags/exitgame--v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: skill-pack
+          path: dist
+      - name: Tag matches plugin.json
+        run: |
+          version="$(node -p "require('./plugins/exitgame/.claude-plugin/plugin.json').version")"
+          [ "$GITHUB_REF_NAME" = "exitgame--v$version" ] || { echo "Tag $GITHUB_REF_NAME but plugin.json says $version"; exit 1; }
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A re-run finds the release already there: replace its assets instead.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "$GITHUB_REF_NAME" \
+              --notes "Skill pack for claude.ai (exitgame-skill-pack-*.zip) and for ChatGPT and other AI tools (exitgame-chat-pack-*.zip). How to use them: docs/lehrkraefte.md. Claude Code users update with /plugin marketplace update exitgame-ai."
+          fi

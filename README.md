@@ -30,6 +30,8 @@ The repository is private: you need read access on GitHub and a stored git crede
 | `plugins/exitgame/tools/` | gradientzero | `doctor.mjs` and `preview.mjs` (built in the editor repo) |
 | `plugins/exitgame/.mcp.json` | gradientzero | the platform's MCP server |
 | `plugins/exitgame/content-skills/` | content team | content skills |
+| `docs/anleitung.md` | content team | German how-to for the content team |
+| `skill-pack/` | gradientzero | extra text for the skill pack without MCP (EGM-389) |
 
 ## What the plugin runs, sends and fetches
 
@@ -52,12 +54,18 @@ editor repo (`tools/SOURCE.txt` names the commit).
 - `scripts/sync-from-editor.sh <editor-checkout>`: copy doctor, preview, template and format docs
   from a local editor checkout.
 - `scripts/smoke-preview.sh`: start the preview on the template and check it answers.
-- `scripts/build-skill-pack.sh`: build `dist/exitgame-skill-pack-<version>.zip`, the skill
-  without MCP for claude.ai and other AI tools (EGM-389). CI uploads it as an artifact.
+- `scripts/build-skill-pack.sh`: build the skill pack without MCP (EGM-389):
+  `dist/exitgame-skill-pack-<version>.zip` for claude.ai and `dist/exitgame-chat-pack-<version>.zip`
+  (`skill-pack/INSTRUCTIONS.md` plus files to attach) for ChatGPT and other AI tools. CI uploads
+  both as an artifact and, on a release tag, as release assets. Teacher how-to (German):
+  [docs/lehrkraefte.md](docs/lehrkraefte.md); manual checks: [docs/manual-tests.md](docs/manual-tests.md).
+- `scripts/check-skills.mjs`: check the name and description of every skill, ours and the
+  content team's.
 - Release: [docs/release.md](docs/release.md).
 
-CI (`.github/workflows/ci.yml`) validates the marketplace and plugin, runs the doctor on the
-template, smoke-tests the preview and builds the skill pack. It does not need the editor repo.
+CI (`.github/workflows/ci.yml`) runs on every pull request, on `main` and on release tags. It
+validates the marketplace and plugin, checks every skill, runs the doctor on the template,
+smoke-tests the preview and builds the skill packs. It does not need the editor repo.
 
 ## Licence
 

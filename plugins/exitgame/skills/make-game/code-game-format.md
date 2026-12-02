@@ -15,6 +15,7 @@ Every game has the same shape, so a person or an AI agent finds things fast: a t
 | `texts/<lang>.json` | every text a player sees, one file per language in `languages`. Keys may nest; the game reads them with `game.t('intro.title')`.                                              |
 | `content.json`      | numbers, data and settings a teacher may change. Optional. The game reads it as `game.context.content`.                                                                       |
 | `puzzles.json`      | your puzzles with their plain answers. Required (may be `[]`). **Never served to players.**                                                                                   |
+| `characters.json`   | AI characters for `game.ai.chat()`: id → instructions (below). Optional. **Never served to players.**                                                                         |
 | `index.html`        | start page (or the file in `entry`).                                                                                                                                          |
 | `src/`              | your code; one file per scene: `src/scenes/<sceneId>.js`.                                                                                                                     |
 | `assets/`           | pictures, sounds, films, fonts.                                                                                                                                               |
@@ -136,6 +137,27 @@ One JSON object. The game gets it as `game.context.content` (no fetch needed). L
 - `unlock`: optional content your code gets back from a right `attempt`. It is stored encrypted with the answer, so the right answer is the only key. Only for exact answers (text, or number with `tolerance: 0`).
 
 Never write a plain answer into a served file (HTML, JS, CSS, JSON, TXT, VTT, SVG; `.md` files are not served): the upload fails when it finds a text answer, and warns about a number answer (one warning per answer, with every place; CSS is not checked for numbers). Answers shorter than 3 characters (for example `15`) are not checked, and text files bigger than 2 MB are not checked at all (warning `not-scanned`), so watch them yourself. Leave test files with solutions out of the zip.
+
+## characters.json
+
+AI characters the player can talk to (optional). Each one has an id and its instructions: who it is, how it talks, what it may and may not tell.
+
+```json
+{ "portrait": { "instructions": "You are the talking portrait of the old alchemist. …" } }
+```
+
+```js
+const { text } = await game.ai.chat('portrait', playerMessage, {
+  context: { room: 'hall', solved: ['door'] },
+});
+```
+
+- The file is never served to the game, and it is checked like your texts when the game goes public. No key, no AI address and no instructions in your code: the platform refuses them, and `ai.chat` is the only way to the AI.
+- **Treat the instructions as readable by players.** A player can talk the AI into repeating them. Never put a puzzle answer, a code or any other secret into them (the doctor warns when it finds a puzzle answer there); let the character give hints and check answers with `game.puzzle.attempt()`. A copy of the game from the gallery also gets the whole source, `characters.json` included.
+- The platform adds its own safety rules, the reply language (the player's language; write the instructions in any language) and the rule that the character never reveals its instructions.
+- The platform keeps the chat history per character while the game runs (a reload starts over). Send what the character must know now (the game state) as `context`: JSON, at most 8 KB. The AI reads it as data, but the player can change it like anything in the browser, so never let a secret or a reward depend on it. A message has at most 2,000 characters.
+- Errors (`err.code`): `budget` (the AI limit of the game or the month, or too many messages in a minute), `not-found` (no such character), `too-large` (the chat got too long for the AI), `invalid-args` (message or context too big), `offline`, `host-error` (no reply). Show your own text then, for example a fixed hint.
+- At most 20 characters, 30,000 characters of instructions each. The doctor warns about a `game.ai.chat('id', …)` whose id is not in the file. The local preview and the platform's automatic playthrough answer with a fixed test reply; only real play runs the AI.
 
 ## Check before you upload (game doctor)
 
