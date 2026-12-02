@@ -77,3 +77,5 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
   repeating its instructions. Never put an answer, a code or any other secret there; let the
   character give hints and check answers with `game.puzzle.attempt()`.
 - Make it work with touch and mouse: buttons at least 48 px, no hover-only controls.
+- Give every element a teacher may want to change (titles, buttons, pictures, inputs) a unique
+  `data-id` (or `id`): the platform's AI studio picks elements by it.
