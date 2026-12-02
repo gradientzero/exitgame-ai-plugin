@@ -22,7 +22,7 @@ ChatGPT yet.
 - [ ] Claude does not offer the local preview link.
 - [ ] The answer gives a zip to download; files sit at the zip root.
 - [ ] Upload the zip in the editor as a new game: report is OK, the game can be won.
-- [ ] Download that game as zip from the manage page, attach it in a new chat, ask for a change
+- [ ] Download that game as zip (Verwalten → download icon in the version row), attach it in a new chat, ask for a change
       ("mach das Rätsel leichter"). Upload the result as **Neue Version hochladen**: the old
       version is still in the list.
 - [ ] Upload a broken zip on purpose (delete `puzzles.json`): the report is readable, without

@@ -4,17 +4,17 @@ Du kannst Code-Spiele für den Exit-Game Editor mit deinem eigenen KI-Abo bauen,
 Claude oder ChatGPT. Du brauchst dafür keine Verbindung zwischen KI und Editor. Du tauschst nur
 Dateien aus: Die KI gibt dir eine ZIP-Datei, du lädst sie im Editor hoch.
 
-<!-- TODO(EGM-389 editor part): Knopf-Namen für „Skill herunterladen“ und „Spiel herunterladen“
-     an die Oberfläche anpassen, sobald sie gebaut sind. -->
-
 ## Was du brauchst
 
 - Ein Konto im Exit-Game Editor, in dem Code-Spiele eingeschaltet sind.
 - Ein KI-Abo, zum Beispiel Claude Pro oder ChatGPT Plus.
-- Die Datei mit dem Spiel-Wissen für deine KI. Du findest sie im Editor bei
-  **Spiel erstellen** → **Code-Spiel** → **Mit meiner KI bauen**:
-  - für Claude: `exitgame-skill-pack-….zip`
-  - für ChatGPT und andere: `exitgame-chat-pack-….zip`
+- Das Paket mit dem Spiel-Wissen für deine KI. Du findest es im Editor bei
+  **Spiel erstellen** → **Code-Spiel** → **Mit meiner KI bauen** → **Zeig mir, wie** → Reiter
+  **Ohne Verbindung** (oder über den Menüpunkt **Mit deiner KI bauen**):
+  - **Paket für Claude** (`exitgame-skill-pack-….zip`)
+  - **Paket für ChatGPT und andere** (`exitgame-chat-pack-….zip`)
+
+  Dort führt dich auch **So geht es Schritt für Schritt** durch alles.
 
 ## 1. Einmal einrichten
 
@@ -50,7 +50,9 @@ Mach es dort genauso.
 
 **Bestehendes Spiel ändern:**
 
-1. Öffne im Editor das Spiel → **Verwalten** → lade das Spiel als ZIP-Datei herunter.
+1. Öffne im Editor das Spiel → **Verwalten**. Klick in der Zeile der Version, die du ändern
+   willst, auf das Download-Symbol (**Als ZIP herunterladen**). Die Datei heißt wie dein Spiel
+   und die Version, zum Beispiel `mein-spiel-1-0.zip`.
 2. Hänge die ZIP-Datei im Chat an und schreib, was sich ändern soll:
 
 > Hier ist mein Spiel. Mach das zweite Rätsel leichter und ergänze Englisch. Gib mir am Ende

@@ -3,7 +3,7 @@
 
 `<skill folder>` is the folder of this skill.
 
-- **Start.** If the user attached a game zip (downloaded from the game's manage page), unzip it
+- **Start.** If the user attached a game zip (downloaded on the game's manage page, **Verwalten** → download icon in the version's row), unzip it
   into a new folder and work there. Otherwise copy `<skill folder>/template` into a new folder.
 - **Check** with `node <skill folder>/tools/doctor.mjs <game-folder>`. If `node` is missing or
   older than 22, say so in one line, check the rules of `code-game-format.md` by hand, and tell

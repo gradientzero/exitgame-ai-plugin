@@ -15,8 +15,8 @@ Files the user attached to this project or GPT:
 
 ## Steps
 
-1. **Start.** Changing a game: the user attaches the game zip from the game's manage page. Unzip
-   it and read `GAME.md` and `AGENTS.md` first. New game: unzip `exitgame-files.zip` and copy
+1. **Start.** Changing a game: the user attaches the game zip (**Verwalten** → download icon
+   in the version's row). Unzip it and read `GAME.md` and `AGENTS.md` first. New game: unzip `exitgame-files.zip` and copy
    `template/` into a new folder. Without code execution: write the files from the format doc and
    the template's shape.
 2. **Plan** in a few lines: scenes, the puzzle in each scene, its answer, how the player gets to
