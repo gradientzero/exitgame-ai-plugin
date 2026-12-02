@@ -57,6 +57,7 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
 - `scenes`: names for puzzle `sceneId` and for the teacher's statistics.
 - `parameters`: values a teacher may change later. Same keys as widget settings (`label`, `description`, `min`, `max`, `step`, `integer`, `options`, `control`), plus `type` (`number`, `string`, `boolean`) and `default`. No editor form yet.
 - `events`: the game's own events for the teacher's statistics (see "Statistics" below). Name: `a–z`, `0–9`, `-`, at most 40 characters. Field types: `"number"`, `"boolean"` or a list of allowed texts. No free text (pupil privacy). At most 30 events, 8 fields each.
+- `features`: platform features that cost the game's AI budget and are off until you list them. Today only `"speech"` (`game.speech.say()` / `listen()`, below). The doctor warns when your code calls speech without it.
 - `title` is allowed here too (per language), but its place is `meta.json`.
 
 ## meta.json
@@ -99,6 +100,8 @@ Standard lists (also in the schema as `standardLists`). A value outside them is 
 ```
 
 Keys: at most 64 letters, digits, `_` and `-` per level (no dots inside a key); nest objects for groups. The game reads `game.t('intro.title')` and `game.t('wrong')`. `{name}` placeholders are filled from `game.t(key, { name })`. Every text a player sees belongs here, so the platform can translate it.
+
+**Add a language on the platform:** on the game's page in the dashboard, "Languages" → pick a language → "Add language". The AI translates `texts/<original>.json` of the newest version (puzzle answers stay as they are; `{name}` placeholders are kept), writes `texts/<lang>.json`, adds the language to `manifest.json` (and the title and description to `meta.json`) and builds a new version; publish it to let players use it. "Translate missing texts" fills only the keys a language lacks, "Translate again" redoes all of them. It costs the teacher's AI budget and counts as an upload (10 per hour). A text the AI could not translate keeps the original wording. Your next upload replaces the version: put the new `texts/<lang>.json` into your folder first (publish the version, then export the game).
 
 ## content.json
 
@@ -158,6 +161,19 @@ const { text } = await game.ai.chat('portrait', playerMessage, {
 - The platform keeps the chat history per character while the game runs (a reload starts over). Send what the character must know now (the game state) as `context`: JSON, at most 8 KB. The AI reads it as data, but the player can change it like anything in the browser, so never let a secret or a reward depend on it. A message has at most 2,000 characters.
 - Errors (`err.code`): `budget` (the AI limit of the game or the month, or too many messages in a minute), `not-found` (no such character), `too-large` (the chat got too long for the AI), `invalid-args` (message or context too big), `offline`, `host-error` (no reply). Show your own text then, for example a fixed hint.
 - At most 20 characters, 30,000 characters of instructions each. The doctor warns about a `game.ai.chat('id', …)` whose id is not in the file. The local preview and the platform's automatic playthrough answer with a fixed test reply; only real play runs the AI.
+
+## Read aloud and voice input (speech)
+
+```js
+await game.speech.say(game.t('intro.title')); // resolves when it has been read aloud
+const { text } = await game.speech.listen({ prompt: game.t('ask.name') });
+```
+
+- Turn it on in `manifest.json`: `"features": ["speech"]`. Without it both calls reject with `unsupported` (and the doctor warns).
+- `speech.say(text)`: the platform voice reads `text` (at most 2,000 characters; the language comes from the text). A newer `say` stops the one before (that one resolves). Browsers play sound only after a tap: call it from a button or after the player clicked something. Do not ship your own voice service or key.
+- `speech.listen({ prompt })`: the game frame has no microphone, so the platform shows its own window over the game with `prompt` as its title. The player speaks, sees the words, and taps "Done": it resolves with `{ text }` (may be empty). At most 2 minutes. The play language is used for the recognition.
+- Both cost the game's AI budget, like `ai.chat` (a member's play also costs their own; a member's preview only their own). Speech is expensive: reading one character aloud counts like 40 AI chat tokens (a text read before costs nothing), one listening counts like 2,000. Read short texts, and only on the player's request. Errors (`err.code`): `budget` (AI limit, or too much in a minute), `unsupported` (speech not turned on, no AI on this platform, no microphone, or the browser blocked the sound), `cancelled` (the player closed the voice window), `offline`, `host-error`. Always offer a typed answer or a button as well: some players have no microphone.
+- The local preview prints `say` and answers `listen` with a fixed test text; the platform's automatic playthrough reads nothing aloud and gets the same test text from `listen`.
 
 ## Check before you upload (game doctor)
 

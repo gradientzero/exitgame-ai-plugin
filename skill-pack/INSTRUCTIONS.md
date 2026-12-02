@@ -50,6 +50,12 @@ Files the user attached to this project or GPT:
 - The game must work offline after it loaded: load media with `game.asset(path)` and put the URL
   directly into `src` of `img`, `audio` and `video`.
 - Talk to the platform only through the SDK (`/vendor/game-sdk/game-sdk.js`).
+- Read aloud or voice input (`game.speech.say()` / `game.speech.listen()`): add
+  `"features": ["speech"]` to `manifest.json`, or both calls fail with `unsupported`. Always offer
+  a typed answer or a button too.
+- AI characters (`characters.json`, `game.ai.chat()`): players can talk a character into
+  repeating its instructions. Never put an answer, a code or any other secret there; let the
+  character give hints and check answers with `game.puzzle.attempt()`.
 - Touch and mouse: buttons at least 48 px, no hover-only controls.
 - Talk to the user without tech words: "Prüfung" instead of "doctor", "Datei" instead of
   "package". Use the user's language.

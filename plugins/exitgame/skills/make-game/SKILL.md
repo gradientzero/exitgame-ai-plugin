@@ -70,4 +70,10 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
   directly into `src` of `img`, `audio` and `video`. `fetch()` of such a URL may fail on the
   platform until its security rules allow it; prefer `src`.
 - Talk to the platform only through the SDK (`/vendor/game-sdk/game-sdk.js`).
+- Read aloud or voice input (`game.speech.say()` / `game.speech.listen()`): add
+  `"features": ["speech"]` to `manifest.json`, or both calls fail with `unsupported`. Always offer
+  a typed answer or a button too.
+- AI characters (`characters.json`, `game.ai.chat()`): players can talk a character into
+  repeating its instructions. Never put an answer, a code or any other secret there; let the
+  character give hints and check answers with `game.puzzle.attempt()`.
 - Make it work with touch and mouse: buttons at least 48 px, no hover-only controls.
