@@ -64,7 +64,46 @@ Verwaltungsseite des Spiels. Dort klickst du auf „Veröffentlichen“, sobald 
 
 ## Eigene Inhalts-Skills
 
-Eure Skills (zum Beispiel Ideen für Geschichten oder Rätsel) gehören in den Ordner
-`plugins/exitgame/content-skills/`. Schreib Claude: „Lege im Plugin-Repo einen Inhalts-Skill
-‚Rätselideen‘ an und schick ihn als Pull Request.“ Oder bearbeite die Dateien direkt auf
-github.com. Nach dem Zusammenführen und einer neuen Version bekommt ihr ihn mit dem Update.
+Ein Skill ist eine Textdatei mit Wissen für Claude, zum Beispiel „So schreiben wir Geschichten“
+oder „Gute Rätsel für Klasse 5“. Eure Skills gehören in den Ordner
+`plugins/exitgame/content-skills/`, ein Unterordner pro Skill, darin eine Datei `SKILL.md`.
+Dieser Ordner gehört euch. Die anderen Ordner (`skills/`, `tools/`, `template/`) pflegen wir.
+
+Jede `SKILL.md` beginnt mit einem kurzen Kopf:
+
+```
+---
+name: raetselideen
+description: Ideen für Rätsel in Mathe-Escape-Games. Nutze das, wenn jemand Rätsel plant.
+---
+```
+
+Der Name ist gleich wie der Ordnername: nur Kleinbuchstaben, Zahlen und Bindestriche, keine
+Umlaute. Darunter schreibt ihr den Text ganz normal.
+
+### Weg 1: mit Claude Code (empfohlen)
+
+1. Bitte Claude einmal: „Hol mir das Repo `gradientzero/exitgame-ai-plugin` in den Ordner
+   Plugin-Repo.“ Öffne Claude Code in diesem Ordner.
+2. Schreib, was du willst, zum Beispiel: „Lege einen Inhalts-Skill ‚Rätselideen‘ an mit diesen
+   Punkten: …“ oder „Ändere im Skill ‚Rätselideen‘ den Abschnitt über Bruchrechnen.“
+3. Schreib: „Schick das als Pull Request.“ Claude gibt dir einen Link.
+
+### Weg 2: im Browser auf github.com
+
+1. Öffne <https://github.com/gradientzero/exitgame-ai-plugin> und geh in den Ordner
+   `plugins/exitgame/content-skills/`.
+2. Neue Datei: **Add file** → **Create new file**. Tippe als Namen `raetselideen/SKILL.md`
+   (der Schrägstrich legt den Ordner an). Bestehende Datei: Datei öffnen → Stift-Symbol.
+3. Unten auf **Commit changes…** klicken, **Create a new branch** wählen, dann
+   **Propose changes** und **Create pull request**.
+
+### Was danach passiert
+
+1. Die automatische Prüfung läuft (ein paar Minuten). Ein grüner Haken heißt: alles gut. Ein
+   rotes Kreuz: Klick auf **Details**, dort steht, was fehlt (zum Beispiel „no description“).
+   Bitte Claude: „Behebe den Fehler im Pull Request.“
+2. Wir schauen kurz drüber und führen den Pull Request zusammen.
+3. Wir geben eine neue Version heraus. Ab dann bekommt ihr den Skill mit dem Update (siehe
+   „Aktuell bleiben“), danach Claude Code neu starten. Welche Version du hast, siehst du unter
+   `/plugin` → „Installed“ → `exitgame`.
