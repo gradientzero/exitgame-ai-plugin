@@ -6,8 +6,7 @@ You describe the game you want. The AI writes it, checks that it works and can b
 you a zip file. You upload the zip to the editor. With Claude Code, the AI can also upload it for
 you.
 
-German how-to for the content team: [docs/anleitung.md](docs/anleitung.md).
-German how-to for teachers: [docs/lehrkraefte.md](docs/lehrkraefte.md).
+**Deutsch:** [weiter unten](#deutsch).
 
 ## How it works
 
@@ -23,6 +22,34 @@ flowchart LR
 
 Your players see the game only after you click **Publish** in the editor.
 
+## What a game is made of
+
+Every game is one zip with the same folders and files. So you (or the AI) always know where to
+look. To change a text, you only touch `texts/`. To change a number, only `content.json`.
+
+| File or folder | What is in it |
+| --- | --- |
+| `texts/de.json`, `texts/en.json`, … | every text a player sees, one file per language |
+| `puzzles.json` | the puzzles, their answers and hints. Players never see this file. |
+| `content.json` | numbers and settings a teacher may change |
+| `meta.json` | title, description, subject, grades, play time (for the game catalog) |
+| `manifest.json` | technical settings: languages, scenes, start page |
+| `characters.json` | optional: AI characters players can talk to. Players never see this file. |
+| `index.html`, `src/` | the game code, one file per scene (room) |
+| `assets/` | pictures, sounds, videos, fonts |
+| `tests/playthrough.json` | the steps that win the game. The check uses them to test that the game can be won. |
+| `GAME.md`, `AGENTS.md`, `CLAUDE.md` | short notes for people and AI: a map of the game and house rules |
+
+A few rules every game follows:
+
+- Answers live only in `puzzles.json`. The editor checks them, so players cannot read them in the
+  game code.
+- After loading, the game works without internet. It loads nothing from other websites.
+- It works with touch and mouse, for example on an iPad.
+
+Full details: [code-game-format.md](plugins/exitgame/skills/make-game/code-game-format.md). A
+small working example: [template/](plugins/exitgame/template/).
+
 ## Examples
 
 Write things like this to the AI:
@@ -35,8 +62,33 @@ Write things like this to the AI:
 > The upload shows this report: (paste the report). Fix it and give me a new zip.
 
 > Make a copy of my game "Pirate fractions" for a new class and change the story to space.
+> (Needs the connection to your editor account.)
 
 Tip: stay in one chat while you work on one game. Then the AI remembers what it built.
+
+### Call the skill directly
+
+Usually you do not need to. The AI picks the skill when you talk about exit games. If it does
+not, call the skill by name:
+
+| Tool | Make or change a game | Upload |
+| --- | --- | --- |
+| Claude Code | `/exitgame:make-game` | `/exitgame:publish-game` |
+| claude.ai, Claude Desktop | "Use the make-game skill." | (with the connector) "Upload the game." |
+| Codex | `$make-game` | "Upload the game." |
+| Cursor, VS Code | `/make-game` | "Upload the game." |
+
+Examples in Claude Code:
+
+```
+/exitgame:make-game Build an exit game about the water cycle for year 4, two rooms, in German
+/exitgame:make-game Check the game and start the preview
+/exitgame:publish-game Upload the game
+```
+
+The preview gives you a link like `http://127.0.0.1:8790/`. Open it in your browser and play
+the game. After an upload, Claude gives you the link to the game's manage page. You click
+**Publish** there.
 
 ## Set it up
 
@@ -109,6 +161,122 @@ instructions and files. Do the same there.
 
 The game check needs [Node.js](https://nodejs.org) 22 or newer on your computer. Without it, the
 upload runs the same check and shows you what is missing.
+
+## Deutsch
+
+Bau Exit-Games für den [Exit-Game Editor](https://exitgames-editor.com), indem du mit einer KI
+schreibst.
+
+Du beschreibst das Spiel, das du willst. Die KI schreibt es, prüft, ob es funktioniert und lösbar
+ist, und gibt dir eine ZIP-Datei. Die lädst du im Editor hoch. Mit Claude Code kann die KI das
+Spiel auch selbst hochladen.
+
+Ausführliche Anleitungen: [für das Content-Team](docs/anleitung.md) (Claude Code) und
+[für Lehrkräfte](docs/lehrkraefte.md) (Claude und ChatGPT ohne Verbindung).
+
+### So funktioniert es
+
+```mermaid
+flowchart LR
+    A["Du: beschreibst das Spiel"] --> B["KI schreibt das Spiel"]
+    B --> C["KI prüft es<br/>(Spiel-Doktor)"]
+    C -->|Fehler| B
+    C -->|fertig| D["ZIP-Datei"]
+    D --> E["Hochladen im<br/>Exit-Game Editor"]
+    E --> F["Durchspielen, dann<br/>Veröffentlichen"]
+```
+
+Deine Spielerinnen und Spieler sehen das Spiel erst, wenn du im Editor auf **Veröffentlichen**
+klickst.
+
+### Woraus ein Spiel besteht
+
+Jedes Spiel ist eine ZIP-Datei mit denselben Ordnern und Dateien. So weißt du (und die KI) immer,
+wo etwas steht. Für einen neuen Text änderst du nur `texts/`, für eine Zahl nur `content.json`.
+
+| Datei oder Ordner | Was darin steht |
+| --- | --- |
+| `texts/de.json`, `texts/en.json`, … | alle Texte, die Spielende sehen, eine Datei pro Sprache |
+| `puzzles.json` | die Rätsel mit Lösungen und Tipps. Spielende sehen diese Datei nie. |
+| `content.json` | Zahlen und Einstellungen, die eine Lehrkraft ändern darf |
+| `meta.json` | Titel, Beschreibung, Fach, Klassenstufen, Spieldauer (für den Spielekatalog) |
+| `manifest.json` | technische Einstellungen: Sprachen, Szenen, Startseite |
+| `characters.json` | optional: KI-Figuren, mit denen Spielende reden. Spielende sehen diese Datei nie. |
+| `index.html`, `src/` | der Spiel-Code, eine Datei pro Szene (Raum) |
+| `assets/` | Bilder, Töne, Videos, Schriften |
+| `tests/playthrough.json` | die Schritte, die das Spiel gewinnen. Die Prüfung testet damit, ob das Spiel lösbar ist. |
+| `GAME.md`, `AGENTS.md`, `CLAUDE.md` | kurze Notizen für Menschen und KI: Übersicht und Hausregeln |
+
+Regeln, die jedes Spiel einhält:
+
+- Lösungen stehen nur in `puzzles.json`. Der Editor prüft sie, so können Spielende sie nicht im
+  Code lesen.
+- Nach dem Laden läuft das Spiel ohne Internet. Es lädt nichts von anderen Webseiten.
+- Es geht mit Finger und Maus, zum Beispiel auf dem iPad.
+
+### Beispiele
+
+Schreib der KI zum Beispiel:
+
+> Bau mir ein Exit-Game über Brüche für Klasse 6. Drei Räume, eine Piratengeschichte, auf
+> Deutsch. Gib mir am Ende die ZIP-Datei.
+
+> Hier ist mein Spiel (ZIP-Datei angehängt). Mach das zweite Rätsel leichter und ergänze
+> Englisch.
+
+> Beim Hochladen kommt dieser Bericht: (Bericht einfügen). Behebe das und gib mir eine neue
+> ZIP-Datei.
+
+> Kopiere mein Spiel „Piraten-Brüche“ für eine neue Klasse und mach eine Weltraum-Geschichte
+> daraus. (Geht nur mit Verbindung zu deinem Editor-Konto.)
+
+Tipp: Bleib in einem Chat, solange du an einem Spiel arbeitest. Dann weiß die KI noch, was sie
+gebaut hat.
+
+Meist wählt die KI den Skill von selbst. Wenn nicht, ruf ihn mit Namen auf: in Claude Code
+`/exitgame:make-game` (Hochladen: `/exitgame:publish-game`), in Codex `$make-game`, in Cursor
+und VS Code `/make-game`, bei claude.ai „Nutze den Skill make-game.“
+
+```
+/exitgame:make-game Bau ein Exit-Game über den Wasserkreislauf für Klasse 4, zwei Räume, auf Deutsch
+/exitgame:make-game Prüfe das Spiel und starte die Vorschau
+/exitgame:publish-game Lade das Spiel hoch
+```
+
+### Einrichten
+
+Es gibt zwei Wege:
+
+- **Mit Verbindung zu deinem Editor-Konto** (MCP-Server `https://exitgames-editor.com/mcp`). Die
+  KI kann deine Spiele lesen und neue Versionen hochladen. Du meldest dich einmal an.
+- **Nur mit Dateien** (Skill-Paket oder Chat-Paket). Die KI macht die ZIP-Datei, du lädst sie
+  selbst hoch. Keine Anmeldung nötig. Die Pakete findest du im Editor: **Spiel erstellen** →
+  **Code-Spiel** → **Mit meiner KI bauen** → **Zeig mir, wie** → Reiter **Ohne Verbindung**.
+
+Die Menünamen können in deiner Sprache etwas anders heißen.
+
+**Claude Code (empfohlen):** Tippe `/plugin marketplace add gradientzero/exitgame-ai-plugin`,
+dann `/plugin install exitgame@exitgame-ai`. Anmelden: `/mcp` → `exit-games` → anmelden →
+**Erlauben**. Du brauchst Lesezugriff auf das private GitHub-Repository.
+
+**Claude (claude.ai und Claude Desktop):**
+
+1. **Einstellungen** → **Fähigkeiten**: **Code-Ausführung und Dateierstellung** einschalten.
+2. **Anpassen** → **Skills** → **+** → **Skill erstellen** → **Skill hochladen**. Wähle
+   `exitgame-skill-pack-….zip`, ohne sie zu entpacken.
+3. Optional, zum Hochladen aus dem Chat: **Anpassen** → **Connectors** → **+ Add** →
+   **Add custom connector**, URL `https://exitgames-editor.com/mcp`.
+
+**ChatGPT:** Entpacke `exitgame-chat-pack-….zip`. Leg ein neues **Projekt** an. Kopiere den Text
+aus `INSTRUCTIONS.md` in die **Anweisungen** des Projekts. Füge unter **Dateien**
+`code-game-format.md`, `game-sdk.md` und `exitgame-files.zip` hinzu. Andere Chat-Tools: genauso
+in deren Projekten oder Assistenten.
+
+**Codex, Cursor, VS Code:** Verbindung und Skill-Ordner wie oben im englischen Teil
+([Set it up](#set-it-up)). Die Befehle sind dieselben.
+
+Für die Prüfung brauchst du [Node.js](https://nodejs.org) 22 oder neuer. Ohne Node.js prüft der
+Editor beim Hochladen und zeigt dir, was fehlt.
 
 ## What runs where
 
