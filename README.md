@@ -110,6 +110,9 @@ There are two ways to give the AI what it needs:
 This gives you everything: the game skill, the check, a preview on your computer, and the
 connection. To log in: type `/mcp` → `exit-games` → log in → **Allow**.
 
+To use another server (for example the test server), start Claude Code with
+`EXITGAME_MCP_URL=https://develop.exitgames-editor.com/mcp claude`.
+
 The repository is private. You need read access on GitHub and a stored git login
 (`gh auth login`, then `gh auth setup-git`). To update: `/plugin marketplace update exitgame-ai`.
 
