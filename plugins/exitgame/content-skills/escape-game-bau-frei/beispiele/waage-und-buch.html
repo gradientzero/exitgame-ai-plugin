@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Waage und Buch</title>
+<style>
+@font-face { font-family: Kalam; src: url(a/kalam-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: Literata; src: url(a/literata-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: Literata; src: url(a/literata-700.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: Cinzel; src: url(a/cinzel-700.woff2) format('woff2'); font-weight: 700; }
+:root { --grund: #08070a; --band: #17130f; --rand: #8a6a2e; --gold: #e8cf8a; --text: #f1e8d6; --leise: #b9ab91; --tinte: #3b2414; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grund: #08070a; --band: #17130f; --text: #f1e8d6; } }
+:root[data-theme="dark"] { --grund: #08070a; --band: #17130f; --text: #f1e8d6; }
+html, body { margin: 0; height: 100%; background: var(--grund); color: var(--text); overflow: hidden; touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; font-family: Literata, Georgia, serif; }
+#rahmen { position: fixed; inset: 0; display: grid; place-items: center; }
+#buehne { position: absolute; left: 0; top: 0; width: 1280px; height: 960px; transform-origin: 0 0; overflow: hidden; background: #000; }
+.szene { position: absolute; inset: 0; display: none; }
+.szene.an { display: block; }
+.bg { position: absolute; inset: 0; width: 1280px; height: 960px; }
+img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
+/* Kopfband */
+#kopf { position: absolute; left: 0; right: 0; top: 0; height: 96px; background: linear-gradient(#000c, #0000); display: flex; gap: 14px; align-items: center; padding: 0 22px; z-index: 50; }
+.knopf { font: 700 24px Literata, serif; color: var(--gold); background: #1d1812e6; border: 2px solid var(--rand); border-radius: 14px; padding: 12px 22px; cursor: pointer; }
+.knopf.an { background: #3a2c12; }
+#hinweis { position: absolute; left: 50%; top: 110px; transform: translateX(-50%); max-width: 900px; font: 400 24px Literata, serif; color: var(--text);
+  background: #120e0bdd; border: 1.5px solid var(--rand); border-radius: 14px; padding: 12px 22px; opacity: 0; transition: opacity .35s; z-index: 60; text-align: center; pointer-events: none; }
+#hinweis.zeigen { opacity: 1; }
+/* Leiste unten */
+.leiste { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(#0000, #000d 30%); z-index: 40; }
+.fach { position: absolute; bottom: 18px; width: 116px; height: 116px; border: 2px solid #8a6a2e99; border-radius: 16px; background: #1b1610cc; }
+.fach .name { position: absolute; left: 0; right: 0; bottom: -2px; font: 700 17px Literata, serif; color: var(--gold); text-align: center; }
+.einheit { font-family: Literata, serif; font-weight: 700; text-transform: none; }
+/* Waage */
+.teil { position: absolute; left: 0; top: 0; will-change: transform; }
+.gewicht { position: absolute; left: 0; top: 0; z-index: 20; touch-action: none; cursor: grab; }
+.gewicht img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 3px #0008); }
+.gewicht .zahl { position: absolute; left: 0; right: 0; text-align: center; font: 700 17px Cinzel, serif; color: #3d2a0c; text-shadow: 0 1px 0 #f3d88f99; pointer-events: none; }
+.gewicht .zahl .einheit { font-size: 13px; color: #3d2a0c; }
+.glas { position: absolute; z-index: 25; filter: drop-shadow(0 6px 6px #0009); }
+.glas img { position: absolute; left: 0; top: 0; width: 100%; }
+.glas::before { content: ''; position: absolute; inset: -20px -16px; }
+.krautleiste { position: absolute; z-index: 30; cursor: pointer; }
+.krautleiste::before { content: ''; position: absolute; inset: -32px; }
+#inventar { position: absolute; right: 18px; top: 8px; display: flex; gap: 10px; z-index: 55; }
+.platz { position: relative; width: 84px; height: 84px; border: 2px solid #8a6a2e99; border-radius: 14px; background: #1b1610cc; touch-action: none; }
+.platz img { position: absolute; inset: 6px 6px 22px; width: 72px; height: 56px; object-fit: contain; }
+.platz .name { position: absolute; left: -10px; right: -10px; bottom: 1px; font: 700 13px Literata, serif; color: var(--gold); text-align: center; white-space: nowrap; }
+/* Buch */
+#pultwelt { position: absolute; left: 0; top: 0; width: 1280px; height: 960px; perspective: 1700px; perspective-origin: 640px 120px; }
+#flaeche { position: absolute; left: 75px; top: 160px; width: 1130px; height: 525px; transform-origin: 50% 100%; transform: rotateX(31deg); transform-style: preserve-3d; }
+.buch { position: absolute; left: 565px; top: 16px; width: 0; height: 490px; transform-style: preserve-3d; }
+.block { position: absolute; top: 0; height: 490px; overflow: hidden; transform-style: preserve-3d; background: url(a/pergament.webp) center/cover; box-shadow: inset 0 0 40px #0005; }
+.block.rechts { left: 0; width: 400px; border-radius: 0 4px 4px 0; box-shadow: inset 0 0 40px #0005, 8px 10px 18px #000a; }
+.block.links { right: 0; width: 400px; border-radius: 4px 0 0 4px; box-shadow: inset 0 0 40px #0005, -9px 0 0 #3c2618, -12px 10px 18px #000a; }
+.kante { position: absolute; left: 0; right: 0; bottom: 0; transform-origin: 50% 100%; transform: rotateX(-90deg);
+  background: repeating-linear-gradient(#e9dfc4 0 1.5px, #b9ab8a 1.5px 3px); }
+.blatt { position: absolute; left: 0; top: 0; width: 400px; height: 490px; transform-style: preserve-3d; transform-origin: 0 50%; }
+.streifen { position: absolute; top: 0; height: 490px; transform-style: preserve-3d; transform-origin: 0 50%; }
+.seite { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-image: url(a/pergament.webp); background-size: 400px 490px; }
+.seite.hinten { transform: rotateY(180deg); }
+.schatten { position: absolute; inset: 0; pointer-events: none; }
+.deckel { position: absolute; left: 0; top: -6px; width: 412px; height: 502px; transform-style: preserve-3d; transform-origin: 0 50%; }
+.deckel .aussen { position: absolute; inset: 0; background: url(a/deckel.webp) center/cover; border-radius: 3px 8px 8px 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0 0 2px #2a1a10 inset; }
+.deckel .innen { position: absolute; inset: 0; border-radius: 8px 3px 3px 8px; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: #3c2618; }
+.deckel .innen::after { content: ''; position: absolute; inset: 14px 14px 14px 10px; background: url(a/pergament.webp) center/cover; filter: sepia(.5) brightness(.8); border-radius: 2px; }
+.text { position: absolute; left: 40px; right: 34px; top: 34px; font: 400 19px/1.36 Kalam, cursive; color: var(--tinte); }
+.text h3 { font: 700 23px/1.2 Kalam, cursive; margin: 0 0 8px; }
+.text ol { margin: 0; padding-left: 22px; }
+.spiegelt { transform: scaleX(-1); }
+.text .einheit { font-family: Kalam, cursive; font-weight: 400; }
+#tippbuch { position: absolute; z-index: 30; cursor: pointer; }
+#spiegel { position: absolute; z-index: 45; width: 200px; cursor: grab; touch-action: none; }
+#spiegel img { width: 100%; display: block; filter: drop-shadow(0 8px 8px #000a); }
+#spiegelglas { position: absolute; left: 26px; top: 22px; width: 148px; height: 176px; border-radius: 50%; overflow: hidden; opacity: 0; transition: opacity .3s; background: #e4dbc6; }
+#spiegelglas .lesbar { position: absolute; font: 400 13px/1.3 Kalam, cursive; color: var(--tinte); width: 118px; }
+#spiegelglas .lesbar h3 { font: 700 14px/1.2 Kalam, cursive; margin: 0 0 4px; }
+#spiegelglas .lesbar ol { margin: 0; padding-left: 16px; }
+#laden { position: absolute; inset: 0; display: grid; place-items: center; font: 400 26px Literata, serif; color: var(--leise); background: #000; z-index: 99; }
+</style>
+</head>
+<body>
+<div id="rahmen"><div id="buehne">
+  <div id="laden">Lädt …</div>
+  <div id="kopf">
+    <div class="knopf an" data-zu="waage">Waage</div>
+    <div class="knopf" data-zu="buch">Buch</div>
+    <div class="knopf" id="neu">Von vorn</div>
+  </div>
+  <div id="hinweis"></div>
+  <div id="inventar"><div class="platz" id="platz0"><img src="a/rezept_handspiegel_gross.webp" alt=""><span class="name">Handspiegel</span></div><div class="platz" id="platz1"></div><div class="platz" id="platz2"></div><div class="platz" id="platz3"></div></div>
+
+  <section class="szene an" id="s-waage">
+    <img class="bg" src="a/kammer.webp" alt="">
+    <img class="teil" id="staender" src="a/staender.webp" alt="">
+    <img class="teil" id="balken" src="a/balken.webp" alt="">
+    <div class="teil" id="schaleL"><img src="a/schale.webp" alt="" style="width:100%"></div>
+    <div class="teil" id="schaleR"><img src="a/schale.webp" alt="" style="width:100%"></div>
+    <img class="glas" id="glas" src="a/tisch_krautglas.webp" alt="">
+  </section>
+
+  <section class="szene" id="s-buch">
+    <img class="bg" src="a/pult.webp" alt="">
+    <div id="pultwelt"><div id="flaeche"><div class="buch" id="buch"></div></div></div>
+    <div id="tippbuch"></div>
+    <div id="spiegel" style="display:none"><img src="a/rezept_handspiegel_gross.webp" alt=""><div id="spiegelglas"><div class="lesbar" id="lesbar"></div></div></div>
+  </section>
+</div></div>
+
+<script>
+'use strict';
+// ---------- Bühne skalieren ----------
+const buehne = document.getElementById('buehne');
+let faktor = 1, ox = 0, oy = 0;
+function passen() {
+  const w = innerWidth, h = innerHeight;
+  faktor = Math.min(w / 1280, h / 960);
+  ox = (w - 1280 * faktor) / 2; oy = (h - 960 * faktor) / 2;
+  buehne.style.transform = `translate(${ox}px,${oy}px) scale(${faktor})`;
+}
+addEventListener('resize', passen); passen();
+const punkt = ev => ({ x: (ev.clientX - ox) / faktor, y: (ev.clientY - oy) / faktor });
+const $ = id => document.getElementById(id);
+
+// ---------- Ton ----------
+let ctx = null; const puffer = {};
+async function tonWecken() {
+  if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ctx = new AC();
+  for (const n of ['klick', 'richtig', 'klimpern', 'giessen', 'tuer_auf']) {
+    try { const b = await (await fetch(`a/${n}.mp3`)).arrayBuffer(); puffer[n] = await ctx.decodeAudioData(b); } catch (e) { /* ohne Ton */ }
+  }
+}
+function ton(n, laut = 0.6, rate = 1) {
+  if (!ctx || !puffer[n]) return; const q = ctx.createBufferSource(); q.buffer = puffer[n]; q.playbackRate.value = rate;
+  const g = ctx.createGain(); g.gain.value = laut; q.connect(g).connect(ctx.destination); q.start();
+}
+addEventListener('pointerdown', tonWecken, { once: true });
+
+let hinweisUhr = 0;
+function hinweis() { /* Grundregel (Team, 16.11.2026): keine Texteinblendungen, die Welt zeigt, was passiert */ }
+
+// ---------- Szenenwahl ----------
+let szene = 'waage';
+document.querySelectorAll('[data-zu]').forEach(k => k.addEventListener('click', () => wechsel(k.dataset.zu)));
+function wechsel(n) {
+  szene = n;
+  document.querySelectorAll('[data-zu]').forEach(k => k.classList.toggle('an', k.dataset.zu === n));
+  $('s-waage').classList.toggle('an', n === 'waage'); $('s-buch').classList.toggle('an', n === 'buch');
+  if (n === 'buch') buchZu();
+}
+$('neu').addEventListener('click', () => { if (szene === 'waage') waageNeu(); else buchZu(); });
+
+// =====================================================================
+// WAAGE: Teile, Physik, Gewichte, Kraut
+// =====================================================================
+const PX = 300, PY = 300;              // Drehpunkt des Balkens auf der Bühne
+const ST = { w: 148, h: 519, dreh: 86 }; // Ständer, Drehpunkt 86 px unter der Oberkante
+const BAL = { w: 395, h: 35.5, arm: 190, haken: 15 };
+const SCH = { w: 211, h: 378, mulde: 326 };  // Mulde: Höhe der Schalenfläche unter dem Ring
+const MAX = Math.asin(40 / BAL.arm);   // Anschlag: tiefere Schale liegt auf dem Tisch
+const GEW = { 50: { w: 62, h: 96, x: 795, y: 652 }, 20: { w: 50, h: 78, x: 872, y: 654 }, 10: { w: 41, h: 63, x: 936, y: 658 }, 5: { w: 33, h: 51, x: 998, y: 662 } };
+const st = $('staender'), bal = $('balken'), sL = $('schaleL'), sR = $('schaleR');
+st.style.width = ST.w + 'px'; st.style.height = ST.h + 'px';
+st.style.transform = `translate(${PX - ST.w / 2}px,${PY - ST.dreh}px)`;
+bal.style.width = BAL.w + 'px'; bal.style.height = BAL.h + 'px'; bal.style.transformOrigin = '50% 50%';
+for (const s of [sL, sR]) { s.style.width = SCH.w + 'px'; s.style.height = SCH.h + 'px'; s.style.transformOrigin = `${SCH.w / 2}px 4px`; }
+bal.style.zIndex = 6; st.style.zIndex = 5; sL.style.zIndex = 7; sR.style.zIndex = 7;
+
+let w = { th: 0, om: 0, phiL: 0, omL: 0, phiR: 0, omR: 0, hxL: null, hxR: null, vxL: 0, vxR: 0, liegt: 0 };
+const gew = {}; // wert -> { el, ort: 'kasten'|'L'|'R' }
+let kraut = 0;  // Gramm auf der rechten Schale
+const HAUFEN_G = 5, N_HAUFEN = 6, HB = 74;  // gleich große Häufchen zu 5 g, Breite auf der Bühne
+const haufenListe = [];                      // { el, i, ort: 'tisch' | 'R' | 'inv' }
+let krautGewogen = null;
+let haufen = null;
+
+function masse(seite) {
+  let m = 0; for (const [v, g] of Object.entries(gew)) if (g.ort === seite) m += Number(v);
+  return m + haufenListe.filter(h => h.ort === seite).length * HAUFEN_G;
+}
+function haken(seite, th) {
+  const s = seite === 'L' ? -1 : 1, dx = s * BAL.arm, dy = BAL.haken;
+  return { x: PX + dx * Math.cos(th) - dy * Math.sin(th), y: PY + dx * Math.sin(th) + dy * Math.cos(th) };
+}
+function schalePos(seite) { // Punkt der Mulde (Mitte) in Bühnenkoordinaten
+  const h = haken(seite, w.th), phi = seite === 'L' ? w.phiL : w.phiR;
+  return { x: h.x + Math.sin(-phi) * SCH.mulde, y: h.y + Math.cos(phi) * SCH.mulde, hx: h.x, hy: h.y };
+}
+let letzte = performance.now();
+function schritt(t) {
+  const dt = Math.min(0.033, (t - letzte) / 1000); letzte = t;
+  const L = masse('L'), R = masse('R');
+  // Echte Balkenwaage: Drehmoment der Differenz gegen das Rückstellmoment.
+  // Rückstellung kommt vom Schwerpunkt des Balkens unter dem Drehpunkt (K) und von der Last,
+  // weil die Haken etwas tiefer liegen als der Drehpunkt (C * Gesamtlast).
+  // Gleichgewicht: tan(th) = (R - L) / (K + C * (L + R)); mehr Last macht die Waage träger.
+  const K = 65, C = 1.24, G = 9.8, J = 40, d = 1.5;
+  const T = L + R;
+  const acc = G * ((R - L) * Math.cos(w.th) - (K + C * T) * Math.sin(w.th)) / (J + T);
+  w.om += (acc - d * w.om) * dt;
+  w.th += w.om * dt;
+  if (Math.abs(w.th) > MAX) {
+    const v = Math.abs(w.om);
+    w.th = Math.sign(w.th) * MAX; w.om = -w.om * 0.22;
+    if (v > 0.35) ton('klick', Math.min(0.5, v * 0.25), 0.7);
+  }
+  // Schalen pendeln: Beschleunigung des Hakens treibt sie an
+  for (const s of ['L', 'R']) {
+    const h = haken(s, w.th), key = s === 'L' ? 'hxL' : 'hxR', vk = s === 'L' ? 'vxL' : 'vxR';
+    const p = s === 'L' ? 'phiL' : 'phiR', o = s === 'L' ? 'omL' : 'omR';
+    if (w[key] === null) w[key] = h.x;
+    const vx = (h.x - w[key]) / Math.max(dt, 1e-4); const ax = (vx - w[vk]) / Math.max(dt, 1e-4);
+    w[key] = h.x; w[vk] = vx;
+    const amTisch = Math.abs(w.th) >= MAX - 0.002 && ((s === 'R') === (w.th > 0));
+    const g = amTisch ? 60 : 22, dd = amTisch ? 12 : 1.2;
+    w[o] += (-g * w[p] - dd * w[o] - Math.max(-900, Math.min(900, ax)) / 340) * dt;
+    w[p] += w[o] * dt; w[p] = Math.max(-0.35, Math.min(0.35, w[p]));
+  }
+  zeichneWaage();
+  requestAnimationFrame(schritt);
+}
+function zeichneWaage() {
+  bal.style.transform = `translate(${PX - BAL.w / 2}px,${PY - BAL.h / 2}px) rotate(${w.th}rad)`;
+  for (const s of ['L', 'R']) {
+    const h = haken(s, w.th), el = s === 'L' ? sL : sR, phi = s === 'L' ? w.phiL : w.phiR;
+    el.style.transform = `translate(${h.x - SCH.w / 2}px,${h.y - 4}px) rotate(${phi}rad)`;
+  }
+  // Gewichte in den Schalen mitführen
+  for (const s of ['L', 'R']) {
+    const liste = Object.entries(gew).filter(([, g]) => g.ort === s && !g.zieht).sort((a, b) => b[0] - a[0]);
+    const hier = haufenListe.filter(h => h.ort === s && !h.zieht);
+    const reihe = Math.min(3, hier.length), hBreite = reihe ? reihe * 50 + 6 : 0;
+    const breite = liste.reduce((a, [v]) => a + GEW[v].w + 2, 0) + hBreite;
+    const m = schalePos(s); let x = m.x - breite / 2;
+    // Häufchen in der Schale: bis zu drei nebeneinander, weitere versetzt darüber
+    const hx0 = x + liste.reduce((a, [v]) => a + GEW[v].w + 2, 0) + (hBreite ? 3 : 0);
+    hier.forEach((h, k) => { const lage = Math.floor(k / 3), j = k % 3;
+      const hx = hx0 + j * 50 + (lage % 2) * 25 - (HB - 50) / 2, hy = m.y - HB * 0.6 - lage * 20;
+      h.el.style.transform = `translate(${hx}px,${hy}px)`; h.el.style.zIndex = 31 + lage; });
+    for (const [v, g] of liste) { g.el.style.transform = `translate(${x}px,${m.y - GEW[v].h + 10}px) rotate(${(s === 'L' ? w.phiL : w.phiR) * 0.6}rad)`; x += GEW[v].w + 2; }
+  }
+}
+
+// ----- Gewichte -----
+function gewichtBauen(v) {
+  const el = document.createElement('div'); el.className = 'gewicht';
+  el.style.width = GEW[v].w + 'px'; el.style.height = GEW[v].h + 'px';
+  el.innerHTML = `<img src="a/gewicht_${v}.webp" alt=""><div class="zahl" style="top:${GEW[v].h * 0.52}px">${v}<span class="einheit"> g</span></div>`;
+  $('s-waage').appendChild(el);
+  gew[v] = { el, ort: 'kasten' };
+  inKasten(v, false);
+  ziehbar(el, {
+    start() { gew[v].zieht = true; el.style.zIndex = 30; },
+    bewege(p, d) { el.style.transform = `translate(${p.x - GEW[v].w / 2}px,${p.y - GEW[v].h * 0.7}px)`; },
+    ende(p, bewegt) {
+      gew[v].zieht = false; el.style.zIndex = 20;
+      if (!bewegt) { if (gew[v].ort !== 'kasten') { inKasten(v, true); } return; }
+      const ziel = schaleBei(p);
+      if (ziel) { gew[v].ort = ziel; ton('klick', 0.55); w.om += (ziel === 'R' ? 1 : -1) * 0.25; if (ziel === 'R' ? 1 : 0) w.omR += 0.6; else w.omL += 0.6; }
+      else inKasten(v, true);
+    }
+  });
+}
+function inKasten(v, laut) {
+  gew[v].ort = 'kasten'; const g = GEW[v];
+  gew[v].el.style.transition = laut ? 'transform .35s ease-out' : '';
+  gew[v].el.style.transform = `translate(${g.x - g.w / 2}px,${g.y - g.h + 6}px)`;
+  setTimeout(() => { if (gew[v]) gew[v].el.style.transition = ''; }, 380);
+  if (laut) ton('klick', 0.35, 1.2);
+}
+function schaleBei(p) {
+  for (const s of ['L', 'R']) { const m = schalePos(s); if (Math.abs(p.x - m.x) < SCH.w * 0.62 && p.y > m.hy + 60 && p.y < m.y + 70) return s; }
+  return null;
+}
+
+// ----- Kraut in gleich großen Häufchen -----
+// Grundsätze: ein Tipp, ein Häufchen; dasselbe Antippen schickt es zurück an seinen Platz.
+const GLAS = { w: 92, h: 162, x: 655, y: 704 };
+Object.assign($('glas').style, { width: GLAS.w + 'px', transform: `translate(${GLAS.x - GLAS.w / 2}px,${GLAS.y - GLAS.h}px)` });
+const heim = i => ({ x: 450 + i * 100 - HB / 2, y: 786 - HB * 0.75 });
+function zurKraut() { kraut = 0; /* Masse der Häufchen rechnet masse() direkt */ }
+function gleiten(el) { el.style.transition = 'transform .45s ease-out'; clearTimeout(el._uhr); el._uhr = setTimeout(() => (el.style.transition = ''), 460); }
+function haufenBauen(i) {
+  const el = document.createElement('div'); el.className = 'krautleiste'; el.style.width = HB + 'px';
+  el.innerHTML = '<img src="a/kraut_haeufchen.webp" alt="" style="width:100%;display:block">';
+  $('s-waage').appendChild(el);
+  const h = { el, i, ort: 'tisch' }; haufenListe.push(h); aufTisch(h, false);
+  ziehbar(el, {
+    start() {},
+    bewege(p) { h.zieht = true; el.style.transition = ''; el.style.zIndex = 40; el.style.transform = `translate(${p.x - HB / 2}px,${p.y - HB / 2 - 40}px)`; }, // schwebt über dem Finger
+    ende(p, bewegt) {
+      h.zieht = false;
+      if (!bewegt) { // Antippen: in der Schale zurück an seinen Platz; auf dem Tisch nur ein kleiner Hüpfer
+        if (h.ort === 'L' || h.ort === 'R') { aufTisch(h, true); zurKraut(); }
+        else if (h.ort === 'tisch') { el.animate([{ translate: '0 0' }, { translate: '0 -10px' }, { translate: '0 0' }], { duration: 260, easing: 'ease-out' }); ton('klick', 0.12, 1.6); }
+        return;
+      }
+      const q = { x: p.x, y: p.y - 40 };
+      if ((h.ort === 'L' || h.ort === 'R') && inventarBei(p) && !haufenListe.some(x => x.ort === 'inv')) { mitnehmen(h.ort); return; }
+      const ziel = schaleBei(q);
+      if (ziel) { h.ort = ziel; gleiten(el); zurKraut(); if (ziel === 'R') w.omR += 0.4; else w.omL += 0.4; ton('klick', 0.3, 0.9); return; }
+      aufTisch(h, true); zurKraut(); // sonst zurück an seinen Platz
+    }
+  });
+}
+function aufTisch(h, laut) { h.ort = 'tisch'; const z = heim(h.i); if (laut) { gleiten(h.el); ton('klick', 0.25, 1.2); }
+  h.el.style.transform = `translate(${z.x}px,${z.y}px)`; h.el.style.zIndex = 30; h.el.style.display = ''; }
+function mitnehmen(seite) { // alles Kraut aus dieser Schale ins Inventar
+  const andere = seite === 'L' ? 'R' : 'L';
+  const gewHier = Object.entries(gew).filter(([, g]) => g.ort === seite).reduce((a, [v]) => a + Number(v), 0);
+  const gewDort = Object.entries(gew).filter(([, g]) => g.ort === andere).reduce((a, [v]) => a + Number(v), 0);
+  const krautDort = haufenListe.some(h => h.ort === andere);
+  // Bekannt ist die Menge nur, wenn die Waage steht und drüben nur Gewichte liegen
+  krautGewogen = (!krautDort && gewDort > 0 && Math.abs(masse(seite) - masse(andere)) <= 1) ? gewDort - gewHier : null;
+  for (const h of haufenListe) if (h.ort === seite) { h.ort = 'inv'; h.el.style.display = 'none'; }
+  zurKraut(); inventarZeigen(); ton('klick', 0.5);
+}
+function inventarBei(p) { return p.y < 110 && p.x > 840; }
+function inventarZeigen() {
+  const n = haufenListe.filter(h => h.ort === 'inv').length;
+  const name = krautGewogen !== null ? `Kraut ${fmt(krautGewogen)}<span class="einheit"> g</span>` : 'Kraut';
+  $('platz1').innerHTML = n ? `<img src="a/kraut_haeufchen.webp" alt=""><span class="name">${name}</span>` : '';
+}
+function fmt(g) { return (Math.round(g * 10) / 10).toString().replace('.', ','); }
+ziehbar($('platz1'), { // zurück aus dem Inventar in die Schale
+  bedingung: () => haufenListe.some(h => h.ort === 'inv') && szene === 'waage',
+  start() {},
+  bewege(p) { let gh = $('geist'); if (!gh) { gh = document.createElement('img'); gh.id = 'geist'; gh.src = 'a/kraut_haeufchen.webp'; gh.style.cssText = 'position:absolute;width:70px;z-index:58;opacity:.9;left:0;top:0'; $('buehne').appendChild(gh); }
+    gh.style.transform = `translate(${p.x - 35}px,${p.y - 35}px)`; },
+  ende(p) { const gh = $('geist'); if (gh) gh.remove();
+    const z = schaleBei(p); if (z) { for (const h of haufenListe) if (h.ort === 'inv') { h.ort = z; h.el.style.display = ''; gleiten(h.el); } krautGewogen = null; zurKraut(); inventarZeigen(); } }
+});
+function waageNeu() {
+  for (const v of Object.keys(gew)) inKasten(v, false);
+  for (const h of haufenListe) aufTisch(h, false);
+  krautGewogen = null; zurKraut(); inventarZeigen();
+}
+
+// ---------- Ziehen (Maus und Finger) ----------
+function ziehbar(el, h) {
+  el.addEventListener('pointerdown', ev => {
+    if (h.bedingung && !h.bedingung()) return;
+    ev.preventDefault(); ev.stopPropagation();
+    try { el.setPointerCapture(ev.pointerId); } catch (e) { /* alt */ }
+    const s = punkt(ev); let bewegt = false; h.start && h.start(s);
+    const mv = e => { const p = punkt(e); if (!bewegt && Math.hypot(p.x - s.x, p.y - s.y) > 8) bewegt = true; if (bewegt) h.bewege(p); };
+    const up = e => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); h.ende(punkt(e), bewegt); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+}
+
+// =====================================================================
+// BUCH: Deckel und Seiten klappen in 3D um
+// =====================================================================
+const REZEPT = `<h3>Gegentrank wider die Krötengestalt</h3><ol>
+<li>Fülle den Kessel bis zur Marke: 600<span class="einheit"> ml</span> Trank. Ein Fünftel davon ist reiner Mondtau, der Rest Wasser.</li>
+<li>Erst wenn der Kessel voll ist, rühre um und lass ihn zehn Minuten köcheln. Silbern ist recht.</li>
+<li>In den silbernen Trank gib 75<span class="einheit"> g</span> frisches Krötenkraut, alles auf einmal.</li>
+<li>Ein Becher davon, und die Gestalt kehrt zurück.</li></ol>`;
+const ANDERES = `<h3>Salbe wider das Zahnweh</h3>Nimm Nelken und Kamille, zerstoße sie im Mörser und rühre sie in warmes Bienenwachs. Streiche es dünn auf ein Leinen. Bei Vollmond wirkt sie besser, sagt man, doch ich habe es nie bemerkt.`;
+const BW = 400, BH = 490, STR = 4; // Seitenbreite, -höhe, Streifen je Blatt (für die Wölbung)
+const buch = $('buch');
+let blaetter = [], deckel = null, laeuft = false, offen = false;
+
+function blattBauen(vorne, hinten, idx) {
+  const b = document.createElement('div'); b.className = 'blatt'; b.style.transform = `translateZ(${2 + idx * 0.6}px)`;
+  let eltern = b; const sw = BW / STR; const streifen = [];
+  for (let i = 0; i < STR; i++) {
+    const s = document.createElement('div'); s.className = 'streifen';
+    s.style.width = sw + 0.6 + 'px'; s.style.left = (i === 0 ? 0 : sw) + 'px';
+    s.innerHTML = `<div class="seite vorne" style="background-position:${-i * sw}px 0"><div class="schatten"></div></div>
+                   <div class="seite hinten" style="background-position:${-(STR - 1 - i) * sw}px 0"><div class="schatten"></div></div>`;
+    // Text als Ausschnitt in jeden Streifen
+    if (vorne) s.children[0].insertAdjacentHTML('afterbegin', `<div style="position:absolute;left:${-i * sw}px;top:0;width:${BW}px;height:${BH}px"><div class="text spiegelt">${vorne}</div></div>`);
+    if (hinten) s.children[1].insertAdjacentHTML('afterbegin', `<div style="position:absolute;left:${-(STR - 1 - i) * sw}px;top:0;width:${BW}px;height:${BH}px"><div class="text spiegelt">${hinten}</div></div>`);
+    for (const f of s.querySelectorAll('.seite')) f.style.overflow = 'hidden';
+    eltern.appendChild(s); streifen.push(s); eltern = s;
+  }
+  b._streifen = streifen; return b;
+}
+function buchZu() {
+  laeuft = false; offen = false; buch.innerHTML = ''; blaetter = [];
+  $('spiegel').style.display = 'none';
+  // rechter Seitenblock (dick), linker Block (dünn, wächst beim Blättern)
+  const r = document.createElement('div'); r.className = 'block rechts'; r.innerHTML = `<div class="text spiegelt">${REZEPT}</div><div class="kante" style="height:16px"></div>`;
+  r.style.transform = 'translateZ(0px)'; buch.appendChild(r);
+  const l = document.createElement('div'); l.className = 'block links'; l.id = 'linksblock'; l.innerHTML = `<div class="text spiegelt">${ANDERES}</div><div class="kante" style="height:3px"></div>`;
+  l.style.transform = 'translateZ(0px)'; buch.appendChild(l);
+  const N = 7;
+  for (let i = 0; i < N; i++) { const b = blattBauen(null, i === N - 1 ? ANDERES : null, N - i); buch.appendChild(b); blaetter.push(b); setzeBlatt(b, 0, 0); }
+  deckel = document.createElement('div'); deckel.className = 'deckel';
+  deckel.innerHTML = '<div class="aussen"></div><div class="innen"></div>';
+  deckel.style.transform = 'translateZ(16px)'; buch.appendChild(deckel);
+  // linker Block ist erst unsichtbar (noch nichts umgeblättert)
+  l.style.opacity = 0;
+  buch.style.transform = 'translateX(-206px)';
+  const t = $('tippbuch'); Object.assign(t.style, { left: '430px', top: '200px', width: '420px', height: '500px', display: 'block' });
+}
+function setzeBlatt(b, p, hoehe) { // p 0..1 Fortschritt des Umblätterns
+  const winkel = -180 * p, wolb = Math.sin(Math.PI * p) * 34;
+  b.style.transform = `translateZ(${hoehe + Math.sin(Math.PI * p) * 40}px) rotateY(${winkel}deg)`;
+  const vorn = p < 0.5;
+  b._streifen.forEach((s, i) => { if (i > 0) s.style.transform = `rotateY(${-wolb / (STR - 1)}deg)`;
+    s.children[0].style.visibility = vorn ? 'visible' : 'hidden'; s.children[1].style.visibility = vorn ? 'hidden' : 'visible';
+    const sch = s.querySelectorAll('.schatten'); const dunkel = Math.sin(Math.PI * p) * (0.12 + i * 0.07);
+    sch[0].style.background = `rgba(30,18,8,${dunkel})`; sch[1].style.background = `rgba(30,18,8,${dunkel * 0.8})`; });
+}
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function animiere(dauer, f) { return new Promise(res => { const t0 = performance.now(); const tick = t => { const p = Math.min(1, (t - t0) / dauer); f(p); if (p < 1 && laeuft) requestAnimationFrame(tick); else res(); }; requestAnimationFrame(tick); }); }
+async function oeffnen() {
+  if (laeuft || offen) return; laeuft = true; $('tippbuch').style.display = 'none';
+  ton('tuer_auf', 0.25, 1.6);
+  await animiere(1300, p => { const e = ease(p); buch.style.transform = `translateX(${-206 * (1 - e)}px)`; deckel.style.transform = `translateZ(${16 + Math.sin(Math.PI * e) * 60}px) rotateY(${-178 * e}deg)`;
+    deckel.children[0].style.visibility = e < 0.5 ? 'visible' : 'hidden'; deckel.children[1].style.visibility = e < 0.5 ? 'hidden' : 'visible'; });
+  deckel.style.display = 'none';
+  const l = $('linksblock'); l.style.opacity = 1; l.querySelector('.text').style.visibility = 'hidden';
+  // Seiten blättern, erst schnell, dann langsamer
+  const N = blaetter.length; const jobs = [];
+  for (let i = 0; i < N; i++) {
+    const verz = i * 170 + (i > N - 3 ? (i - (N - 3)) * 260 : 0), dauer = 700 + (i > N - 3 ? 500 : 0);
+    jobs.push(new Promise(res => setTimeout(async () => {
+      if (!laeuft) return res(); ton('klick', 0.12, 2.2 + Math.random() * 0.4);
+      await animiere(dauer, p => setzeBlatt(blaetter[i], ease(p), (N - i) * 0.6));
+      blaetter[i].style.display = 'none';
+      if (i === N - 1) l.querySelector('.text').style.visibility = 'visible';
+      l.querySelector('.kante').style.height = 3 + (i + 1) * 1.8 + 'px';
+      res();
+    }, verz)));
+  }
+  await Promise.all(jobs);
+  laeuft = false; offen = true;
+  const t = $('tippbuch'); Object.assign(t.style, { left: '150px', top: '220px', width: '980px', height: '480px', display: 'block' });
+  hinweis('Das Buch ist beim Gegentrank aufgeschlagen. Tippt die Seite an.', 3500);
+}
+$('tippbuch').addEventListener('click', () => {
+  if (!offen) return oeffnen();
+  hinweis('Spiegelschrift! Zieht den Handspiegel neben die Seite.', 3800);
+});
+// Spiegel aus der Leiste ziehen
+const spiegel = $('spiegel');
+$('lesbar').innerHTML = REZEPT;
+ziehbar($('platz0'), {
+  bedingung: () => offen && szene === 'buch',
+  start() { spiegel.style.display = 'block'; },
+  bewege(p) { spiegelSetzen(p); },
+  ende(p) { if (!spiegelNah(p)) { spiegel.style.display = 'none'; $('spiegelglas').style.opacity = 0; } }
+});
+ziehbar(spiegel, { start() {}, bewege(p) { spiegelSetzen(p); }, ende(p) { if (!spiegelNah(p)) { spiegel.style.display = 'none'; $('spiegelglas').style.opacity = 0; } } });
+function spiegelNah(p) { return p.x > 1040 && p.x < 1240 && p.y > 220 && p.y < 720; }
+function spiegelSetzen(p) {
+  spiegel.style.transform = `translate(${p.x - 100}px,${p.y - 120}px)`;
+  const nah = spiegelNah(p); $('spiegelglas').style.opacity = nah ? 1 : 0;
+  // Spiegelbild der rechten Seite: Ausschnitt folgt der Höhe
+  const lb = $('lesbar'); lb.style.left = '15px'; lb.style.top = Math.max(-(lb.offsetHeight - 150), Math.min(14, 14 - (p.y - 300) * 0.8)) + 'px';
+}
+
+// ---------- Start ----------
+[50, 20, 10, 5].forEach(gewichtBauen);
+for (let i = 0; i < N_HAUFEN; i++) haufenBauen(i); zurKraut(); inventarZeigen(); buchZu();
+Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => {
+  $('laden').remove(); requestAnimationFrame(t => { letzte = t; requestAnimationFrame(schritt); });
+});
+</script>
+</body>
+</html>
