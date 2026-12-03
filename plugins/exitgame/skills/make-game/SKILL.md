@@ -71,6 +71,19 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
    `publish-game`. Without it: zip the folder contents (files at the zip root) and upload the zip
    on the game's page on the platform.
 
+## Good puzzles (from the content team's process, short)
+
+- The player always sees what to do next and where to put the answer. A wrong answer gets a
+  reply in the game, never silence.
+- Give each puzzle 2 or 3 hints in `puzzles.json`, from a nudge to the method to a step just
+  before the answer. No hint says the answer.
+- Each puzzle needs one thought the player must have; no guessing, no pixel hunting. Every
+  clue needed is in the game.
+- Keep the game logic (state, which puzzle opens what) in one file apart from the screen code,
+  so a script can check that the game can be won.
+- One look for the whole game: one drawing style, one font family.
+- Play it in the preview at the manifest `aspect` with touch (iPad) before you upload.
+
 ## Rules
 
 - Never write a plain answer into a served file (HTML, JS, CSS, JSON, TXT, SVG). Only
