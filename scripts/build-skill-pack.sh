@@ -30,6 +30,7 @@ sed -i.bak \
   -e 's#, check it with the game doctor and play it in the local preview\.# and check it with the game doctor.#' \
   -e 's#, check or preview an#, or check an#' \
   -e '/tools\/preview\.mjs`: the local preview/d' \
+  -e '/^A whole escape game for school/,/uses this skill to build\.$/d' \
   "$pack/SKILL.md"
 rm "$pack/SKILL.md.bak"
 # Steps 6 (preview) and 7 (upload with publish-game) become the chat steps.

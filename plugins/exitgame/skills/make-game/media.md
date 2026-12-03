@@ -1,0 +1,47 @@
+# Media: where pictures, sounds and films come from
+
+Every file the game shows or plays must be in the package under `assets/` and be loaded with
+`game.asset(path)` (offline rule in `code-game-format.md`). Get each file from the first source
+that fits, and write down where it came from.
+
+## 1. The platform library (needs the connection to the platform)
+
+The platform has a curated library of pictures, films and sounds, cleared for use in games on
+the platform. The connection to the platform (the `exit-games` server) has three tools for it:
+
+1. `list_assets` with `{ gameId, type: "image" | "video" | "audio", search?, tagIds?, page? }`
+   finds files. With a code game's `gameId` it lists only the library. Each item has `id`,
+   `name`, `tags`, size, `width`/`height` or `durationMs`, and other variants of the same
+   picture in `variants`. `list_asset_tags` with `{ type }` gives the tags (themes, drawing
+   styles, categories) for `tagIds`. Search words are English.
+2. `view_asset` with `{ gameId, type, assetId }` shows a picture or film as a small image. Look
+   at a picture before you take it.
+3. `get_asset_file` with `{ gameId, type, assetId }` answers `{ url, fileName, contentType,
+   bytes, ... }`. Download it: `curl -o assets/<fileName> "<url>"`. Check `bytes`: one file may
+   have at most 25 MB.
+
+The tools need a game: create it on the platform first (`create_code_game`).
+Never put the library URL into the game. Keep one drawing style per game: pick it from the
+drawing-style tags.
+
+## 2. A media generator the user connected (optional)
+
+The user may connect a generator for pictures, sounds, music, speech or films as their own
+connection, for example fal.ai or Replicate. The plugin does not need one and does not bring
+one. If one is connected and the user wants it:
+- Use only models whose results may be used commercially. Read the model's terms before the
+  first use.
+- Tell the user what a run will cost before a big run.
+- Never put a key into a file.
+- Ask for no text, letters or numbers in pictures: the game writes texts itself, so they can be
+  translated.
+
+## 3. Drawn by you
+
+SVG you write, or effects in code (fire, smoke, light, sparkles). This is good for a poster,
+icons, placeholders and simple styles. Keep it in the style of the game.
+
+## Write down where each file came from
+
+Put one line per file into `GAME.md` (or the game's picture log): `assets/<file>` → library
+(`assetId`), generator (provider, model, prompt, link to the terms) or drawn.

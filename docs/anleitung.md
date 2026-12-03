@@ -62,6 +62,24 @@ Schlüssel brauchst du nicht.
 Claude lädt das Spiel hoch, aber veröffentlicht es nicht. Claude gibt dir den Link zur
 Verwaltungsseite des Spiels. Dort klickst du auf „Veröffentlichen“, sobald die Prüfung fertig ist.
 
+## Ein ganzes Escape-Game mit eurem Ablauf
+
+Eure Skills (Storyboard, Interaktion, Hilfen, Szenenliste, Bilder, Bau, Spielprüfung) sind im
+Plugin. Schreib zum Beispiel: „Bau ein Escape-Game zu Brüchen für Klasse 6“. Der Skill
+`escape-game-gesamt` führt dann durch alle Schritte und hält an, wo ihr entscheidet.
+
+- **Testlink:** Claude lädt jede Runde als neue Version hoch, veröffentlicht sie aber nicht. Ihr
+  spielt sie auf der Verwaltungsseite des Spiels an (Vorschau). Dafür braucht ihr ein Konto im
+  Arbeitsbereich des Spiels.
+- **Veröffentlichen:** erst nach eurer Freigabe 3, genau die geprüfte Version.
+- **Bilder und Klänge:** aus der Bibliothek des Editors. Habt ihr einen Bildgenerator verbunden
+  (zum Beispiel fal.ai als eigene MCP-Verbindung), nutzt Claude ihn auch. Ohne ihn gibt es kein
+  Intro-Video.
+- **Technik:** Was sich gegenüber eurem bisherigen Bau ändert (kein `dist/`, keine Prüfsummen,
+  Hilfen in `puzzles.json`, KI-Figuren in `characters.json`), steht in
+  `content-skills/escape-game-gesamt/anlagen/PLATTFORM.md`. Drei Punkte dort brauchen eure
+  Bestätigung (Abschnitt „Bitte bestätigen“).
+
 ## Eigene Inhalts-Skills
 
 Ein Skill ist eine Textdatei mit Wissen für Claude, zum Beispiel „So schreiben wir Geschichten“

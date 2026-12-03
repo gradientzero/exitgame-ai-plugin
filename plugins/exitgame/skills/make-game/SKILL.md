@@ -17,9 +17,14 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
 - `${CLAUDE_PLUGIN_ROOT}/skills/make-game/game-sdk.md`: the game SDK API (`connect`, `t`,
   `saveState`, `puzzle.attempt`, hints, `track`, `finish`). It is written for code scenes; in a code game
   the texts come from `texts/<lang>.json`, and `scene.goto` and variables are for code scenes only.
+- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/media.md`: where pictures, sounds and films come from
+  (the platform library, a generator the user connected, or drawn by you).
 - `${CLAUDE_PLUGIN_ROOT}/template/`: a small game that passes every check. Start from it.
 - `${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs`: the game doctor.
 - `${CLAUDE_PLUGIN_ROOT}/tools/preview.mjs`: the local preview.
+
+A whole escape game for school (story, puzzles, graded hints, images, independent review): use
+the skill `escape-game-gesamt`. It runs the full design process and uses this skill to build.
 
 ## Steps
 
@@ -30,7 +35,7 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
    the end. Write the plan into `GAME.md`.
 3. **Write the game.** Keep the house rules of the format: player texts only in
    `texts/<lang>.json`, teacher values in `content.json`, answers only in `puzzles.json`, code in
-   `src/` (one file per scene), media in `assets/` loaded with `game.asset(path)`. No files from
+   `src/` (one file per scene), media in `assets/` loaded with `game.asset(path)` (where to get them: `media.md`). No files from
    other sites. For statistics beyond puzzles, hints and the finish (counted without code),
    declare events in `manifest.json` `events` and send them with `game.track(name, data)`.
    **Poster:** replace the template's placeholder `assets/poster.svg` with a picture of this

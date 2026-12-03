@@ -279,6 +279,10 @@ game.track('potion-mixed', { amount: 3, color: 'red' });
 
 After the load, the game must work without a connection. Load pictures, sounds and films with `game.asset(path)`, and never load files from other sites or files that are not in the package. In format 2 the doctor warns (`offline-media`, `offline-missing-file`) about media paths in your code that do not go through `game.asset()`, films and sounds linked in HTML, and local paths (code, HTML `src`/`href`, CSS `url()`) that point to no file in the package. The play test checks the rest by playing with the network off.
 
+## Pictures and sounds from the platform library
+
+The platform has a library of pictures, films and sounds, cleared for use in games on the platform (there is no licence field). Over MCP: find files with `list_assets` (with the code game's `gameId`, it lists only the library), look at a picture with `view_asset`, and get the original with `get_asset_file`. Download it into `assets/` (`curl -o assets/<fileName> <url>`) and load it with `game.asset('assets/<fileName>')`. Never link the library URL in the game: every file must be in the package (offline rule).
+
 ## Format 1
 
 Format 1 (`"format": 1`) still builds as before: `title` in `manifest.json` is required, `texts/<lang>.json` is flat (`{ "key": "text" }`, no nesting), and there is no `meta.json`, `content.json` or layout check. The doctor gives the tip `format-old`. To move: set `"format": 2`, move `title` into `meta.json` and add the other catalog fields, nest the texts if you like, put teacher values into `content.json`, move code into `src/` and media into `assets/`, and add `AGENTS.md`, `CLAUDE.md` and `GAME.md`. Run the doctor until it has no warnings.

@@ -66,6 +66,16 @@ Write things like this to the AI:
 
 Tip: stay in one chat while you work on one game. Then the AI remembers what it built.
 
+### A whole escape game, the long way
+
+The plugin also has the content team's design process for maths and science escape games
+(lower secondary school): storyboard, interactions, graded hints, scene list, images, build
+and an independent review, with stops where people decide. Start it with
+`/exitgame:escape-game-gesamt` or write "Build an escape game about fractions for year 6 with
+the full process". Those skills are in German; Claude talks to you in your language. Pictures
+and sounds come from the editor's library; a media generator such as fal.ai is optional (connect
+it as your own MCP server). Details: [content-skills/](plugins/exitgame/content-skills/README.md).
+
 ### Call the skill directly
 
 Usually you do not need to. The AI picks the skill when you talk about exit games. If it does
