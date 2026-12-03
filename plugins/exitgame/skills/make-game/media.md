@@ -22,7 +22,8 @@ the platform. The connection to the platform (the `exit-games` server) has three
 
 The tools need a game: create it on the platform first (`create_code_game`).
 Never put the library URL into the game. Keep one drawing style per game: pick it from the
-drawing-style tags.
+drawing-style tags (group `zeichenstil`). A style may have `sample`, the URL of a picture that
+shows the style: show it to the user, or download it and look at it, before you pick.
 
 ## 2. A media generator the user connected (optional)
 
