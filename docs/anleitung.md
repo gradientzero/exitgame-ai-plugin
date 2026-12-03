@@ -5,34 +5,31 @@ Claude erledigt die Schritte.
 
 ## Einmal einrichten
 
-1. Du brauchst Claude Code, ein GitHub-Konto mit Zugang zu `gradientzero/exitgame-ai-plugin`
-   und Node.js (Version 22 oder neuer). Fehlt Node.js, bitte Claude: „Installiere Node.js 22“.
-2. Verbinde GitHub einmal. Bitte Claude: „Richte meinen GitHub-Zugang mit `gh auth login` und
-   `gh auth setup-git` ein.“ Ein Browserfenster öffnet sich, dort meldest du dich an.
-3. Füge den Plugin-Katalog hinzu. Tippe in Claude Code:
+1. Du brauchst Claude Code und Node.js (Version 22 oder neuer). Fehlt Node.js, bitte Claude:
+   „Installiere Node.js 22“.
+2. Füge den Plugin-Katalog hinzu. Tippe in Claude Code:
 
    ```
    /plugin marketplace add gradientzero/exitgame-ai-plugin
    ```
 
-4. Installiere das Plugin:
+3. Installiere das Plugin:
 
    ```
    /plugin install exitgame@exitgame-ai
    ```
 
-5. Starte Claude Code neu.
+4. Starte Claude Code neu.
+5. Schalte das automatische Update ein: `/plugin` → „Marketplaces“ → `exitgame-ai` →
+   Auto-Update an.
 
 ## Aktuell bleiben
 
-Tippe ab und zu:
+Mit Auto-Update (Schritt 5) bekommst du neue Versionen von selbst. Sofort aktualisieren:
 
 ```
 /plugin marketplace update exitgame-ai
 ```
-
-Oder schalte das automatische Update ein: `/plugin` → „Marketplaces“ → `exitgame-ai` →
-Auto-Update an.
 
 ## Ein Spiel machen
 

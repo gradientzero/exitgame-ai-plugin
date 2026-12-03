@@ -3,8 +3,8 @@
 Build exit games for the [Exit-Game Editor](https://exitgames-editor.com) by talking to an AI.
 
 You describe the game you want. The AI writes it, checks that it works and can be won, and gives
-you a zip file. You upload the zip to the editor. With Claude Code, the AI can also upload it for
-you.
+you a zip file. You upload the zip to the editor. With the connection to your editor account,
+the AI can also upload it for you.
 
 **Deutsch:** [weiter unten](#deutsch).
 
@@ -102,7 +102,9 @@ the game. After an upload, Claude gives you the link to the game's manage page. 
 
 ## Set it up
 
-There are two ways to give the AI what it needs:
+In Claude and Claude Code, install the **plugin**. It has the skills, the game check and the
+preview, and it brings the connection, which is optional. Other tools get the skills as a pack of
+files. The two parts:
 
 - **Connection to your editor account** (MCP server `https://exitgames-editor.com/mcp`). The AI
   can read your games and upload new versions. You log in once.
@@ -118,23 +120,31 @@ There are two ways to give the AI what it needs:
 ```
 
 This gives you everything: the game skill, the check, a preview on your computer, and the
-connection. To log in: type `/mcp` → `exit-games` → log in → **Allow**.
+connection.
+
+- **Turn on automatic updates** (once): type `/plugin` → **Marketplaces** → `exitgame-ai` →
+  turn on auto-update. It is off by default for marketplaces that are not Anthropic's own. To
+  update by hand: `/plugin marketplace update exitgame-ai`.
+- **Optional, to upload games:** type `/mcp` → `exit-games` → log in → **Allow**.
 
 To use another server (for example the test server), start Claude Code with
 `EXITGAME_MCP_URL=https://develop.exitgames-editor.com/mcp claude`.
 
-The repository is private. You need read access on GitHub and a stored git login
-(`gh auth login`, then `gh auth setup-git`). To update: `/plugin marketplace update exitgame-ai`.
 
 ### Claude (claude.ai and Claude Desktop)
 
 1. **Settings** → **Capabilities**: turn on **Code execution and file creation** (in the new
    layout: **Create and edit files**).
-2. **Customize** → **Skills** → **+** → **Create skill** → **Upload a skill**. Pick
-   `exitgame-skill-pack-….zip`. Do not unzip it first.
-3. Optional, for uploads from the chat: **Customize** → **Connectors** → **+ Add** →
-   **Add custom connector**. URL: `https://exitgames-editor.com/mcp`. On Team and Enterprise
-   plans, an owner adds it in **Organization settings** → **Connectors**.
+2. **Customize** → **Plugins** → **Add** → **Add marketplace**. Enter
+   `gradientzero/exitgame-ai-plugin`.
+3. Turn on **Sync automatically** for the marketplace. Then you always get the newest version.
+4. Open **Discover**, pick **Exit-Game Editor** and click **Add**.
+5. Optional, for uploads from the chat: open the plugin's **Connectors** tab and connect
+   `exit-games`. Log in and click **Allow**. On Team and Enterprise plans, an owner adds it.
+
+Without plugins (for example, if your organization does not allow them): **Customize** →
+**Skills** → **+** → **Create skill** → **Upload a skill**, and pick `exitgame-skill-pack-….zip`.
+Do not unzip it first. You then get updates only when you upload a new pack.
 
 ### ChatGPT
 
@@ -181,8 +191,8 @@ Bau Exit-Games für den [Exit-Game Editor](https://exitgames-editor.com), indem 
 schreibst.
 
 Du beschreibst das Spiel, das du willst. Die KI schreibt es, prüft, ob es funktioniert und lösbar
-ist, und gibt dir eine ZIP-Datei. Die lädst du im Editor hoch. Mit Claude Code kann die KI das
-Spiel auch selbst hochladen.
+ist, und gibt dir eine ZIP-Datei. Die lädst du im Editor hoch. Mit der Verbindung zu deinem
+Editor-Konto kann die KI das Spiel auch selbst hochladen.
 
 Ausführliche Anleitungen: [für das Content-Team](docs/anleitung.md) (Claude Code) und
 [für Lehrkräfte](docs/lehrkraefte.md) (Claude und ChatGPT ohne Verbindung).
@@ -258,7 +268,9 @@ und VS Code `/make-game`, bei claude.ai „Nutze den Skill make-game.“
 
 ### Einrichten
 
-Es gibt zwei Wege:
+In Claude und Claude Code installierst du das **Plugin**. Es hat die Skills, die Prüfung und die
+Vorschau und bringt die Verbindung mit, die optional ist. Andere Tools bekommen die Skills als
+Paket. Die zwei Teile:
 
 - **Mit Verbindung zu deinem Editor-Konto** (MCP-Server `https://exitgames-editor.com/mcp`). Die
   KI kann deine Spiele lesen und neue Versionen hochladen. Du meldest dich einmal an.
@@ -269,16 +281,23 @@ Es gibt zwei Wege:
 Die Menünamen können in deiner Sprache etwas anders heißen.
 
 **Claude Code (empfohlen):** Tippe `/plugin marketplace add gradientzero/exitgame-ai-plugin`,
-dann `/plugin install exitgame@exitgame-ai`. Anmelden: `/mcp` → `exit-games` → anmelden →
-**Erlauben**. Du brauchst Lesezugriff auf das private GitHub-Repository.
+dann `/plugin install exitgame@exitgame-ai`. Automatische Updates einmal einschalten: `/plugin` →
+**Marketplaces** → `exitgame-ai` → Auto-Update an. Optional, zum Hochladen: `/mcp` →
+`exit-games` → anmelden → **Erlauben**.
 
 **Claude (claude.ai und Claude Desktop):**
 
 1. **Einstellungen** → **Fähigkeiten**: **Code-Ausführung und Dateierstellung** einschalten.
-2. **Anpassen** → **Skills** → **+** → **Skill erstellen** → **Skill hochladen**. Wähle
-   `exitgame-skill-pack-….zip`, ohne sie zu entpacken.
-3. Optional, zum Hochladen aus dem Chat: **Anpassen** → **Connectors** → **+ Add** →
-   **Add custom connector**, URL `https://exitgames-editor.com/mcp`.
+2. **Anpassen** → **Plugins** → **Hinzufügen** → **Marketplace hinzufügen**. Gib
+   `gradientzero/exitgame-ai-plugin` ein.
+3. **Automatisch synchronisieren** einschalten. Dann hast du immer die neueste Version.
+4. **Entdecken** öffnen, **Exit-Game Editor** wählen, **Hinzufügen**.
+5. Optional, zum Hochladen aus dem Chat: im Plugin den Reiter **Konnektoren** öffnen und
+   `exit-games` verbinden.
+
+Ohne Plugins: **Anpassen** → **Skills** → **+** → **Skill erstellen** → **Skill hochladen** und
+`exitgame-skill-pack-….zip` wählen, ohne sie zu entpacken. Updates gibt es dann nur mit einem
+neuen Paket.
 
 **ChatGPT:** Entpacke `exitgame-chat-pack-….zip`. Leg ein neues **Projekt** an. Kopiere den Text
 aus `INSTRUCTIONS.md` in die **Anweisungen** des Projekts. Füge unter **Dateien**
