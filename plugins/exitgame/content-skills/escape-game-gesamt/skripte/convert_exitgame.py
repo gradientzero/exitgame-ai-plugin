@@ -401,10 +401,14 @@ cache = A.assets_cache or os.path.join(OUT, 'quelle')
 os.makedirs(cache, exist_ok=True)
 missing = []
 for p in d.get('assetUrls', []):
-    fn = os.path.join(cache, p.split('/')[-1])
+    name = p.split('/')[-1]
+    # Die Exportdatei ist fremde Eingabe: nur Pfade auf HOST, keine Ausbrüche aus dem Cache-Ordner.
+    if not p.startswith('/') or p.startswith('//') or '..' in p.split('/') or re.search(r'[\\\x00-\x1f]', p) or name in ('', '.', '..'):
+        missing.append(p); continue
+    fn = os.path.join(cache, name)
     if os.path.exists(fn) and os.path.getsize(fn) > 0: continue
     if A.no_download: missing.append(p); continue
-    r = subprocess.run(['curl', '-sSfL', '--max-time', '60', '-o', fn, HOST + urllib.parse.quote(p)], capture_output=True)  # Leerzeichen, Umlaute
+    r = subprocess.run(['curl', '-sSfL', '--proto', '=https', '--proto-redir', '=https', '--max-time', '60', '-o', fn, HOST + urllib.parse.quote(p)], capture_output=True)  # Leerzeichen, Umlaute
     if r.returncode != 0:
         missing.append(p)
         if os.path.exists(fn): os.remove(fn)

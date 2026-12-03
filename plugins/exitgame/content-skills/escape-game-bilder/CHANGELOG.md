@@ -2,6 +2,7 @@
 
 Gehört zu `SKILL.md`. Die letzten Stände stehen auch im Kopf des Skills; Anlass und Fundstelle jeder Änderung im Eingriffsprotokoll (`EINGRIFFSPROTOKOLL.md` im Ordner der Skills).
 
+- **v0.6.0** (03.12.2026, gradientzero): Abschnitt „Woher die Bilder kommen“: Bibliothek der Plattform (MCP `list_assets`, `view_asset`, `get_asset_file`), Bildgeneratoren freiwillig, Ablauf ohne Generator mit Zeichenstilen der Bibliothek und Meldung von Lücken (Anlage PLATTFORM.md).
 - **v0.5.14** (18.11.2026, Skillprüfung 18.11.2026): eine Liste „Was das Programm im Spielbild zeichnen darf“ (gleich lautend mit Bau und Spielprüfung, mit Mathe-Figuren wie Kreide); Felder zu kleiner Rätsel als Bildteile statt gezeichnet; Helligkeitsprüfung mit Ausnahme für echte Dunkelheit vor dem Lichtmachen, kein eigener Lichtstrahl auf Fundstücken; Bestätigungsbilder erst mit `spiel/bedienung.json`; Kettenzeile und „Offene Lücken“ nachgezogen.
 - **v0.5.13**: Pflichtprüfung „Gleiches Ding in allen Ansichten“, größte Ansicht zuerst (Team).
 - **v0.5.12**: Nahansicht und Raum zeigen dasselbe Ding (Team-Entscheidung).

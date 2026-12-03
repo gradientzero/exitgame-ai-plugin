@@ -8,7 +8,7 @@ Diese Vorlage kommt als `vorlage-rollenbericht.md` in jeden Auszug (ohne die Cod
 
 ```
 # R<n> <Name der Rolle>: <Spieltitel>
-Stand: Spiel-ID, Commit, Hash über dist/ (aus stand.txt)
+Stand: Spiel-ID, Commit, versionId der geprüften Version, Hash über spiel/ (aus stand.txt)
 Geprüft am, Modell, Dauer (Zeit der Rolle eingehalten: ja / nein)
 Unabhängig: ja / nein (Grund); über die Kommandozeile: „Lesesperren, nicht dicht für Bash/git“
 Bekommen: Liste der Dateien des Auszugs, dazu was der Prüfleiter nachgereicht hat
