@@ -307,7 +307,6 @@ Editor beim Hochladen und zeigt dir, was fehlt.
 - `scripts/smoke-preview.sh` and `scripts/check-skills.mjs`: quick checks. CI runs both on every
   pull request.
 - Release: [docs/release.md](docs/release.md). Manual checks: [docs/manual-tests.md](docs/manual-tests.md).
-  Store listings: [docs/listings.md](docs/listings.md).
 
 ## Licence
 
