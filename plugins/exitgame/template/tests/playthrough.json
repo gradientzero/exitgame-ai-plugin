@@ -2,6 +2,7 @@
   "language": "en",
   "steps": [
     { "waitFor": "h1", "text": "My game" },
+    { "scene": "start" },
     { "fill": "input", "answer": "door" },
     { "click": "button" },
     { "expectSolved": "door" },

@@ -54,7 +54,7 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
 - `version`: your own label. The game gets it as `game.context.gameVersion`, so it can migrate an old saved state.
 - `poster`: the picture on the game card and the start page (`webp`, `png`, `jpg` or `svg` in `assets/`, in the game's aspect: 1200×900 for 4:3). Not required, but the doctor warns without one (`poster-missing`): a game without it shows an empty card.
 - `aspect`: `4:3` (default, iPad) or `16:9`.
-- `scenes`: names for puzzle `sceneId` and for the teacher's statistics.
+- `scenes`: names for puzzle `sceneId`, for the teacher's statistics and for the AI studio's "Start at" list (see "Scenes and the AI studio").
 - `parameters`: values a teacher may change later. Same keys as widget settings (`label`, `description`, `min`, `max`, `step`, `integer`, `options`, `control`), plus `type` (`number`, `string`, `boolean`) and `default`. No editor form yet.
 - `events`: the game's own events for the teacher's statistics (see "Statistics" below). Name: `a–z`, `0–9`, `-`, at most 40 characters. Field types: `"number"`, `"boolean"` or a list of allowed texts. No free text (pupil privacy). At most 30 events, 8 fields each.
 - `features`: platform features that cost the game's AI budget and are off until you list them. Today only `"speech"` (`game.speech.say()` / `listen()`, below). The doctor warns when your code calls speech without it.
@@ -209,6 +209,7 @@ Options: `--port <n>` (default 8790), `--lang <code>` (default: the first manife
   "language": "en",
   "steps": [
     { "waitFor": "h1", "text": "My game" },
+    { "scene": "lab" },
     { "fill": "input", "answer": "door" },
     { "click": "button" },
     { "expectSolved": "door" },
@@ -222,10 +223,16 @@ Options: `--port <n>` (default 8790), `--lang <code>` (default: the first manife
 - `waitFor`: wait until it is visible (and contains `text`, when given). Wait for something your code sets after the game is ready, for example a title it writes after it set up the form.
 - `expectSolved`: the puzzle is solved. `expectFinished`: the game called `finish()`. Both read the test hook.
 - `wait`: wait a fixed number of ms (max 10000); prefer `waitFor`.
+- `scene`: `{ "scene": "<sceneId>" }` marks "the game is now in this scene" (an id from manifest `scenes`). Put it right after a `waitFor` on something the scene shows. The platform keeps the game state of that moment (your saved state and the puzzle progress), so the AI studio can start the preview in the scene.
 - Every step except `wait` takes `"timeout"` in ms (default 10000, max 60000). The run stops at the first failed step.
 - `language`: optional, default the first manifest language. At most 200 steps. Schema: `$defs.playthrough`.
 
-The doctor warns (`playthrough-invalid`) about a wrong shape, an unknown puzzle id or language, and `answer` on a manual puzzle; a format-2 package without the file gets a tip (`playthrough-missing`).
+The doctor warns (`playthrough-invalid`) about a wrong shape, an unknown puzzle id or language, and `answer` on a manual puzzle; a format-2 package without the file gets a tip (`playthrough-missing`). A `scene` id that is not in manifest `scenes` is an error (`playthrough-scene-unknown`); with 2 or more scenes, a scene without a marker is a warning (`playthrough-scene-missing`).
+
+**Scenes and the AI studio** (two rules for every game with scenes):
+
+1. **Resume into the scene stored in your state.** Keep the current scene in the saved state (for example `state.scene`) and call `saveState()` with it before you show the scene. At the start, read `game.loadState()` and open the scene it names (the first scene when there is none). A "Continue?" and a scene jump in the studio both start the game this way.
+2. **The playthrough plays the whole game and marks each scene.** It goes through every scene, with a `scene` step right after each scene shows. The platform records the state at each marker after every upload, so the studio's scenes always fit the version; scenes the run does not reach show as not reachable.
 
 **Run it locally** (optional): `node preview.mjs <folder> --playthrough` runs the doctor, starts the preview, plays the steps headless and prints `PASS`/`FAIL` per step. Exit code 0 = passed, 1 = failed (or the file has errors), 3 = no browser on this computer. It needs Playwright, found from the game folder, the current folder or the global npm modules: `npm install -g playwright && npx playwright install chromium`. With `CHROME_PATH=/path/to/chrome` it uses an installed Chrome instead of Playwright's Chromium. Nothing else of the plugin needs Playwright.
 

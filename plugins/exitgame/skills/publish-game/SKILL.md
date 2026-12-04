@@ -56,7 +56,9 @@ the skill `make-game` first: the doctor must report no errors.
    again in a few seconds), `ready`, `needs-review` (a person looks at it) or `blocked`, with the
    reasons. It also gives `playthrough`: the result of `tests/playthrough.json` in a real browser
    (`passed` / `failed` / `not-run`). `run_playthrough` plays it again (10 per hour) and returns
-   the failing step and a screenshot. A failed playthrough is a warning, not a block.
+   the failing step and a screenshot. A failed playthrough is a warning, not a block. At each
+   `scene` marker the run keeps the game state, so the AI studio can start the preview in that
+   scene; scenes the run does not reach cannot be picked.
 6. **Publish.** Every version that is not `blocked` can be published: do not wait for a check.
    `publish_version` with `gameId` and `versionId` makes it live for the user's team and their
    classes; the older version stays and is the undo. If the connection may not publish, give the
