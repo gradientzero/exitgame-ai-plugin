@@ -2,7 +2,7 @@
   "mcpServers": {
     "exit-games": {
       "type": "http",
-      "url": "${EXITGAME_MCP_URL:-https://exitgames-editor.com/mcp}"
+      "url": "https://exitgames-editor.com/mcp"
     }
   }
 }
