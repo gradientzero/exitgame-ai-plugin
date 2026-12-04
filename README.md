@@ -127,8 +127,11 @@ connection.
   update by hand: `/plugin marketplace update exitgame-ai`.
 - **Optional, to upload games:** type `/mcp` → `exit-games` → log in → **Allow**.
 
-To use another server (for example the test server), start Claude Code with
-`EXITGAME_MCP_URL=https://develop.exitgames-editor.com/mcp claude`.
+To use another server (for example the test server), add it as an extra connection:
+`claude mcp add --transport http exit-games-develop https://develop.exitgames-editor.com/mcp`.
+Then type `/mcp` → `exit-games-develop` → log in. In claude.ai, add it as a custom connector
+(**Settings** → **Connectors** → **Add custom connector**) with the same address. Remove it again
+with `claude mcp remove exit-games-develop`.
 
 
 ### Claude (claude.ai and Claude Desktop)
