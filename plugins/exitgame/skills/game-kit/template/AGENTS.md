@@ -9,6 +9,7 @@ Read `GAME.md` first: it maps the scenes and where the logic lives.
 - Statistics: puzzle tries, hints and the finish are counted without code. For more, declare an event in `manifest.json` `events` (fields: `number`, `boolean` or a list of texts, never free text) and send it with `game.track(name, data)`.
 - Offline rule: after the load the game must work without a connection. Load pictures, sounds and films with `game.asset(path)`; never load files from other sites.
 - Code goes into `src/` (`src/scenes/<sceneId>.js`), media into `assets/`.
+- A file copied from the platform library (MCP `get_asset_file`): add `{ "type", "id", "path" }` to `libraryAssets` in `meta.json` (type and assetId from the tool, path in this folder). The game still loads its own copy; the list only links back to the library.
 - Poster: a picture of the game in `assets/` (4:3: 1200×900), set as `poster` in `manifest.json`. The platform shows it on the game card and the start page; replace the placeholder with a picture of your game.
 - Before every upload, raise `version` in `manifest.json` and set `changes` to what this version changed, in a few words (at most 200 characters). The platform shows both in the version list.
 - Check before every upload: `node doctor.mjs .` (from `/vendor/game-doctor/doctor.mjs`).

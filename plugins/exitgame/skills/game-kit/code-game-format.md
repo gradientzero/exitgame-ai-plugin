@@ -79,7 +79,8 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
   "gameType": "escape-room",
   "tags": ["chemistry", "lab"],
   "authors": ["Class 7b"],
-  "licence": "CC BY 4.0"
+  "licence": "CC BY 4.0",
+  "libraryAssets": [{ "type": "image", "id": "abc123", "path": "assets/lighthouse.webp" }]
 }
 ```
 
@@ -92,6 +93,8 @@ Standard lists (also in the schema as `standardLists`). A value outside them is 
 - `playTime` (minutes): `15`, `20`, `30`, `45`, `60`.
 - `players`: `solo`, `team`, `both`.
 - `gameType`: `escape-room`, `quiz`, `adventure`, `puzzle`, `simulation`.
+
+`libraryAssets` lists the files you copied from the platform library (see "Pictures and sounds from the platform library" below). It is only a back link; the game always loads its own copy.
 
 **The platform is the source of truth.** At every upload, `meta.json` fills only the game fields that are empty on the platform: description, subject, topics, grades, play time, players, game type, tags and authors (authors are kept for exports, never shown). Until the first publish, the `poster` of the latest upload is the game's card picture. The title is never empty (you give one at create time), so the first publish replaces it with the package title (first language, at most 50 characters); later publishes keep the platform title. When a later upload differs from a value set on the platform, the report says "the platform keeps X". Teachers can change these values on the game's manage page ("Edit info"). The export (download) and the MCP tool `get_game` give you `meta.json` with the current platform values: write it into your folder before you change the game.
 
@@ -290,7 +293,7 @@ After the load, the game must work without a connection. Load pictures, sounds a
 
 ## Pictures and sounds from the platform library
 
-The platform has a library of pictures, films and sounds, cleared for use in games on the platform (there is no licence field). Over MCP: find files with `list_assets` (with the code game's `gameId`, it lists only the library), look at a picture with `view_asset`, and get the original with `get_asset_file`. Download it into `assets/` (`curl -o assets/<fileName> <url>`) and load it with `game.asset('assets/<fileName>')`. Never link the library URL in the game: every file must be in the package (offline rule).
+The platform has a library of pictures, films and sounds, cleared for use in games on the platform (there is no licence field). Over MCP: find files with `list_assets` (with the code game's `gameId`, it lists only the library), look at a picture with `view_asset`, and get the original with `get_asset_file`. Download it into `assets/` (`curl -o assets/<fileName> <url>`) and load it with `game.asset('assets/<fileName>')`. Never link the library URL in the game: every file must be in the package (offline rule). Then add it to `libraryAssets` in `meta.json`: `{ "type": "image", "id": "<assetId>", "path": "assets/<fileName>" }`. This is only a back link: the manage page shows which files came from the library.
 
 ## Format 1
 
