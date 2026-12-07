@@ -4,10 +4,18 @@ Every file the game shows or plays must be in the package under `assets/` and be
 `game.asset(path)` (offline rule in `code-game-format.md`). Get each file from the first source
 that fits, and write down where it came from.
 
+**Start with the library.** It holds about 12,000 curated pictures in 15 drawing styles, made
+for games like this one: backgrounds for whole scenes, objects and characters as cut-outs. A
+game built from it looks finished; a game of shapes you drew yourself mostly does not. Read
+`library.md` first: it shows what the library holds by style and theme, and how to pick a style.
+Skip the library only when the user asks for another source, or when it has nothing that fits
+(then say so).
+
 ## 1. The platform library (needs the connection to the platform)
 
-The platform has a curated library of pictures, films and sounds, cleared for use in games on
-the platform. The connection to the platform (the `exit-games` server) has three tools for it:
+The platform has a curated library of pictures and films (no sounds yet), cleared for use in
+games on the platform. Overview: `library.md`. The connection to the platform (the `exit-games`
+server) has three tools for it:
 
 1. `list_assets` with `{ gameId, type: "image" | "video" | "audio", search?, tagIds?, page? }`
    finds files. With a code game's `gameId` it lists only the library. Each item has `id`,
@@ -39,8 +47,10 @@ one. If one is connected and the user wants it:
 
 ## 3. Drawn by you
 
-SVG you write, or effects in code (fire, smoke, light, sparkles). This is good for a poster,
-icons, placeholders and simple styles. Keep it in the style of the game.
+SVG you write, or effects in code (fire, smoke, light, sparkles, sounds made with Web Audio).
+Good for effects on top of pictures, icons, the poster when no picture fits, and placeholders.
+For whole scenes it is the last choice: say to the user that the library or a generator would
+look better. Keep it in the style of the game. How to make a game look alive: `look-and-feel.md`.
 
 ## Write down where each file came from
 

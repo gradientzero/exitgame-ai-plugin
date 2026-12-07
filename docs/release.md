@@ -9,6 +9,7 @@ changes nothing for them.
 1. Sync from the editor when the doctor, preview, template or format docs changed:
    `scripts/sync-from-editor.sh <path-to-editor-checkout>`. `tools/SOURCE.txt` names the editor
    commit and the doctor version.
+   Refresh the library index when it is old or the library changed (`docs/library-index.md`).
 2. Bump `version` in `plugin.json` (semver: patch for fixes and text, minor for new skills or a
    new doctor, major for a new package format). Do not set `version` in `marketplace.json`.
 3. Open a PR. CI checks the JSON files, validates marketplace and plugin, checks every skill's

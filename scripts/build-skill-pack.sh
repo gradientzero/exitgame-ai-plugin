@@ -4,8 +4,8 @@
 # dist/exitgame-skill-pack-<version>.zip  claude.ai: upload under Customize > Skills. One folder
 #                                         make-game/ (the folder name must match the skill name).
 # dist/exitgame-chat-pack-<version>.zip   ChatGPT and other AI tools: INSTRUCTIONS.md (paste into
-#                                         the project or GPT instructions) plus three files to
-#                                         attach: the two docs and exitgame-files.zip.
+#                                         the project or GPT instructions) plus four files to
+#                                         attach: the three docs and exitgame-files.zip.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 plugin="$root/plugins/exitgame"
@@ -33,13 +33,13 @@ sed -i.bak \
   -e '/^A whole escape game for school/,/uses this skill to build\.$/d' \
   "$pack/SKILL.md"
 rm "$pack/SKILL.md.bak"
-# Steps 6 (preview) and 7 (upload with publish-game) become the chat steps.
+# Steps 6 (preview) and 7 (upload with publish-game) become the chat steps; the sections after them stay.
 node -e '
   const fs = require("fs");
   const [file, steps] = process.argv.slice(1);
   const s = fs.readFileSync(file, "utf8");
-  const from = s.indexOf("6. **Preview**"), to = s.indexOf("## Rules");
-  if (from < 0 || to < from) { console.error("SKILL.md: steps 6-7 not found"); process.exit(1); }
+  const from = s.indexOf("6. **Preview**"), to = s.indexOf("\n## ", from) + 1;
+  if (from < 0 || to <= from) { console.error("SKILL.md: steps 6-7 not found"); process.exit(1); }
   fs.writeFileSync(file, s.slice(0, from) + fs.readFileSync(steps, "utf8") + s.slice(to));
 ' "$pack/SKILL.md" "$root/skill-pack/chat-steps.md"
 cat "$root/skill-pack/chat-notes.md" >> "$pack/SKILL.md"
@@ -52,7 +52,8 @@ find "$out" -name .DS_Store -delete
 
 # --- ChatGPT & co. ---
 cp "$root/skill-pack/INSTRUCTIONS.md" "$plugin/skills/make-game/code-game-format.md" \
-  "$plugin/skills/make-game/game-sdk.md" "$root/LICENSE" "$chat/"
+  "$plugin/skills/make-game/game-sdk.md" "$plugin/skills/make-game/look-and-feel.md" \
+  "$root/LICENSE" "$chat/"
 cp -R "$plugin/template" "$chat/files/template"
 mkdir -p "$chat/files/tools"
 cp "$plugin/tools/doctor.mjs" "$chat/files/tools/"

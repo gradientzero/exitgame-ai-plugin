@@ -35,8 +35,8 @@ Die Menünamen können in deiner Sprache etwas anders heißen.
 2. Lege in ChatGPT ein neues **Projekt** an, zum Beispiel „Exit-Games“.
 3. Öffne die Projekt-Einstellungen → **Anweisungen**. Kopiere den ganzen Text aus
    `INSTRUCTIONS.md` hinein.
-4. Füge unter **Dateien** diese drei Dateien hinzu: `code-game-format.md`, `game-sdk.md` und
-   `exitgame-files.zip`.
+4. Füge unter **Dateien** diese vier Dateien hinzu: `code-game-format.md`, `game-sdk.md`,
+   `look-and-feel.md` und `exitgame-files.zip`.
 
 Andere KI-Tools: Fast alle haben „Projekte“ oder eigene Assistenten mit Anweisungen und Dateien.
 Mach es dort genauso.
@@ -99,4 +99,4 @@ Der Editor prüft die Datei und zeigt dir einen Bericht:
 - **„Code-Spiele sind für diesen Workspace noch nicht eingeschaltet“:** Melde dich bei uns,
   dann schalten wir sie ein.
 - **Du hast eine neue Version der Datei bekommen:** Bei Claude den alten Skill löschen und den
-  neuen hochladen. Bei ChatGPT die Anweisungen und die drei Dateien im Projekt ersetzen.
+  neuen hochladen. Bei ChatGPT die Anweisungen und die vier Dateien im Projekt ersetzen.

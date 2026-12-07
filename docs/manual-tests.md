@@ -33,7 +33,7 @@ ChatGPT yet.
 
 - [ ] Project instructions accept the whole `INSTRUCTIONS.md` (limit unverified for projects;
       custom GPTs: 8000 characters, the build checks that).
-- [ ] The three files attach: `code-game-format.md`, `game-sdk.md`, `exitgame-files.zip`.
+- [ ] The four files attach: `code-game-format.md`, `game-sdk.md`, `look-and-feel.md`, `exitgame-files.zip`.
 - [ ] Same new-game prompt as above. Does the sandbox unzip `exitgame-files.zip`?
 - [ ] Does the sandbox have Node 22+ for `tools/doctor.mjs`? If not: does the AI check by hand
       and say so?
