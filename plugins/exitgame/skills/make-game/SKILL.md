@@ -44,7 +44,8 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
    `texts/<lang>.json`, teacher values in `content.json`, answers only in `puzzles.json`, code in
    `src/` (one file per scene), media in `assets/` loaded with `game.asset(path)` (where to get them: `media.md`). No files from
    other sites. **Make it look like a game:** every scene is a picture of a place with the
-   puzzle in it, things move and answer every tap, and there are sounds. Meet the bar in
+   puzzle in it, the player solves it by handling things ("Hands-on puzzles" below),
+   things move and answer every tap, and there are sounds. Meet the bar in
    `look-and-feel.md`; a working game on a plain background is not done. For statistics beyond puzzles, hints and the finish (counted without code),
    declare events in `manifest.json` `events` and send them with `game.track(name, data)`.
    **Poster:** replace the template's placeholder `assets/poster.svg` with a picture of this
@@ -91,6 +92,29 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
 
 Take a screenshot of every scene at the manifest `aspect` and look at each one. Does it meet the
 bar in `look-and-feel.md`? Would a pupil want to play it? Fix what does not.
+
+## Hands-on puzzles
+
+The best puzzles are actions with things, not forms. Plan each puzzle as something the player
+does in the scene, and only then the answer it checks.
+
+- **Action over form.** Prefer drag, place, set, measure, combine, pour, light, use a tool. A
+  typed answer only where the world has an input (a code lock, a keypad).
+- **Real behaviour.** A balance tips by the lever law and swings out; a weight snaps into its
+  pan with a sound; fire spreads to what it touches. Realism serves the play: when it gets
+  fiddly, the play wins.
+- **Chains.** One result opens the next action (light the candle → the dark corner shows a
+  note). Keep the effect where its cause is, at the moment it happens.
+- **Gesture copies the real action.** Swipe the steel over the flint; tip the cup over the
+  pot. Allow both natural directions (key to lock, lock to key).
+- **Undo with the same gesture**, and a wrong action shows its real result (the potion turns
+  murky) instead of a blocked control or a text.
+- **Easy on a tablet:** a tap moves one visible portion; a dragged thing floats above the
+  finger; drop zones are bigger than the picture.
+
+Full pattern catalogue (balance, portions, book, tool, opening, pouring, mirror, magnifier):
+skill `escape-game-interaktion` (`anhang-muster.md`). Tested code for motion and physics:
+`escape-game-bau-frei/beispiele/waage-und-buch.html`. Both in German; read them all the same.
 
 ## Good puzzles (from the content team's process, short)
 

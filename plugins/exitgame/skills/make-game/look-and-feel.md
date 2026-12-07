@@ -27,7 +27,14 @@ A finished game has all of these. Check them before you upload.
 6. **It sounds.** Short sounds for taps, right, wrong and opening, a quiet loop of room sound
    or music. A sound on/off button, always visible. Sound starts only after the first tap
    (browsers block it before).
-7. **Story through pictures.** A character or narrator with a picture, an intro that sets the
+7. **It plays with things.** Most puzzles are solved by handling objects in the scene, not
+   only by typing an answer: drag, place, combine, weigh, pour, light, use a tool. Put weights
+   on a balance and watch it tip; strike steel on flint, carry the flame to the candle, and the
+   room gets light. Things act like real things (weight, swing, snap, heat), the gesture copies
+   the real action, and a wrong action shows its real result instead of a lock. One action can
+   lead to the next (fire → candle → light → hidden writing). An input box is fine for a code
+   at a lock, not as the whole puzzle. Patterns: see "Hands-on puzzles" in `SKILL.md`.
+8. **Story through pictures.** A character or narrator with a picture, an intro that sets the
    scene (a few pictures with text, or a film), and an ending that pays the story off.
 
 Plain screens are fine for a menu or a short message, not for a scene with a puzzle.
@@ -62,4 +69,4 @@ Plain screens are fine for a menu or a short message, not for a scene with a puz
 
 Before you upload, take a screenshot of every scene at the manifest `aspect` and look at it as a
 pupil would. Ask: would I want to play this? Does it look like one game? Is the puzzle in the
-picture? If a scene is still a plain box, it is not done.
+picture, and do I solve it with my hands? If a scene is still a plain box, it is not done.
