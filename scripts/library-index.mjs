@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Refreshes the generated part of plugins/exitgame/skills/make-game/library.md from a live
+// Refreshes the generated part of plugins/exitgame/skills/game-kit/library.md from a live
 // platform, through its MCP server. How and when: docs/library-index.md.
 //
 //   EXITGAMES_TOKEN=ege_pat_… node scripts/library-index.mjs --game <codeGameId> [--url <origin>]
@@ -22,7 +22,7 @@ if (!token || !args.game) {
   console.error('usage: EXITGAMES_TOKEN=ege_pat_… node scripts/library-index.mjs --game <codeGameId> [--url <origin>]');
   process.exit(2);
 }
-const file = new URL('../plugins/exitgame/skills/make-game/library.md', import.meta.url);
+const file = new URL('../plugins/exitgame/skills/game-kit/library.md', import.meta.url);
 const START = '<!-- generated:start -->';
 const END = '<!-- generated:end -->';
 

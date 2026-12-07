@@ -36,7 +36,7 @@ Die Menünamen können in deiner Sprache etwas anders heißen.
 3. Öffne die Projekt-Einstellungen → **Anweisungen**. Kopiere den ganzen Text aus
    `INSTRUCTIONS.md` hinein.
 4. Füge unter **Dateien** diese vier Dateien hinzu: `code-game-format.md`, `game-sdk.md`,
-   `look-and-feel.md` und `exitgame-files.zip`.
+   `schnellweg.md` und `exitgame-files.zip`.
 
 Andere KI-Tools: Fast alle haben „Projekte“ oder eigene Assistenten mit Anweisungen und Dateien.
 Mach es dort genauso.

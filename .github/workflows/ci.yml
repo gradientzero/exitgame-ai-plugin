@@ -44,7 +44,7 @@ jobs:
         run: node scripts/check-skills.mjs
 
       - name: Doctor on the template
-        run: node plugins/exitgame/skills/make-game/tools/doctor.mjs plugins/exitgame/skills/make-game/template
+        run: node plugins/exitgame/skills/game-kit/tools/doctor.mjs plugins/exitgame/skills/game-kit/template
 
       - name: Preview smoke test
         run: scripts/smoke-preview.sh

@@ -8,7 +8,7 @@ changes nothing for them.
 ## Steps
 
 1. Sync from the editor when the doctor, preview, template or format docs changed:
-   `scripts/sync-from-editor.sh <path-to-editor-checkout>`. `skills/make-game/tools/SOURCE.txt` names the editor
+   `scripts/sync-from-editor.sh <path-to-editor-checkout>`. `skills/game-kit/tools/SOURCE.txt` names the editor
    commit and the doctor version.
    Refresh the library index when it is old or the library changed (`docs/library-index.md`).
 2. Bump `version` in both `plugin.json` files (semver: patch for fixes and text, minor for new skills or a

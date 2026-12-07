@@ -47,10 +47,13 @@ one. If one is connected and the user wants it:
 
 ## 3. Drawn by you
 
-SVG you write, or effects in code (fire, smoke, light, sparkles, sounds made with Web Audio).
-Good for effects on top of pictures, icons, the poster when no picture fits, and placeholders.
-For whole scenes it is the last choice: say to the user that the library or a generator would
-look better. Keep it in the style of the game. How to make a game look alive: `look-and-feel.md`.
+Effects in code: fire, smoke, steam, sparks, light, shadow, the moving surface and level of a
+liquid, sounds made with Web Audio. Also texts and numbers on things, and maths figures drawn
+like chalk or ink on the picture of a thing. Everything else in the scene (objects, vessels,
+frames, backgrounds) is a picture from the library or a generator, by the rules of `make-game`.
+SVG you draw for such things only as a placeholder until the picture comes, or when the game
+chose a drawn look (choice "Gezeichneter Stil" in `make-game`). How to build effects:
+`look-and-feel.md`.
 
 ## Write down where each file came from
 

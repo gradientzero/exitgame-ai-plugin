@@ -5,6 +5,9 @@ JavaScript) for the [Exit-Game Editor](https://exitgames-editor.com) from a temp
 with the game doctor, opens a local preview on your computer, and uploads them to your account
 through the platform's MCP server.
 
+Start every game with the skill `make-game` (`/exitgame:make-game`): a new game, quick or with
+the full design process, or a change to a game.
+
 ## Install
 
 In Claude Code:

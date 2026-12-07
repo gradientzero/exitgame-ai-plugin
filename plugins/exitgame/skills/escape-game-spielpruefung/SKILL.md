@@ -1,6 +1,7 @@
 ---
 name: "escape-game-spielpruefung"
-description: "Prüft ein frei programmiertes Mathe-/MINT-Escape-Game (Code-Spiel im Exit-Game Editor) (Sek I, iPad, Browser) unabhängig vom Bau gegen Storyboard, Szenenliste, gemeinsame Vorgaben und Team-Entscheidungen, mit frischen Prüf-Agenten je Rolle, Kurzprüfung nach Korrekturen einer Vollprüfung, Prüfbericht für Team und Bau sowie Testlink und Video für Freigabe 3."
+description: "Schritt im Skill make-game (dort starten). Prüft ein frei programmiertes Escape-Game (Code-Spiel im Exit-Game Editor, iPad, Browser) unabhängig vom Bau gegen Storyboard, Szenenliste, gemeinsame Vorgaben und Team-Entscheidungen, mit frischen Prüf-Agenten je Rolle, Kurzprüfung nach Korrekturen einer Vollprüfung, Prüfbericht für Team und Bau sowie Testlink und Video für Freigabe 3."
+user-invocable: false
 ---
 
 # Spielprüfung für frei programmierte Escape-Games (Arbeitsfassung v0.5.0)
@@ -14,11 +15,11 @@ Anhänge im selben Ordner:
 
 Die gespeicherten Skills `exit-game-pruefung` und `exit-game-kurzpruefung` gelten für alte Editor-Spiele. Nie für diese Spiele verwenden (Entscheidung 01.11.2026).
 
-**Plattform** (gradientzero, 03.12.2026; Anlage PLATTFORM.md des Skills escape-game-gesamt): Spiele sind Code-Spiele im Exit-Game Editor; es gibt keinen Build. In diesem Skill und seinen Anhängen heißt **`dist/`** (Spielfassung): die Dateien von `spiel/`, die die Plattform ausliefert, also alle außer `puzzles.json`, `characters.json`, `meta.json`, `tests/` und `*.md`, als Kopie in `<W>/dist/` (`anhang-werkzeuge.md` §1). **`dist-test/`** (Testfassung): `spiel/` in der lokalen Vorschau (`preview.mjs` des Skills `make-game`, Modus `preview`, mit `window.__spiel`). Prüfsummen, Salz und `geheim.json` gibt es nicht: Lösungen stehen nur in `spiel/puzzles.json`, die Plattform prüft sie; Inhalte hinter einer Freischaltung stehen im `unlock` des Rätsels. Rollenbeschreibungen stehen in `spiel/characters.json`. Der **Stand** ist der Commit plus die `versionId` der hochgeladenen Version; der **Testlink** ist deren Vorschau auf der Verwaltungsseite (`manageUrl`). Wo ein Anhang noch `bau-kennung.json`, `config.json`, `kiServer` oder `ki/rollen.json` nennt, gilt PLATTFORM.md.
+**Plattform** (gradientzero, 03.12.2026; Anlage PLATTFORM.md des Skills make-game): Spiele sind Code-Spiele im Exit-Game Editor; es gibt keinen Build. In diesem Skill und seinen Anhängen heißt **`dist/`** (Spielfassung): die Dateien von `spiel/`, die die Plattform ausliefert, also alle außer `puzzles.json`, `characters.json`, `meta.json`, `tests/` und `*.md`, als Kopie in `<W>/dist/` (`anhang-werkzeuge.md` §1). **`dist-test/`** (Testfassung): `spiel/` in der lokalen Vorschau (`preview.mjs` des Skills `game-kit`, Modus `preview`, mit `window.__spiel`). Prüfsummen, Salz und `geheim.json` gibt es nicht: Lösungen stehen nur in `spiel/puzzles.json`, die Plattform prüft sie; Inhalte hinter einer Freischaltung stehen im `unlock` des Rätsels. Rollenbeschreibungen stehen in `spiel/characters.json`. Der **Stand** ist der Commit plus die `versionId` der hochgeladenen Version; der **Testlink** ist deren Vorschau auf der Verwaltungsseite (`manageUrl`). Wo ein Anhang noch `bau-kennung.json`, `config.json`, `kiServer` oder `ki/rollen.json` nennt, gilt PLATTFORM.md.
 
 ## Zweck und Stelle in der Kette
 
-Kette: Storyboard → Interaktion (Probeseite) → Hilfen → Szenenliste → Bilder und Bau → Anspielen in Runden → **Spielprüfung** → Freigabe 3 durch das Team (ganze Kette: Skill escape-game-gesamt).
+Kette: Storyboard → Interaktion (Probeseite) → Hilfen → Szenenliste → Bilder und Bau → Anspielen in Runden → **Spielprüfung** → Freigabe 3 durch das Team (ganze Kette: Skill make-game).
 
 Das Team programmiert und testet nicht selbst. Agenten bauen, Agenten prüfen. Das Team sieht am Ende nur drei Dinge: den Prüfbericht, einen Testlink und ein vertontes Video von höchstens 5 Minuten, das es einmal ansieht. Diese Prüfung muss also so gründlich sein, dass das Team sich darauf verlassen kann.
 
@@ -29,8 +30,8 @@ Du leitest die Prüfung (Prüfleiter). Du hast das Spiel nicht gebaut. Bist du d
 Gemessen wird nur hieran, in dieser Rangfolge:
 1. **Storyboard** des Spiels (mit Abschnitt Hilfen, Stilleitfaden, „Bildschirme und Bilder“, „Festlegungen für den Bau“). Es ist maßgeblich.
 2. **Szenenliste** (JSON). Sie bildet das Storyboard maschinenlesbar ab. Widerspricht sie dem Storyboard, gilt das Storyboard; der Widerspruch ist ein eigener Befund für den Storyboard-Weg.
-3. **Team-Entscheidungen** (ENTSCHEIDUNGEN.md, Anlage des Skills escape-game-gesamt). Spätere Einträge gehen früheren vor. Sie gehen auch den gemeinsamen Vorgaben vor.
-4. **Gemeinsame Vorgaben** (GEMEINSAME-VORGABEN.md, Anlage des Skills escape-game-gesamt; gelten für alle Spiele).
+3. **Team-Entscheidungen** (ENTSCHEIDUNGEN.md, Anlage des Skills make-game). Spätere Einträge gehen früheren vor. Sie gehen auch den gemeinsamen Vorgaben vor.
+4. **Gemeinsame Vorgaben** (GEMEINSAME-VORGABEN.md, Anlage des Skills make-game; gelten für alle Spiele).
 5. **Bau-Skill** `escape-game-bau-frei`: Abschnitte „Testhilfe“, „Aufbau des Codes“ und „Grundregeln“. Die Mindestmaße in Bühnenpunkten stehen nur dort.
 
 Jede Rolle misst nur an dem Teil des Maßstabs, den ihr Auszug enthält. Was das ist, steht bei jeder Rolle in `anhang-rollen.md` (Zeile „Maßstab“).
@@ -63,11 +64,11 @@ Das Wort „Rückfallebene“ verwendest du nur im Sinn des Storyboard-Skills (H
 7. **Browser-Tests mit eigenem Port und Lauf-Ordner.** Jede Rolle mit Browser bekommt von dir einen Port und einen Lauf-Ordner (`LAUF=…`, `PORT=…`, `URL=…`; `anhang-werkzeuge.md` §2). Höchstens drei Rollen mit Browser laufen gleichzeitig (Rechenlast). Zeitmessungen (Spielzeit, Warte- und Rate-Team) laufen ohne andere Browser-Rollen daneben oder mit Vermerk der Last. Lange Läufe im Hintergrund mit Ausgabe in eine Datei.
 8. **Ein Stand.** Die Prüfung gilt für genau einen Stand: Spiel-ID, Commit, `versionId` der hochgeladenen Version und Hash über `spiel/`, festgehalten in `stand.txt`. R1 legt den Stand an (Spiel-Doktor, Kopie `dist/`), danach ändert niemand mehr etwas. Ändert der Bau danach etwas, gilt die Prüfung nicht mehr; dann folgt eine Kurzprüfung.
 9. **Ehrlich.** Was nicht lief, steht im Bericht. Konnte eine Rolle keinen frischen Agenten bekommen, steht bei ihr „nicht unabhängig“.
-10. **Bei Lücken anhalten.** Fehlt in dieser Arbeitsfassung etwas, das du brauchst, halt an dieser Stelle an. Melde die Lücke dem Hauptagenten. Nur er ändert Skills, mit Eintrag im Eingriffsprotokoll (Skill escape-game-gesamt, „Wer entscheidet“; Entscheidung 01.11.2026). Rate nicht und hilf dir nicht im Gespräch.
+10. **Bei Lücken anhalten.** Fehlt in dieser Arbeitsfassung etwas, das du brauchst, halt an dieser Stelle an. Melde die Lücke dem Hauptagenten. Nur er ändert Skills, mit Eintrag im Eingriffsprotokoll (Skill make-game, „Wer entscheidet“; Entscheidung 01.11.2026). Rate nicht und hilf dir nicht im Gespräch.
 
 ## Eingaben
 
-- Der Spielordner `spiele/<id>/` (`<projekt>`, git-Wurzel des Spiels, Ordner nach dem Skill escape-game-gesamt) mit `spiel/` (das Code-Spiel, darin `src/logik.js`, `tests/testwerte.json`, `tests/playthrough.json`, `texts/`, `puzzles.json`, `characters.json` bei KI-Figuren, `bedienung.json`), `pruefung/` mit `BEFEHLE.md`, bei Bedarf `package.json` und `package-lock.json` der Prüfskripte.
+- Der Spielordner `spiele/<id>/` (`<projekt>`, git-Wurzel des Spiels, Ordner nach dem Skill make-game) mit `spiel/` (das Code-Spiel, darin `src/logik.js`, `tests/testwerte.json`, `tests/playthrough.json`, `texts/`, `puzzles.json`, `characters.json` bei KI-Figuren, `bedienung.json`), `pruefung/` mit `BEFEHLE.md`, bei Bedarf `package.json` und `package-lock.json` der Prüfskripte.
 - Commit des Baus, `gameId`, `versionId` und `manageUrl` der hochgeladenen Version (interner Testlink, aus `BERICHT.md`; fehlt er, Befund an den Bau).
 - Storyboard des Spiels (`storyboard/`) und Szenenliste mit Übergabenotiz (`szenenliste/`).
 - Bilder: gewählte Probebilder (`bilder/probebilder/gewaehlt/`), `bilder/bildprotokoll.md`, `bilder/flaechen.json`, Ausgangsbilder (Ablage laut Bilder-Skill).
@@ -79,7 +80,7 @@ Fehlt Storyboard oder Szenenliste: keine Prüfung. Melde das.
 
 ## Ablauf der Vollprüfung
 
-Die **erste Prüfung** läuft erst, wenn das Team in den Anspielrunden zufrieden ist (Skill escape-game-gesamt, Schritt 8a); in diesen Runden prüfst du nicht. Sie ist gleich die finale Vollprüfung mit Testlink und Video; Abschnitte, die eine letzte Prüfung zum Vergleich brauchen, bleiben leer. Den internen Testlink des Baus nutzt R6. In den Anspielrunden laufen auch Verratstest und Regelprobe nicht; alles prüft die finale Vollprüfung (Team-Entscheidung 18.11.2026, „Nichts dazwischen heißt nichts dazwischen“). Bevor er zur finalen Vollprüfung abgibt, lässt der Bau seine Prüfungen 1–5 einmal laufen (Bau-Skill, „Anspielrunden“); ob `BERICHT.md` das belegt, prüft R1 Schritt 2. Die Vollprüfung prüft trotzdem ganz unabhängig davon. Ist sie „nicht bereit“, folgen nach den Korrekturen Kurzprüfungen nur für die behobenen Punkte und vor Freigabe 3 erneut eine Vollprüfung mit Testlink und Video.
+Die **erste Prüfung** läuft erst, wenn das Team in den Anspielrunden zufrieden ist (Skill make-game, Schritt 8a); in diesen Runden prüfst du nicht. Sie ist gleich die finale Vollprüfung mit Testlink und Video; Abschnitte, die eine letzte Prüfung zum Vergleich brauchen, bleiben leer. Den internen Testlink des Baus nutzt R6. In den Anspielrunden laufen auch Verratstest und Regelprobe nicht; alles prüft die finale Vollprüfung (Team-Entscheidung 18.11.2026, „Nichts dazwischen heißt nichts dazwischen“). Bevor er zur finalen Vollprüfung abgibt, lässt der Bau seine Prüfungen 1–5 einmal laufen (Bau-Skill, „Anspielrunden“); ob `BERICHT.md` das belegt, prüft R1 Schritt 2. Die Vollprüfung prüft trotzdem ganz unabhängig davon. Ist sie „nicht bereit“, folgen nach den Korrekturen Kurzprüfungen nur für die behobenen Punkte und vor Freigabe 3 erneut eine Vollprüfung mit Testlink und Video.
 
 1. **Vorbereitung (du).**
    - Eigener Arbeitsordner auf dem Commit des Baus (`git worktree`), Prüfordner `spielpruefung/<id>-<JJJJ-MM-DD>/` darin anlegen (Kurzprüfung `…-kurz/`; gibt es den Namen schon, `-2`, `-3` anhängen) (mit `rollen/`, `bilder/`, `skripte/`, `werkzeuge/`, `auszuege/`). Handgriffe: `anhang-werkzeuge.md` §1.
@@ -129,7 +130,7 @@ Meldet `BERICHT.md` Teile als noch nicht gebaut, ist das Urteil höchstens „Te
 
 ## Kurzprüfung nach einer Änderung
 
-Nach jeder Korrekturrunde zu Befunden einer Vollprüfung, nur für die behobenen Punkte; nie in den Anspielrunden (Skill escape-game-gesamt, Schritt 8a; Team-Entscheidung 18.11.2026, „Nichts dazwischen heißt nichts dazwischen“). Sie ersetzt die Vollprüfung vor Freigabe 3 nicht. **Zeitrahmen: 60–90 Minuten** vom Anlegen des Arbeitsordners bis zur Korrekturliste. Dafür laufen nur wenige Pflichtrollen; die übrigen nur, wenn ihr Gebiet betroffen ist.
+Nach jeder Korrekturrunde zu Befunden einer Vollprüfung, nur für die behobenen Punkte; nie in den Anspielrunden (Skill make-game, Schritt 8a; Team-Entscheidung 18.11.2026, „Nichts dazwischen heißt nichts dazwischen“). Sie ersetzt die Vollprüfung vor Freigabe 3 nicht. **Zeitrahmen: 60–90 Minuten** vom Anlegen des Arbeitsordners bis zur Korrekturliste. Dafür laufen nur wenige Pflichtrollen; die übrigen nur, wenn ihr Gebiet betroffen ist.
 
 **Ablauf mit Zeiten** (Richtwerte; die Rolle bekommt ihre Zeit im Auftrag und wird danach beendet, `anhang-werkzeuge.md` §9):
 
@@ -220,7 +221,7 @@ Grundlage: Entscheidung vom 01.11.2026 zur Zuständigkeit.
 - **Du (Prüfleiter):** entscheidest nichts am Spiel. Du ordnest Befunde zu, stufst sie ein und schreibst die Berichte.
 - **Bau:** behebt alle Befunde am Spiel, bei denen Storyboard und Szenenliste eindeutig sagen, was richtig ist, dazu Fehler und Lücken in seinen Prüfskripten.
 - **Bilder** (Bilder-Skill `escape-game-bilder`): behebt Befunde an Bildern.
-- **Hauptagent (im Auftrag des Teams, Skill escape-game-gesamt), alles Spielspezifische:**
+- **Hauptagent (im Auftrag des Teams, Skill make-game), alles Spielspezifische:**
   - Lücken und Widersprüche in Storyboard oder Szenenliste dieses Spiels (er legt sie im Storyboard fest; danach Szenenliste neu und neu bauen);
   - Punkte unter `offen` der Szenenliste;
   - Ausnahmen vom Mindestmaß für dieses Spiel (Festlegung mit Grund im Storyboard);

@@ -1,11 +1,12 @@
 ---
 name: "escape-game-vorschauvideo"
-description: "Macht direkt nach dem Storyboard (Mathe-/MINT-Escape-Game, Sek I, iPad) und vor der Probeseite ein vertontes Vorschauvideo mit gezeichneten Szenen, Finger, Bildtexten und Sprecher, damit man den Ablauf sieht, bevor Interaktion, Hilfen, Bilder und Bau Arbeit kosten; dazu eine Liste der Hänger fürs Storyboard. Nur auf Wunsch."
+description: "Schritt im Skill make-game (dort starten). Macht direkt nach dem Storyboard (Escape-Game, iPad) und vor der Probeseite ein vertontes Vorschauvideo mit gezeichneten Szenen, Finger, Bildtexten und Sprecher, damit man den Ablauf sieht, bevor Interaktion, Hilfen, Bilder und Bau Arbeit kosten; dazu eine Liste der Hänger fürs Storyboard. Nur auf Wunsch."
+user-invocable: false
 ---
 
 # Vorschauvideo zum Escape-Game-Storyboard (Arbeitsfassung v0.6)
 
-Stand 19.11.2026. **v0.6, Team-Entscheidung 19.11.2026:** Das Video kommt direkt nach dem Storyboard (Schritte 0–5), vor der Probeseite, und liest das Storyboard statt der Szenenliste; Hilfen nur im Sprechertext; Hänger gehen ins Storyboard. **v0.5, Skillprüfung 18.11.2026:** Bedienung wie in den gemeinsamen Vorgaben (Bedienleiste nach Bedienung 4, Inventar mit höchstens 4 Plätzen, kein Protokoll), helfende Figur nach Bedienung 12 (leuchtet nicht, spricht nie von selbst, Fenster öffnet leer), Kette nach dem Skill escape-game-gesamt. Grundlage ist ein Pilot: das vertonte Vorschauvideo zum Storyboard „Der Gegentrank“ (Prozentrechnung, Klasse 7), das der Auftraggeber kommentiert hat, und die danach geschriebene vollständige Szenenliste. Neu in v0.2 sind die Widerspruchsprüfung des Storyboards, die vollständige Szenenliste mit Festlegungen und der Abgleich zwischen Szenenliste und Storyboard. v0.3 passt Begriffe und Hilfen an den Storyboard-Skill v0.8 und den Skill „escape-game-hilfen“ an. v0.4 macht nur noch das Video: Widerspruchsprüfung, Szenenliste und Abgleich stehen jetzt im Skill „escape-game-szenenliste“.
+Stand 19.11.2026. **v0.6, Team-Entscheidung 19.11.2026:** Das Video kommt direkt nach dem Storyboard (Schritte 0–5), vor der Probeseite, und liest das Storyboard statt der Szenenliste; Hilfen nur im Sprechertext; Hänger gehen ins Storyboard. **v0.5, Skillprüfung 18.11.2026:** Bedienung wie in den gemeinsamen Vorgaben (Bedienleiste nach Bedienung 4, Inventar mit höchstens 4 Plätzen, kein Protokoll), helfende Figur nach Bedienung 12 (leuchtet nicht, spricht nie von selbst, Fenster öffnet leer), Kette nach dem Skill make-game. Grundlage ist ein Pilot: das vertonte Vorschauvideo zum Storyboard „Der Gegentrank“ (Prozentrechnung, Klasse 7), das der Auftraggeber kommentiert hat, und die danach geschriebene vollständige Szenenliste. Neu in v0.2 sind die Widerspruchsprüfung des Storyboards, die vollständige Szenenliste mit Festlegungen und der Abgleich zwischen Szenenliste und Storyboard. v0.3 passt Begriffe und Hilfen an den Storyboard-Skill v0.8 und den Skill „escape-game-hilfen“ an. v0.4 macht nur noch das Video: Widerspruchsprüfung, Szenenliste und Abgleich stehen jetzt im Skill „escape-game-szenenliste“.
 
 ## Zweck
 
@@ -13,7 +14,7 @@ Der Auftraggeber soll ein Spiel ansehen statt ein Storyboard zu lesen, und zwar 
 
 Der zweite Zweck ist genauso wichtig: Im Video muss jeder Klick konkret werden. Dabei fallen Hänger auf, die beim Lesen niemand bemerkt. Im Pilot waren das ein Gegenstand, den man „nebenbei“ mitnehmen sollte, ein Hindernis, das nicht unüberwindbar aussah, eine unrealistische Geste und ein unklarer letzter Schritt. Diese Befunde gehen direkt zurück ins Storyboard (Skill „escape-game-storyboard“), bevor die Probeseite darauf aufbaut.
 
-Kette: escape-game-storyboard (Schritte 0–5) → **escape-game-vorschauvideo** (nur auf Wunsch) → escape-game-interaktion (Probeseite) → … Genaue Reihenfolge: Skill escape-game-gesamt, Schritt 1a (Team-Entscheidung 19.11.2026).
+Kette: escape-game-storyboard (Schritte 0–5) → **escape-game-vorschauvideo** (nur auf Wunsch) → escape-game-interaktion (Probeseite) → … Genaue Reihenfolge: Skill make-game, Schritt 1a (Team-Entscheidung 19.11.2026).
 
 ## Voraussetzung
 

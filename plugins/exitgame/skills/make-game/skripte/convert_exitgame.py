@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Konverter für Nachbauten: Exit-Game-Editor-Export (.exitgame) -> Spielordner spiele/<id>/
-(Skill escape-game-gesamt, Schritt 0; Eingang des Nachbau-Storyboards im Skill escape-game-storyboard).
+(Skill make-game, Schritt 0; Eingang des Nachbau-Storyboards im Skill escape-game-storyboard).
 
 Aufruf:
   python3 convert_exitgame.py EXPORT.exitgame spiele/<id>/ [--scene-map MAP.json] [--assets-cache DIR] [--no-download]

@@ -6,7 +6,7 @@ description: Upload a checked code game to the Exit-Game Editor through the plat
 # Publish a code game
 
 Needs the MCP server `exit-games` of this plugin and a connected account. Check the game with
-the skill `make-game` first: the doctor must report no errors.
+the skill `game-kit` first (as part of `make-game`): the doctor must report no errors.
 
 ## Connect
 
@@ -26,10 +26,10 @@ the skill `make-game` first: the doctor must report no errors.
 
 ## Steps
 
-1. **Check** once more: `node "<make-game>/tools/doctor.mjs" <game-folder>`
-   (`<make-game>` is the folder of the skill `make-game`, next to this skill's folder). Note the
+1. **Check** once more: `node "<game-kit>/tools/doctor.mjs" <game-folder>`
+   (`<game-kit>` is the folder of the skill `game-kit`, next to this skill's folder). Note the
    version from the first line (`game-doctor <version>`). On `poster-missing`, make the poster first
-   (skill `make-game`, step 3): without it the game card stays empty. Use the local doctor for real games:
+   (skill `game-kit`, step 3): without it the game card stays empty. Use the local doctor for real games:
    the MCP tool `check_package` takes only small zips (base64 in the request, about 3.9 MB), so
    it fails for most games with media.
 2. **Zip** the folder contents, files at the zip root, no dot files:

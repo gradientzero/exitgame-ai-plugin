@@ -5,7 +5,7 @@
 /.github/                   @gradientzero/gradient0-developers
 /scripts/                   @gradientzero/gradient0-developers
 /skill-pack/                @gradientzero/gradient0-developers
-/plugins/exitgame/skills/make-game/    @gradientzero/gradient0-developers
+/plugins/exitgame/skills/game-kit/    @gradientzero/gradient0-developers
 /plugins/exitgame/skills/publish-game/ @gradientzero/gradient0-developers
 /plugins/exitgame/skills/README.md     @gradientzero/gradient0-developers
 /plugins/exitgame/.mcp.json   @gradientzero/gradient0-developers
@@ -15,4 +15,5 @@
 
 # Content skills: the content team. No owner yet, so no required review.
 /plugins/exitgame/skills/escape-game-*/
+/plugins/exitgame/skills/make-game/
 /docs/anleitung.md
