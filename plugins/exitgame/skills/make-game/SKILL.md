@@ -30,7 +30,7 @@ Die gemeinsamen Vorgaben sind der Standard. Wo sie mit anderen Wünschen in Konf
 |---|---|---|
 | **Erzähltexte** | keine eingeblendeten Texte (Inhalt 10): Was passiert, zeigt die Welt; Sätze sagen nur Figuren | kurze Sätze eines Erzählers, etwa beim Betreten eines Raums oder nach einem Fehlversuch („Der Trank wird trüb. Zu viel Kraut?“); nie mehr Hinweis, als die Hilfen geben |
 | **Hilfen** | gestuft nach Zech (Skill `escape-game-hilfen`): Fachrätsel 5 Stufen, Knobeleien 3; ob die letzte Stufe die Lösung zeigt, fragt Schritt 0 | 2–3 kurze Hilfen je Rätsel im Tipp-Knopf, letzte Stufe vor der Lösung |
-| **Gezeichneter Stil** | alles im Bild ist ein Bild aus Bibliothek oder Generator; das Programm zeichnet nur Effekte, Texte und Fachfiguren | das ganze Spiel in einem einheitlichen, selbst gezeichneten Stil (SVG), wenn der Auftraggeber das will oder weder Bibliothek noch Generator passen |
+| **Gezeichneter Stil** | alles im Bild ist ein Bild aus der Bibliothek der Plattform oder einem Generator; das Programm zeichnet nur Effekte, Texte und Fachfiguren | das ganze Spiel in einem einheitlichen, selbst gemachten Stil (SVG, Canvas, Web Audio). Erlaubt, aber erst nach den anderen Quellen: Ist die Plattform verbunden, schlag zuerst die Bibliothek vor (ohne Verbindung sag, dass sie mit der Verbindung nutzbar wäre, Skill `publish-game`, „Connect“). Ohne Bibliothek und ohne Generator ist das der Standard, damit das Spiel trotzdem gut aussieht (`game-kit/look-and-feel.md`, „Drawing your own“) |
 
 Was nicht wählbar ist: Mindestgrößen, Lösungen nur in `puzzles.json`, keine Sackgassen, nicht durch Raten lösbar, keine Texte in Bildern, nichts leuchtet oder bewegt sich von selbst auf Rätseln und Klickflächen.
 

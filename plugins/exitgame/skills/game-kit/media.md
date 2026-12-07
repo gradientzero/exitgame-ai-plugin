@@ -49,15 +49,22 @@ one. If one is connected and the user wants it:
 - Ask for no text, letters or numbers in pictures: the game writes texts itself, so they can be
   translated.
 
-## 3. Drawn by you
+## 3. Made by you
 
-Effects in code: fire, smoke, steam, sparks, light, shadow, the moving surface and level of a
-liquid, sounds made with Web Audio. Also texts and numbers on things, and maths figures drawn
-like chalk or ink on the picture of a thing. Everything else in the scene (objects, vessels,
-frames, backgrounds) is a picture from the library or a generator, by the rules of `make-game`.
-SVG you draw for such things only as a placeholder until the picture comes, or when the game
-chose a drawn look (choice "Gezeichneter Stil" in `make-game`). How to build effects:
-`look-and-feel.md`.
+Always yours: effects in code (fire, smoke, steam, sparks, light, shadow, the moving surface and
+level of a liquid), sounds made with Web Audio, texts and numbers on things, and maths figures
+drawn like chalk or ink on the picture of a thing.
+
+Pictures of things and places you make yourself (SVG, canvas) come last, but they are allowed:
+- when there is neither the library (no connection to the platform) nor a generator, or neither
+  has what the game needs;
+- when the user wants a drawn look (choice "Gezeichneter Stil" in `make-game`);
+- as placeholders until the real pictures come.
+Before you draw, offer the better sources once: the library comes with the connection to the
+platform (skill `publish-game`, "Connect"), a generator with the user's own MCP server. If the
+user goes on without them, draw the whole game in one style and make it look good
+(`look-and-feel.md`, "Drawing your own"). Never mix drawn things into library pictures of
+another style.
 
 ## Write down where each file came from
 

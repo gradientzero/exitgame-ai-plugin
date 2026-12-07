@@ -16,7 +16,8 @@ single-skill pack they lie next to this file, or are missing; then go on without
 1. **Ask** what you do not know yet, in one short message with a default for each: topic and
    subject, age or class, language(s), play time (at most 60 min; 15–30 is a good quick game),
    world and drawing style, hint form and whether the last hint shows the solution, and the
-   choices "Erzähltexte" and "Gezeichneter Stil" (default: no). "Decide yourself" is a valid
+   choices "Erzähltexte" (default: no) and "Gezeichneter Stil" (default: no when the library
+   or a generator is there, yes when neither is). "Decide yourself" is a valid
    answer.
 2. **Plan** into `GAME.md`, short:
    - the frame (who we are, what we want) and per room: what the player sees, the puzzle, **the
@@ -32,7 +33,10 @@ single-skill pack they lie next to this file, or are missing; then go on without
    most 4 things carried at once, every clue in the game, subject content correct (compute it).
    Show the plan to the client in a few lines and go on when they agree.
 3. **Pictures:** one drawing style from the platform library (skill `game-kit`: `library.md`,
-   `media.md`), a generator only if one is connected and the client wants it. Backgrounds per
+   `media.md`), a generator only if one is connected and the client wants it. Neither there, or
+   the client chose "Gezeichneter Stil": make all pictures yourself in one style, with care
+   (`look-and-feel.md`, "Drawing your own"); say once that the library would look richer and
+   that it comes with the connection to the platform. Backgrounds per
    scene, things the player handles as cut-outs. No text or numbers in pictures.
 4. **Build** with the skill `game-kit` (template, format, SDK). Game logic in one file apart
    from the screen code. Interactions as planned, with the physics and motion of the examples.
