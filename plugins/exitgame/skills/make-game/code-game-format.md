@@ -227,7 +227,7 @@ Options: `--port <n>` (default 8790), `--lang <code>` (default: the first manife
 - Every step except `wait` takes `"timeout"` in ms (default 10000, max 60000). The run stops at the first failed step.
 - `language`: optional, default the first manifest language. At most 200 steps. Schema: `$defs.playthrough`.
 
-The doctor warns (`playthrough-invalid`) about a wrong shape, an unknown puzzle id or language, and `answer` on a manual puzzle; a format-2 package without the file gets a tip (`playthrough-missing`). A `scene` id that is not in manifest `scenes` is an error (`playthrough-scene-unknown`); with 2 or more scenes, a scene without a marker is a warning (`playthrough-scene-missing`).
+The doctor warns (`playthrough-invalid`) about a wrong shape, an unknown puzzle id or language, and `answer` on a manual puzzle; a format-2 package without the file gets a tip (`playthrough-missing`). A `scene` id that is not in manifest `scenes` is a warning (`playthrough-scene-unknown`); with 2 or more scenes, a scene without a marker is a warning too (`playthrough-scene-missing`).
 
 **Scenes and the AI studio** (two rules for every game with scenes):
 
