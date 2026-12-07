@@ -24,9 +24,12 @@ Files the user attached to this project or GPT:
    Write the plan into `GAME.md`.
 3. **Write the game.** Player texts only in `texts/<lang>.json`, teacher values in
    `content.json`, answers only in `puzzles.json`, code in `src/` (one file per scene), media in
-   `assets/` loaded with `game.asset(path)`. No files from other sites.
-4. **Playthrough.** Write `tests/playthrough.json`: the steps that finish the game (fill each
-   puzzle's `answer`, click, `expectFinished`).
+   `assets/` loaded with `game.asset(path)`. No files from other sites. Keep the current scene
+   in the saved state (`state.scene`), call `saveState()` before you show a scene, and at the
+   start open the scene from `game.loadState()` (the first scene when there is none).
+4. **Playthrough.** Write `tests/playthrough.json`: the steps that play the whole game (fill
+   each puzzle's `answer`, click, `expectFinished`), with `{ "scene": "<sceneId>" }` right after
+   a `waitFor` on something each scene shows. Every manifest scene gets a marker.
 5. **Check.** If you can run Node 22 or newer: `node tools/doctor.mjs <game-folder>`. Fix every
    `error` and `warning`, run it again until it says `ready to upload`. If you cannot run Node,
    check the rules of `code-game-format.md` by hand and tell the user that the upload runs the

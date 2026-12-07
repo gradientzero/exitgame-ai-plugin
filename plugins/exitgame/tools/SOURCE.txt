@@ -1,2 +1,2 @@
-editor commit: a428752e42bc67be4a21858c3198363dc8a1f87b
-doctor: game-doctor 1.1.0
+editor commit: 0e02b8232fc60f5f56dc6af82920de881b04d484
+doctor: game-doctor 1.2.0

@@ -1,7 +1,9 @@
-/** Scene "start": one answer puzzle. Texts come from texts/<lang>.json, numbers from content.json. */
-export async function startScene(game, root) {
+/**
+ * Scene "start": one answer puzzle. Texts come from texts/<lang>.json, numbers from content.json.
+ * `state` is the game's saved state (src/main.js); `goTo(sceneId)` opens another scene.
+ */
+export async function startScene(game, root, state) {
   const { maxTries } = game.context.content ?? { maxTries: 5 };
-  const state = (await game.loadState()) ?? { tries: 0 };
   root.innerHTML = `<h1></h1><form><input autocomplete="off" /><button></button></form><p></p>`;
   const [title, form, result] = [
     root.querySelector('h1'),

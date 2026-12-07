@@ -42,8 +42,15 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
    game (its setting, mood and title) in the manifest `aspect` (1200×900 for 4:3). Teachers
    pick games by it on the game card and the start page. An SVG you draw is fine; a `webp`,
    `png` or `jpg` too. No answer in it. Keep `poster` in `manifest.json` pointing at it.
-4. **Playthrough.** Write `tests/playthrough.json` with the game: the steps that finish it (fill
-   each puzzle's `answer`, click, `expectFinished`). Keep it up to date when the game changes.
+   **Scenes:** keep the current scene in the saved state (for example `state.scene`) and call
+   `saveState()` before you show a scene. At the start, open the scene from `game.loadState()`,
+   or the first scene when there is none (the template's `goTo` in `src/main.js` does this).
+   A "Continue?" and the AI studio's scene jump both start the game this way.
+4. **Playthrough.** Write `tests/playthrough.json` with the game: the steps that play the whole
+   game (fill each puzzle's `answer`, click, `expectFinished`), with `{ "scene": "<sceneId>" }`
+   right after a `waitFor` on something each scene shows. Every manifest scene gets a marker:
+   the platform keeps the game state there, so the AI studio can start the game in that scene.
+   Keep it up to date when the game changes.
 5. **Check** with the game doctor. It checks the same way the upload does:
 
    ```bash
