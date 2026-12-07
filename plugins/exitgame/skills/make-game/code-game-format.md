@@ -35,6 +35,7 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
   "sdk": [1],
   "entry": "index.html",
   "version": "1.2",
+  "changes": "Harder lock puzzle, new hint in the lab",
   "poster": "assets/poster.webp",
   "aspect": "4:3",
   "scenes": [{ "id": "lab", "name": "Labor" }],
@@ -52,6 +53,7 @@ The files sit at the zip root, not in a sub-folder. `.md` files stay in the sour
 - `sdk`: the game SDK API versions your game speaks. Today `[1]`.
 - `entry`: start page. Default `index.html`.
 - `version`: your own label. The game gets it as `game.context.gameVersion`, so it can migrate an old saved state.
+- `changes`: what this version changed, in a few words (at most 200 characters). The manage page shows it next to `version` in the version list. Set it before every upload; a format-2 package without it gets a tip (`changes-missing`).
 - `poster`: the picture on the game card and the start page (`webp`, `png`, `jpg` or `svg` in `assets/`, in the game's aspect: 1200×900 for 4:3). Not required, but the doctor warns without one (`poster-missing`): a game without it shows an empty card.
 - `aspect`: `4:3` (default, iPad) or `16:9`.
 - `scenes`: names for puzzle `sceneId`, for the teacher's statistics and for the AI studio's "Start at" list (see "Scenes and the AI studio").
@@ -91,7 +93,7 @@ Standard lists (also in the schema as `standardLists`). A value outside them is 
 - `players`: `solo`, `team`, `both`.
 - `gameType`: `escape-room`, `quiz`, `adventure`, `puzzle`, `simulation`.
 
-**The platform is the source of truth.** At every upload, `meta.json` fills only the game fields that are empty on the platform: description, subject, topics, grades, play time, players, game type, tags and authors (authors are kept for exports, never shown). Until the first publish, the `poster` of the latest upload is the game's card picture. The title is never empty (you give one at create time), so the first publish replaces it with the package title (first language, at most 50 characters); later publishes keep the platform title. When a later upload differs from a value set on the platform, the report says "the platform keeps X". The export (download) and the MCP tool `get_game` give you `meta.json` with the current platform values: write it into your folder before you change the game.
+**The platform is the source of truth.** At every upload, `meta.json` fills only the game fields that are empty on the platform: description, subject, topics, grades, play time, players, game type, tags and authors (authors are kept for exports, never shown). Until the first publish, the `poster` of the latest upload is the game's card picture. The title is never empty (you give one at create time), so the first publish replaces it with the package title (first language, at most 50 characters); later publishes keep the platform title. When a later upload differs from a value set on the platform, the report says "the platform keeps X". Teachers can change these values on the game's manage page ("Edit info"). The export (download) and the MCP tool `get_game` give you `meta.json` with the current platform values: write it into your folder before you change the game.
 
 ## texts/&lt;lang&gt;.json
 
