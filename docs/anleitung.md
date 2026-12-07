@@ -62,8 +62,11 @@ Verwaltungsseite des Spiels. Dort klickst du auf „Veröffentlichen“, sobald 
 ## Ein ganzes Escape-Game mit eurem Ablauf
 
 Eure Skills (Storyboard, Interaktion, Hilfen, Szenenliste, Bilder, Bau, Spielprüfung) sind im
-Plugin. Schreib zum Beispiel: „Bau ein Escape-Game zu Brüchen für Klasse 6“. Der Skill
-`escape-game-gesamt` führt dann durch alle Schritte und hält an, wo ihr entscheidet.
+Plugin. Alles beginnt beim Skill `make-game` (früher `escape-game-gesamt`), dem einen Einstieg
+für jedes Spiel. Schreib zum Beispiel: „Bau ein Escape-Game zu Brüchen für Klasse 6, mit dem
+ganzen Ablauf“. `make-game` führt dann durch alle Schritte und hält an, wo ihr entscheidet. Ohne
+„ganzer Ablauf“ fragt er, ob ein Schnellweg in einer Sitzung reicht (`make-game/schnellweg.md`);
+auch dort gelten eure gemeinsamen Vorgaben.
 
 - **Testlink:** Claude lädt jede Runde als neue Version hoch, veröffentlicht sie aber nicht. Ihr
   spielt sie auf der Verwaltungsseite des Spiels an (Vorschau). Dafür braucht ihr ein Konto im
@@ -74,7 +77,7 @@ Plugin. Schreib zum Beispiel: „Bau ein Escape-Game zu Brüchen für Klasse 6�
   Intro-Video.
 - **Technik:** Was sich gegenüber eurem bisherigen Bau ändert (kein `dist/`, keine Prüfsummen,
   Hilfen in `puzzles.json`, KI-Figuren in `characters.json`), steht in
-  `skills/escape-game-gesamt/anlagen/PLATTFORM.md`. Drei Punkte dort brauchen eure
+  `skills/make-game/anlagen/PLATTFORM.md`. Drei Punkte dort brauchen eure
   Bestätigung (Abschnitt „Bitte bestätigen“).
 
 ## Eigene Inhalts-Skills
@@ -82,7 +85,8 @@ Plugin. Schreib zum Beispiel: „Bau ein Escape-Game zu Brüchen für Klasse 6�
 Ein Skill ist eine Textdatei mit Wissen für Claude, zum Beispiel „So schreiben wir Geschichten“
 oder „Gute Rätsel für Klasse 5“. Eure Skills gehören in den Ordner
 `plugins/exitgame/skills/`, ein Unterordner pro Skill, darin eine Datei `SKILL.md`. Nennt sie
-`escape-game-…`: diese Ordner gehören euch. `make-game` und `publish-game` pflegen wir.
+`escape-game-…`: diese Ordner und `make-game` gehören euch. `game-kit` (Technik) und
+`publish-game` pflegen wir.
 
 Jede `SKILL.md` beginnt mit einem kurzen Kopf:
 

@@ -1,6 +1,7 @@
 ---
 name: escape-game-interaktion
-description: Entwirft für ein Mathe-/MINT-Escape-Game (Sek I, iPad) jede Handlung mit Dingen Schritt für Schritt aus Sicht der Spielenden (was man tippt oder zieht, was sich wie bewegt, wie man es zurücknimmt, Sonderfälle), nach einem Musterkatalog, mit einer Probeseite aller Handlungen, die das Team anspielt, bevor gebaut wird.
+description: Schritt im Skill make-game (dort starten). Entwirft für ein Escape-Game (jedes Fach, Schwerpunkt Mathe/MINT, iPad) jede Handlung mit Dingen Schritt für Schritt aus Sicht der Spielenden (was man tippt oder zieht, was sich wie bewegt, wie man es zurücknimmt, Sonderfälle), nach einem Musterkatalog, mit einer Probeseite aller Handlungen, die das Team anspielt, bevor gebaut wird.
+user-invocable: false
 ---
 
 # Interaktionen für Escape Games (Arbeitsfassung v0.1.25)
@@ -10,9 +11,9 @@ Stand 18.11.2026. **v0.1.25, Skillprüfung 18.11.2026:** Sperren ohne Satz der F
 ## Zweck und Stelle in der Kette
 Das Storyboard sagt, **was** passiert („Das Kraut wird abgewogen“). Dieser Skill legt fest, **wie** man es auf dem iPad tut und was man dabei sieht, für jede Handlung mit Dingen: wiegen, gießen, einsetzen, halten, angeln, fangen, öffnen, mitnehmen. Ohne diesen Schritt erfindet der Bau die Handlungen, und das Team merkt erst beim Anspielen, dass sie verwirren (Schütten mit Halten, ein Löffel aus dem Nichts, Kraut, das sich von selbst in ein Säckchen verwandelt).
 
-Kette (Skill escape-game-gesamt): Storyboard → **Interaktion** → Hilfen → Freigabe Storyboard → Szenenliste → … Die Hilfen kommen danach, weil ihre Texte die Handlungen nennen („Legt Häufchen in die rechte Schale“).
+Kette (Skill make-game): Storyboard → **Interaktion** → Hilfen → Freigabe Storyboard → Szenenliste → … Die Hilfen kommen danach, weil ihre Texte die Handlungen nennen („Legt Häufchen in die rechte Schale“).
 
-Was für alle Spiele gilt, steht in den gemeinsamen Vorgaben (Anlage des Skills escape-game-gesamt), vor allem „Bildschirm und Bedienung“ 8–10 (Inventar, Notizbuch, klare Handlungen), „Ton und Bewegung“ (lebendige Welt) und „Inhalt“ 10 (keine Texteinblendungen). Dieser Skill sagt, wie man sie für eine einzelne Handlung umsetzt. Wiederhole die Regeln nicht, wende sie an.
+Was für alle Spiele gilt, steht in den gemeinsamen Vorgaben (Anlage des Skills make-game), vor allem „Bildschirm und Bedienung“ 8–10 (Inventar, Notizbuch, klare Handlungen), „Ton und Bewegung“ (lebendige Welt) und „Inhalt“ 10 (keine Texteinblendungen). Dieser Skill sagt, wie man sie für eine einzelne Handlung umsetzt. Wiederhole die Regeln nicht, wende sie an.
 
 ## Haltung: du bist Profi für Game- und UX-Design
 Du arbeitest wie eine erfahrene Game-Designerin, die Handlungen für Touch-Spiele entwirft und dafür sorgt, dass sie sich gut anfühlen. Dein Maßstab ist nicht „funktioniert“, sondern „spielt sich schön“: Zwei Kinder am iPad wissen ohne Erklärung, was sie tun können, tun es mit einem Handgriff, sehen sofort eine schöne, glaubwürdige Antwort und wollen weiterspielen. Einfach heißt dabei nicht langweilig: wenige, klare Gesten, aber eine Antwort der Welt, die Freude macht.

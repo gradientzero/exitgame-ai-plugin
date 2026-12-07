@@ -47,8 +47,8 @@ A few rules every game follows:
 - After loading, the game works without internet. It loads nothing from other websites.
 - It works with touch and mouse, for example on an iPad.
 
-Full details: [code-game-format.md](plugins/exitgame/skills/make-game/code-game-format.md). A
-small working example: [template/](plugins/exitgame/skills/make-game/template/).
+Full details: [code-game-format.md](plugins/exitgame/skills/game-kit/code-game-format.md). A
+small working example: [template/](plugins/exitgame/skills/game-kit/template/).
 
 ## Examples
 
@@ -66,15 +66,22 @@ Write things like this to the AI:
 
 Tip: stay in one chat while you work on one game. Then the AI remembers what it built.
 
-### A whole escape game, the long way
+### Quick or the full process
 
-The plugin also has the content team's design process for maths and science escape games
-(lower secondary school): storyboard, interactions, graded hints, scene list, images, build
-and an independent review, with stops where people decide. Start it with
-`/exitgame:escape-game-gesamt` or write "Build an escape game about fractions for year 6 with
-the full process". Those skills are in German; Claude talks to you in your language. Pictures
-and sounds come from the editor's library; a media generator such as fal.ai is optional (connect
-it as your own MCP server). Details: [skills/](plugins/exitgame/skills/README.md).
+Every game starts with the skill `make-game`. It asks which way fits:
+
+- **Quick path:** a good game in one session. You answer a few questions, agree to a short
+  plan, and get the finished game.
+- **Full process:** the content team's design process (storyboard, interactions on a test
+  page, graded hints, scene list, images, build, independent review), with stops where people
+  decide. Write for example "Build an escape game about fractions for year 6 with the full
+  process".
+- **Change a game:** attach the zip, name the game, or paste the upload report.
+
+Both ways follow the same rules for how a game looks and plays; you can change a few of them for
+your game (for example a narrator's text). The design skills are in German; the AI talks to you
+in your language. Pictures and sounds come from the editor's library; a media generator such as
+fal.ai is optional (connect it as your own MCP server). Details: [skills/](plugins/exitgame/skills/README.md).
 
 ### Call the skill directly
 
@@ -154,7 +161,8 @@ Do not unzip it first. You then get updates only when you upload a new pack.
 1. Unzip `exitgame-chat-pack-….zip`.
 2. Make a new **Project**, for example "Exit games".
 3. Project settings → **Instructions**: paste all the text from `INSTRUCTIONS.md`.
-4. Under **Files**, add `code-game-format.md`, `game-sdk.md` and `exitgame-files.zip`.
+4. Under **Files**, add `code-game-format.md`, `game-sdk.md`, `schnellweg.md` and
+   `exitgame-files.zip`.
 
 Other chat tools (Gemini, Copilot chat and others): most have projects or custom assistants with
 instructions and files. Do the same there.
@@ -168,7 +176,7 @@ the same skill files. Two steps:
    ```
    npx skills add gradientzero/exitgame-ai-plugin --skill '*'
    ```
-   Pick your tool. Keep all skills: the others need `make-game`. Add `-g` for all your projects. Update later with
+   Pick your tool. Keep all skills: `make-game` uses the others. Add `-g` for all your projects. Update later with
    `npx skills update`.
 2. **Optional, to upload games:** add the connection `https://exitgames-editor.com/mcp`. You log
    in once in the browser.
@@ -306,7 +314,7 @@ neuen Paket.
 
 **ChatGPT:** Entpacke `exitgame-chat-pack-….zip`. Leg ein neues **Projekt** an. Kopiere den Text
 aus `INSTRUCTIONS.md` in die **Anweisungen** des Projekts. Füge unter **Dateien**
-`code-game-format.md`, `game-sdk.md` und `exitgame-files.zip` hinzu. Andere Chat-Tools: genauso
+`code-game-format.md`, `game-sdk.md`, `schnellweg.md` und `exitgame-files.zip` hinzu. Andere Chat-Tools: genauso
 in deren Projekten oder Assistenten.
 
 **Andere KI-Tools (Codex, Copilot, Cursor, OpenCode, Pi, Antigravity und andere):** Skills mit
@@ -318,7 +326,7 @@ Editor beim Hochladen und zeigt dir, was fehlt.
 
 ## What runs where
 
-- The game check (`skills/make-game/tools/doctor.mjs`) and the preview (`skills/make-game/tools/preview.mjs`) run only on your
+- The game check (`skills/game-kit/tools/doctor.mjs`) and the preview (`skills/game-kit/tools/preview.mjs`) run only on your
   computer. The preview opens on `127.0.0.1`, so only you can see it.
 - The connection reads and changes games in your editor account. It cannot publish. You publish
   on the game's manage page.
@@ -327,7 +335,7 @@ Editor beim Hochladen und zeigt dir, was fehlt.
 ## For maintainers
 
 - `scripts/sync-from-editor.sh <editor-checkout>`: copy doctor, preview, template and format docs
-  from the editor repo. `skills/make-game/tools/SOURCE.txt` names the commit.
+  from the editor repo. `skills/game-kit/tools/SOURCE.txt` names the commit.
 - `scripts/build-skill-pack.sh`: build both packs into `dist/`. CI attaches them to release tags.
 - `scripts/smoke-preview.sh` and `scripts/check-skills.mjs`: quick checks. CI runs both on every
   pull request.

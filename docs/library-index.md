@@ -1,6 +1,6 @@
 # Library index
 
-`plugins/exitgame/skills/make-game/library.md` gives agents an overview of the platform
+`plugins/exitgame/skills/game-kit/library.md` gives agents an overview of the platform
 library: what each drawing style looks like and how many pictures each style has per theme.
 Without it, an agent sees only opaque tags (`Stil1` … `Stil16`) and draws its own pictures.
 

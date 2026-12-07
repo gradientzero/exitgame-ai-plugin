@@ -3,10 +3,10 @@
 # status endpoint. Usage: scripts/smoke-preview.sh [game-folder]
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-game="${1:-$root/plugins/exitgame/skills/make-game/template}"
+game="${1:-$root/plugins/exitgame/skills/game-kit/template}"
 log="$(mktemp)"
 
-node "$root/plugins/exitgame/skills/make-game/tools/preview.mjs" "$game" --port 0 >"$log" 2>&1 &
+node "$root/plugins/exitgame/skills/game-kit/tools/preview.mjs" "$game" --port 0 >"$log" 2>&1 &
 pid=$!
 trap 'kill $pid 2>/dev/null || true; rm -f "$log"' EXIT
 

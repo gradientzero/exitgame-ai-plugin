@@ -28,7 +28,7 @@ upload to; never copy an id from this page.
    backgrounds.
 
 When the library has nothing that fits a scene or object the game needs, say so and offer the
-other ways (`media.md`): a generator the user connected, or drawn by you.
+other ways (`media.md`): a generator the user connected, or made by you (last).
 
 ## Drawing styles
 

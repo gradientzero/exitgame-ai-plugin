@@ -1,6 +1,6 @@
 # Anhang Werkzeuge: Arbeitsordner, Stand, Befehle, Messungen, Skripte, Testlink, Video, frische Agenten
 
-Gehört zu `SKILL.md` (escape-game-spielpruefung, Arbeitsfassung v0.4.11, Stand 18.11.2026). Grundlage ist der Bau-Skill `escape-game-bau-frei` und für die Technik die Anlage PLATTFORM.md (Begriffe `dist/` und `dist-test/`: `SKILL.md`, Absatz „Plattform“). `<make-game>` ist der Ordner des Skills `make-game` (neben dem Ordner dieses Skills) mit `tools/doctor.mjs` und `tools/preview.mjs` (Abschnitte „Was du ablieferst“, „Testhilfe“, „Aufbau des Codes“, „Prüfen“). Widerspricht dieser Anhang ihm, ist das eine Lücke (Grundsatz 10).
+Gehört zu `SKILL.md` (escape-game-spielpruefung, Arbeitsfassung v0.4.11, Stand 18.11.2026). Grundlage ist der Bau-Skill `escape-game-bau-frei` und für die Technik die Anlage PLATTFORM.md (Begriffe `dist/` und `dist-test/`: `SKILL.md`, Absatz „Plattform“). `<game-kit>` ist der Ordner des Skills `game-kit` (neben dem Ordner dieses Skills) mit `tools/doctor.mjs` und `tools/preview.mjs` (Abschnitte „Was du ablieferst“, „Testhilfe“, „Aufbau des Codes“, „Prüfen“). Widerspricht dieser Anhang ihm, ist das eine Lücke (Grundsatz 10).
 
 `<id>` ist die Spiel-ID, `<projekt>` der Spielordner `spiele/<id>/` (git-Wurzel des Spiels), `<W>` der Arbeitsordner (frei wählbar außerhalb von `<projekt>`; in den Beispielen `/tmp/pr-<id>`), `<pruef>` der Prüfordner `<W>/spielpruefung/<id>-<JJJJ-MM-DD>` (bei Kurzprüfung `…-kurz`; gibt es den Namen in `<projekt>/spielpruefung/` schon, `-2`, `-3` anhängen). Alle Befehle laufen in `<W>`, nie im Projektordner (dort arbeiten andere Agenten).
 
@@ -13,7 +13,7 @@ mkdir -p <pruef>/{rollen,bilder,skripte,werkzeuge,auszuege}
 
 **Stand** (R1 Schritt 1 legt ihn an, sonst niemand):
 ```
-node <make-game>/tools/doctor.mjs spiel > <pruef>/werkzeuge/doktor.txt     # muss „ready to upload“ melden
+node <game-kit>/tools/doctor.mjs spiel > <pruef>/werkzeuge/doktor.txt     # muss „ready to upload“ melden
 # Spielfassung dist/: was die Plattform ausliefert
 rsync -a --delete --exclude puzzles.json --exclude characters.json --exclude meta.json --exclude 'tests/' --exclude '*.md' spiel/ dist/
 # Hash über spiel/ (gleich im Bericht des Baus, wenn er einen nennt):
@@ -46,7 +46,7 @@ Jede Rolle mit Browser hat ihren eigenen Port und Lauf-Ordner:
 Vorweg je Rolle:
 ```
 export LAUF=/tmp/pr-<id>-r1 PORT=4181; export URL=http://localhost:$PORT/; mkdir -p $LAUF
-node <make-game>/tools/preview.mjs spiel --port $PORT --state $LAUF/state.json > $LAUF/server.txt 2>&1 &   # Testfassung; Stand der Plattform: curl ${URL}__preview/status
+node <game-kit>/tools/preview.mjs spiel --port $PORT --state $LAUF/state.json > $LAUF/server.txt 2>&1 &   # Testfassung; Stand der Plattform: curl ${URL}__preview/status
 ```
 - Befehle aus `pruefung/BEFEHLE.md` immer mit deinem Port. Ein Befehl ohne deinen Port spricht womöglich einen fremden Server an.
 - Was als grün gilt, steht in `BEFEHLE.md`. Fehlt das: Befund an den Bau.

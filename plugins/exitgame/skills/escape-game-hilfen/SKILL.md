@@ -1,6 +1,7 @@
 ---
 name: "escape-game-hilfen"
-description: "Entwirft gestufte Hilfen nach Zech für Mathe- und MINT-Escape-Games (Sek I, iPad): Hilfeform, Freigaben, Prompts für KI-Figuren und Tests, ob man ihnen die Lösung entlocken kann."
+description: "Schritt im Skill make-game (dort starten). Entwirft gestufte Hilfen nach Zech für Escape-Games (jedes Fach, Schwerpunkt Mathe/MINT, iPad): Hilfeform, Freigaben, Prompts für KI-Figuren und Tests, ob man ihnen die Lösung entlocken kann."
+user-invocable: false
 ---
 
 # Hilfen für Escape Games (Arbeitsfassung v0.5.6)
@@ -16,7 +17,7 @@ Jedes Rätsel bekommt Hilfen, die niemanden festsitzen lassen und trotzdem das D
 - schreibt für jede KI-Figur den vollständigen Prompt (Helfer oder Tor),
 - prüft Stufen und Prompts mit frischen Prüfern.
 
-Er arbeitet mit einem Storyboard aus dem Skill „escape-game-storyboard“ oder mit der Beschreibung eines bestehenden Spiels. Er läuft nach dem Skill „escape-game-interaktion“ (Handlungen und Probeseite, die das Team angespielt hat; Skill escape-game-gesamt, Schritt 1b), also zwischen Schritt 5 und Schritt 6 des Skills „escape-game-storyboard“, und nimmt von dort die Bedarfsliste der Hängeprüfung mit, falls es eine gibt. Das Ergebnis kommt ins Storyboard (Abschnitt „Hilfen“; bis dahin steht dort nur „siehe Abschnitt Hilfen“). Danach folgt Schritt 6 des Storyboard-Skills (Widerspruchsprüfung, Ausgabe, Freigabe), dann der Skill „escape-game-szenenliste“ und weiter Bilder, Bau, Intro-Video (Schritt 8b, nur wenn gewählt), Anspielrunden (Schritt 8a) und Spielprüfung (genaue Reihenfolge: Storyboard-Skill, Schritt 6; ganze Kette: Skill escape-game-gesamt).
+Er arbeitet mit einem Storyboard aus dem Skill „escape-game-storyboard“ oder mit der Beschreibung eines bestehenden Spiels. Er läuft nach dem Skill „escape-game-interaktion“ (Handlungen und Probeseite, die das Team angespielt hat; Skill make-game, Schritt 1b), also zwischen Schritt 5 und Schritt 6 des Skills „escape-game-storyboard“, und nimmt von dort die Bedarfsliste der Hängeprüfung mit, falls es eine gibt. Das Ergebnis kommt ins Storyboard (Abschnitt „Hilfen“; bis dahin steht dort nur „siehe Abschnitt Hilfen“). Danach folgt Schritt 6 des Storyboard-Skills (Widerspruchsprüfung, Ausgabe, Freigabe), dann der Skill „escape-game-szenenliste“ und weiter Bilder, Bau, Intro-Video (Schritt 8b, nur wenn gewählt), Anspielrunden (Schritt 8a) und Spielprüfung (genaue Reihenfolge: Storyboard-Skill, Schritt 6; ganze Kette: Skill make-game).
 
 ## 1. Drei Dinge, die eine Hilfe ausmachen
 
@@ -219,7 +220,7 @@ Nie:
 
 Jede Prüfung macht ein frischer Agent; für seinen Auszug gelten die Prüferauszüge des Storyboard-Skills (Schritt 2), auch die Angabe, was vorhanden, aber nicht gezeigt ist. Ohne frische Agenten gilt die Regel aus Schritt 2 des Storyboard-Skills.
 
-**Wann welche Prüfung läuft** (auch beim Nachziehen auf eine neue Skill-Fassung): Ändern sich Stufentexte, Freigaberegeln oder Auslöser, laufen Stufenprüfung (a) für die betroffenen Leitern und immer die Regelprobe (c) mit den Grenzfällen und den Grundregeln aus Abschnitt 3, bevor die Szenenliste entsteht; ändern sich Freigaberegeln, Auslöser, Takt oder Kosten, laufen dazu die Rechnungen (d) neu. Ändert sich die Rollenbeschreibung einer KI-Figur, läuft nach jeder Änderung der Verratstest (b) für die betroffenen Fälle und nach der letzten Änderung einmal mit allen Fällen gegen die endgültige Fassung. Nach dieser letzten Runde wird die Rollenbeschreibung nicht mehr geändert, ohne dass alle Fälle erneut laufen. Ausnahme Anspielrunden (Skill escape-game-gesamt, Schritt 8a): Ändern sich dort Hilfen oder eine Rollenbeschreibung, laufen weder Regelprobe noch Verratstest noch Rechnungen; alles prüft die finale Vollprüfung (Team-Entscheidung 18.11.2026, „Nichts dazwischen heißt nichts dazwischen“).
+**Wann welche Prüfung läuft** (auch beim Nachziehen auf eine neue Skill-Fassung): Ändern sich Stufentexte, Freigaberegeln oder Auslöser, laufen Stufenprüfung (a) für die betroffenen Leitern und immer die Regelprobe (c) mit den Grenzfällen und den Grundregeln aus Abschnitt 3, bevor die Szenenliste entsteht; ändern sich Freigaberegeln, Auslöser, Takt oder Kosten, laufen dazu die Rechnungen (d) neu. Ändert sich die Rollenbeschreibung einer KI-Figur, läuft nach jeder Änderung der Verratstest (b) für die betroffenen Fälle und nach der letzten Änderung einmal mit allen Fällen gegen die endgültige Fassung. Nach dieser letzten Runde wird die Rollenbeschreibung nicht mehr geändert, ohne dass alle Fälle erneut laufen. Ausnahme Anspielrunden (Skill make-game, Schritt 8a): Ändern sich dort Hilfen oder eine Rollenbeschreibung, laufen weder Regelprobe noch Verratstest noch Rechnungen; alles prüft die finale Vollprüfung (Team-Entscheidung 18.11.2026, „Nichts dazwischen heißt nichts dazwischen“).
 
 **a) Stufenprüfung.** Der Prüfer bekommt die Rätsel mit Lösungen und typischen Fehlwegen sowie die Hilfen. Er prüft:
 - Gehört jede Hilfe zur angegebenen Stufe nach Zech?

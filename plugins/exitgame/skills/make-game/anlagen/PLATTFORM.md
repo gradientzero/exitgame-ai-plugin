@@ -2,7 +2,7 @@
 
 Stand 03.12.2026 (gradientzero). Diese Anlage verbindet die Escape-Game-Skills mit der Plattform
 [Exit-Game Editor](https://exitgames-editor.com) und den technischen Skills dieses Plugins
-(`make-game`, `publish-game`). Die Punkte unter „Bitte bestätigen“ sind Vorschläge von
+(`game-kit`, `publish-game`). Die Punkte unter „Bitte bestätigen“ sind Vorschläge von
 gradientzero, noch keine Team-Entscheidungen.
 
 ## Vorrang
@@ -27,7 +27,7 @@ language“).
 ## Technische Grundlage
 
 Ein Spiel ist ein **Code-Spiel im Format 2**. Format, SDK und Werkzeuge stehen im Skill
-`make-game` (`code-game-format.md`, `game-sdk.md`, Vorlage `template/`, Spiel-Doktor
+`game-kit` (`code-game-format.md`, `game-sdk.md`, Vorlage `template/`, Spiel-Doktor
 `tools/doctor.mjs`, lokale Vorschau `tools/preview.mjs`). Lies beide Dokumente, bevor du baust
 oder prüfst. Hochladen und Veröffentlichen: Skill `publish-game` (MCP-Server `exit-games`).
 
@@ -106,9 +106,10 @@ Maßstab bleibt der Eintrag vom 01.11.2026: kein einfacher Weg an die Lösungen.
 
 In dieser Reihenfolge, je Bild oder Klang neu abgewogen:
 1. **Bibliothek der Plattform** (kuratiert, für Spiele freigegeben): mit der MCP-Verbindung
-   `exit-games` suchen und herunterladen (Skill `make-game`, Abschnitt „Media“), nach
-   `spiel/assets/` legen. Gut für Hintergründe, Gegenstände, Figuren und Stimmungsbilder in
-   15 Zeichenstilen; Überblick nach Stil und Thema: `make-game/library.md`. Klänge hat die
+   `exit-games` suchen und herunterladen (Skill `game-kit`, Abschnitt „Media“), nach
+   `spiel/assets/` legen und in `spiel/meta.json` unter `libraryAssets` eintragen (Rückverweis,
+   `game-kit/media.md`). Gut für Hintergründe, Gegenstände, Figuren und Stimmungsbilder in
+   15 Zeichenstilen; Überblick nach Stil und Thema: `game-kit/library.md`. Klänge hat die
    Bibliothek noch nicht (Stand 07.12.2026).
 2. **Externer Bild-, Ton- oder Videogenerator, wenn verbunden** (etwa fal.ai, Replicate oder
    ein anderer Anbieter als eigene MCP-Verbindung des Auftraggebers). Freiwillig: Fehlt er,

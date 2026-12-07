@@ -27,6 +27,10 @@ server) has three tools for it:
 3. `get_asset_file` with `{ gameId, type, assetId }` answers `{ url, fileName, contentType,
    bytes, ... }`. Download it: `curl -o assets/<fileName> "<url>"`. Check `bytes`: one file may
    have at most 25 MB.
+4. Add the file to `libraryAssets` in `meta.json`:
+   `{ "type": "image", "id": "<assetId>", "path": "assets/<fileName>" }`. This is only a back
+   link: the game's page on the platform shows which files came from the library. The game
+   always loads its own copy, so it keeps working when the library changes.
 
 The tools need a game: create it on the platform first (`create_code_game`).
 Never put the library URL into the game. Keep one drawing style per game: pick it from the
@@ -45,12 +49,22 @@ one. If one is connected and the user wants it:
 - Ask for no text, letters or numbers in pictures: the game writes texts itself, so they can be
   translated.
 
-## 3. Drawn by you
+## 3. Made by you
 
-SVG you write, or effects in code (fire, smoke, light, sparkles, sounds made with Web Audio).
-Good for effects on top of pictures, icons, the poster when no picture fits, and placeholders.
-For whole scenes it is the last choice: say to the user that the library or a generator would
-look better. Keep it in the style of the game. How to make a game look alive: `look-and-feel.md`.
+Always yours: effects in code (fire, smoke, steam, sparks, light, shadow, the moving surface and
+level of a liquid), sounds made with Web Audio, texts and numbers on things, and maths figures
+drawn like chalk or ink on the picture of a thing.
+
+Pictures of things and places you make yourself (SVG, canvas) come last, but they are allowed:
+- when there is neither the library (no connection to the platform) nor a generator, or neither
+  has what the game needs;
+- when the user wants a drawn look (choice "Gezeichneter Stil" in `make-game`);
+- as placeholders until the real pictures come.
+Before you draw, offer the better sources once: the library comes with the connection to the
+platform (skill `publish-game`, "Connect"), a generator with the user's own MCP server. If the
+user goes on without them, draw the whole game in one style and make it look good
+(`look-and-feel.md`, "Drawing your own"). Never mix drawn things into library pictures of
+another style.
 
 ## Write down where each file came from
 
