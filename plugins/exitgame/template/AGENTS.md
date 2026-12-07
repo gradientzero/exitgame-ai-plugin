@@ -10,6 +10,7 @@ Read `GAME.md` first: it maps the scenes and where the logic lives.
 - Offline rule: after the load the game must work without a connection. Load pictures, sounds and films with `game.asset(path)`; never load files from other sites.
 - Code goes into `src/` (`src/scenes/<sceneId>.js`), media into `assets/`.
 - Poster: a picture of the game in `assets/` (4:3: 1200×900), set as `poster` in `manifest.json`. The platform shows it on the game card and the start page; replace the placeholder with a picture of your game.
+- Before every upload, raise `version` in `manifest.json` and set `changes` to what this version changed, in a few words (at most 200 characters). The platform shows both in the version list.
 - Check before every upload: `node doctor.mjs .` (from `/vendor/game-doctor/doctor.mjs`).
 - Play it locally: `node preview.mjs .` (from `/vendor/game-doctor/preview.mjs`), then open http://127.0.0.1:8790/.
 - Scenes: keep the current scene in the saved state (`state.scene`) and save it before you show the scene; at the start, resume into the scene from `game.loadState()` (see `goTo` in `src/main.js`).
