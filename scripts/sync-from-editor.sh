@@ -5,7 +5,7 @@
 #   scripts/sync-from-editor.sh <path-to-editor-checkout> [--no-build]
 #
 # Builds @gradientzero/game-doctor in the editor first (needs pnpm there), unless --no-build.
-# Then commit the changes and bump "version" in plugins/exitgame/.claude-plugin/plugin.json.
+# Then commit the changes and bump "version" in plugins/exitgame/.claude-plugin/plugin.json and plugins/exitgame/plugin.json.
 set -euo pipefail
 
 editor="${1:?usage: scripts/sync-from-editor.sh <path-to-editor-checkout> [--no-build]}"
@@ -20,16 +20,16 @@ if [ "${2:-}" != "--no-build" ]; then
   (cd "$editor" && pnpm exec turbo run build --filter=@gradientzero/game-doctor)
 fi
 
-cp "$doctor/dist/doctor.mjs" "$doctor/dist/preview.mjs" "$plugin/tools/"
-rm -rf "$plugin/template"
-cp -R "$doctor/template" "$plugin/template"
+cp "$doctor/dist/doctor.mjs" "$doctor/dist/preview.mjs" "$plugin/skills/make-game/tools/"
+rm -rf "$plugin/skills/make-game/template"
+cp -R "$doctor/template" "$plugin/skills/make-game/template"
 cp "$skills/code-game-format.md" "$plugin/skills/make-game/code-game-format.md"
 cp "$skills/code-scene.md" "$plugin/skills/make-game/game-sdk.md"
 
 # Record where the copy came from, so a reviewer can compare.
 {
   echo "editor commit: $(git -C "$editor" rev-parse HEAD)"
-  echo "doctor: $(node "$plugin/tools/doctor.mjs" "$plugin/template" | head -n 1)"
-} > "$plugin/tools/SOURCE.txt"
+  echo "doctor: $(node "$plugin/skills/make-game/tools/doctor.mjs" "$plugin/skills/make-game/template" | head -n 1)"
+} > "$plugin/skills/make-game/tools/SOURCE.txt"
 
-echo "Synced. $(cat "$plugin/tools/SOURCE.txt" | tr '\n' ' ')"
+echo "Synced. $(cat "$plugin/skills/make-game/tools/SOURCE.txt" | tr '\n' ' ')"

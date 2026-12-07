@@ -74,21 +74,21 @@ Plugin. Schreib zum Beispiel: „Bau ein Escape-Game zu Brüchen für Klasse 6�
   Intro-Video.
 - **Technik:** Was sich gegenüber eurem bisherigen Bau ändert (kein `dist/`, keine Prüfsummen,
   Hilfen in `puzzles.json`, KI-Figuren in `characters.json`), steht in
-  `content-skills/escape-game-gesamt/anlagen/PLATTFORM.md`. Drei Punkte dort brauchen eure
+  `skills/escape-game-gesamt/anlagen/PLATTFORM.md`. Drei Punkte dort brauchen eure
   Bestätigung (Abschnitt „Bitte bestätigen“).
 
 ## Eigene Inhalts-Skills
 
 Ein Skill ist eine Textdatei mit Wissen für Claude, zum Beispiel „So schreiben wir Geschichten“
 oder „Gute Rätsel für Klasse 5“. Eure Skills gehören in den Ordner
-`plugins/exitgame/content-skills/`, ein Unterordner pro Skill, darin eine Datei `SKILL.md`.
-Dieser Ordner gehört euch. Die anderen Ordner (`skills/`, `tools/`, `template/`) pflegen wir.
+`plugins/exitgame/skills/`, ein Unterordner pro Skill, darin eine Datei `SKILL.md`. Nennt sie
+`escape-game-…`: diese Ordner gehören euch. `make-game` und `publish-game` pflegen wir.
 
 Jede `SKILL.md` beginnt mit einem kurzen Kopf:
 
 ```
 ---
-name: raetselideen
+name: escape-game-raetselideen
 description: Ideen für Rätsel in Mathe-Escape-Games. Nutze das, wenn jemand Rätsel plant.
 ---
 ```
@@ -107,8 +107,8 @@ Umlaute. Darunter schreibt ihr den Text ganz normal.
 ### Weg 2: im Browser auf github.com
 
 1. Öffne <https://github.com/gradientzero/exitgame-ai-plugin> und geh in den Ordner
-   `plugins/exitgame/content-skills/`.
-2. Neue Datei: **Add file** → **Create new file**. Tippe als Namen `raetselideen/SKILL.md`
+   `plugins/exitgame/skills/`.
+2. Neue Datei: **Add file** → **Create new file**. Tippe als Namen `escape-game-raetselideen/SKILL.md`
    (der Schrägstrich legt den Ordner an). Bestehende Datei: Datei öffnen → Stift-Symbol.
 3. Unten auf **Commit changes…** klicken, **Create a new branch** wählen, dann
    **Propose changes** und **Create pull request**.

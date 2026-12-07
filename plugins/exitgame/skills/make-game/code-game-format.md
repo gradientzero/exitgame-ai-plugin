@@ -2,7 +2,7 @@
 
 A code game is a whole game made of your own HTML/JS, not of blocks. You upload it as a **zip of one static folder**. The platform checks it, stores it as a new version and shows a report. Machine-readable rules: `/vendor/game-sdk/manifest.schema.json` (JSON schema of every package file, plus `standardLists`). Check a package before you upload it with the game doctor (below).
 
-This page describes **format 2** (`"format": 2`). Format 1 packages still work exactly as before; the doctor gives them a tip to move (see "Format 1" at the end). A starting template is in the plugin (and `packages/game-doctor/template/` in the platform repo): copy it and change it.
+This page describes **format 2** (`"format": 2`). Format 1 packages still work exactly as before; the doctor gives them a tip to move (see "Format 1" at the end). A starting template is in `template/` next to this file (and `packages/game-doctor/template/` in the platform repo): copy it and change it.
 
 ## Folder
 

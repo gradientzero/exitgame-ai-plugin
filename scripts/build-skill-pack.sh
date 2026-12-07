@@ -19,14 +19,12 @@ mkdir -p "$pack" "$chat/files"
 
 # --- claude.ai skill zip ---
 cp "$plugin/skills/make-game/"*.md "$pack/"
-cp -R "$plugin/template" "$plugin/tools" "$pack/"
+cp -R "$plugin/skills/make-game/template" "$plugin/skills/make-game/tools" "$pack/"
 cp "$root/LICENSE" "$pack/"
 # A chat has no local preview (nobody can open a link into the sandbox) and no MCP server.
 rm -f "$pack/tools/SOURCE.txt" "$pack/tools/preview.mjs"
-# In the pack every file sits in the skill folder, not in a plugin.
+# The pack has no preview and no upload skill.
 sed -i.bak \
-  -e 's#${CLAUDE_PLUGIN_ROOT}/skills/make-game/#${CLAUDE_PLUGIN_ROOT}/#g' \
-  -e 's#${CLAUDE_PLUGIN_ROOT}#<skill folder>#g' \
   -e 's#, check it with the game doctor and play it in the local preview\.# and check it with the game doctor.#' \
   -e 's#, check or preview an#, or check an#' \
   -e '/tools\/preview\.mjs`: the local preview/d' \
@@ -54,9 +52,9 @@ find "$out" -name .DS_Store -delete
 cp "$root/skill-pack/INSTRUCTIONS.md" "$plugin/skills/make-game/code-game-format.md" \
   "$plugin/skills/make-game/game-sdk.md" "$plugin/skills/make-game/look-and-feel.md" \
   "$root/LICENSE" "$chat/"
-cp -R "$plugin/template" "$chat/files/template"
+cp -R "$plugin/skills/make-game/template" "$chat/files/template"
 mkdir -p "$chat/files/tools"
-cp "$plugin/tools/doctor.mjs" "$chat/files/tools/"
+cp "$plugin/skills/make-game/tools/doctor.mjs" "$chat/files/tools/"
 find "$chat" -name .DS_Store -delete
 (cd "$chat/files" && zip -qr -X ../exitgame-files.zip template tools)
 rm -rf "$chat/files"

@@ -26,7 +26,8 @@ the skill `make-game` first: the doctor must report no errors.
 
 ## Steps
 
-1. **Check** once more: `node "${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs" <game-folder>`. Note the
+1. **Check** once more: `node "<make-game>/tools/doctor.mjs" <game-folder>`
+   (`<make-game>` is the folder of the skill `make-game`, next to this skill's folder). Note the
    version from the first line (`game-doctor <version>`). On `poster-missing`, make the poster first
    (skill `make-game`, step 3): without it the game card stays empty. Use the local doctor for real games:
    the MCP tool `check_package` takes only small zips (base64 in the request, about 3.9 MB), so

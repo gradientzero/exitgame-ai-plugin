@@ -1,16 +1,17 @@
 # Release
 
 Users get a new plugin version only when `version` in
-`plugins/exitgame/.claude-plugin/plugin.json` changes. Pushing commits without a version bump
+`plugins/exitgame/.claude-plugin/plugin.json` changes. `plugins/exitgame/plugin.json` (Agent
+Plugins format, for other AI tools) must say the same; CI checks it. Pushing commits without a version bump
 changes nothing for them.
 
 ## Steps
 
 1. Sync from the editor when the doctor, preview, template or format docs changed:
-   `scripts/sync-from-editor.sh <path-to-editor-checkout>`. `tools/SOURCE.txt` names the editor
+   `scripts/sync-from-editor.sh <path-to-editor-checkout>`. `skills/make-game/tools/SOURCE.txt` names the editor
    commit and the doctor version.
    Refresh the library index when it is old or the library changed (`docs/library-index.md`).
-2. Bump `version` in `plugin.json` (semver: patch for fixes and text, minor for new skills or a
+2. Bump `version` in both `plugin.json` files (semver: patch for fixes and text, minor for new skills or a
    new doctor, major for a new package format). Do not set `version` in `marketplace.json`.
 3. Open a PR. CI checks the JSON files, validates marketplace and plugin, checks every skill's
    name and description (`scripts/check-skills.mjs`, also the content team's), runs the doctor
