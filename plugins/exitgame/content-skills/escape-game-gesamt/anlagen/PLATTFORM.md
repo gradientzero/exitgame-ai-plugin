@@ -107,7 +107,9 @@ Maßstab bleibt der Eintrag vom 01.11.2026: kein einfacher Weg an die Lösungen.
 In dieser Reihenfolge, je Bild oder Klang neu abgewogen:
 1. **Bibliothek der Plattform** (kuratiert, für Spiele freigegeben): mit der MCP-Verbindung
    `exit-games` suchen und herunterladen (Skill `make-game`, Abschnitt „Media“), nach
-   `spiel/assets/` legen. Gut für Klänge, Musik, Stimmungsbilder, Gegenstände und Platzhalter.
+   `spiel/assets/` legen. Gut für Hintergründe, Gegenstände, Figuren und Stimmungsbilder in
+   15 Zeichenstilen; Überblick nach Stil und Thema: `make-game/library.md`. Klänge hat die
+   Bibliothek noch nicht (Stand 07.12.2026).
 2. **Externer Bild-, Ton- oder Videogenerator, wenn verbunden** (etwa fal.ai, Replicate oder
    ein anderer Anbieter als eigene MCP-Verbindung des Auftraggebers). Freiwillig: Fehlt er,
    läuft die Kette trotzdem. Bedingung wie bisher: gewerbliche Nutzung erlaubt, Bedingungen

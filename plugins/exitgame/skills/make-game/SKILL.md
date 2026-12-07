@@ -18,7 +18,11 @@ Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
   `saveState`, `puzzle.attempt`, hints, `track`, `finish`). It is written for code scenes; in a code game
   the texts come from `texts/<lang>.json`, and `scene.goto` and variables are for code scenes only.
 - `${CLAUDE_PLUGIN_ROOT}/skills/make-game/media.md`: where pictures, sounds and films come from
-  (the platform library, a generator the user connected, or drawn by you).
+  (the platform library first, then a generator the user connected, or drawn by you).
+- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/library.md`: what the platform library holds (drawing
+  styles, themes, counts) and how to pick from it. Read it before you plan the look.
+- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/look-and-feel.md`: the bar for how a game looks,
+  moves and sounds, and how to get there. Read it before you write the game.
 - `${CLAUDE_PLUGIN_ROOT}/template/`: a small game that passes every check. Start from it.
 - `${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs`: the game doctor.
 - `${CLAUDE_PLUGIN_ROOT}/tools/preview.mjs`: the local preview.
@@ -32,11 +36,15 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
    "${CLAUDE_PLUGIN_ROOT}/template" <game-folder>`). Existing game: work in its folder, read its
    `GAME.md` and `AGENTS.md` first.
 2. **Plan** in a few lines: scenes, the puzzle in each scene, its answer, how the player gets to
-   the end. Write the plan into `GAME.md`.
+   the end. Plan the look too: one drawing style, the background of each scene and the things
+   the player touches, from the platform library when the connection is there (`library.md`,
+   `media.md`), plus motion and sounds (`look-and-feel.md`). Write the plan into `GAME.md`.
 3. **Write the game.** Keep the house rules of the format: player texts only in
    `texts/<lang>.json`, teacher values in `content.json`, answers only in `puzzles.json`, code in
    `src/` (one file per scene), media in `assets/` loaded with `game.asset(path)` (where to get them: `media.md`). No files from
-   other sites. For statistics beyond puzzles, hints and the finish (counted without code),
+   other sites. **Make it look like a game:** every scene is a picture of a place with the
+   puzzle in it, things move and answer every tap, and there are sounds. Meet the bar in
+   `look-and-feel.md`; a working game on a plain background is not done. For statistics beyond puzzles, hints and the finish (counted without code),
    declare events in `manifest.json` `events` and send them with `game.track(name, data)`.
    **Poster:** replace the template's placeholder `assets/poster.svg` with a picture of this
    game (its setting, mood and title) in the manifest `aspect` (1200×900 for 4:3). Teachers
@@ -78,6 +86,11 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
    `publish-game`. Without it: zip the folder contents (files at the zip root) and upload the zip
    on the game's page on the platform.
 
+## Look before you upload
+
+Take a screenshot of every scene at the manifest `aspect` and look at each one. Does it meet the
+bar in `look-and-feel.md`? Would a pupil want to play it? Fix what does not.
+
 ## Good puzzles (from the content team's process, short)
 
 - The player always sees what to do next and where to put the answer. A wrong answer gets a
@@ -89,7 +102,7 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
 - Keep the game logic (state, which puzzle opens what) in one file apart from the screen code,
   so a script can check that the game can be won.
 - One look for the whole game: one drawing style, one font family.
-- Play it in the preview at the manifest `aspect` with touch (iPad) before you upload.
+- Play it at the manifest `aspect` with touch (iPad) before you upload.
 
 ## Rules
 
