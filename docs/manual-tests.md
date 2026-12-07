@@ -18,7 +18,7 @@ ChatGPT yet.
       ZIP-Datei." Claude loads the skill (shows "make-game" in the tool use).
 - [ ] Does `node` exist in the sandbox, and is it version 22 or newer? (`node --version`). If
       not: does Claude follow the fallback (check by hand, say so in one line)?
-- [ ] `node <skill folder>/tools/doctor.mjs <game>` runs and says `ready to upload`.
+- [ ] `node <skill-dir>/tools/doctor.mjs <game>` runs and says `ready to upload`.
 - [ ] Claude does not offer the local preview link.
 - [ ] The answer gives a zip to download; files sit at the zip root.
 - [ ] Upload the zip in the editor as a new game: report is OK, the game can be won.

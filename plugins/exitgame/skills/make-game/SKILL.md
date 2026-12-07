@@ -9,23 +9,24 @@ A code game is a folder of static files (HTML, JS, CSS, media) plus a few JSON f
 platform runs it in a sandboxed frame and talks to it through the game SDK. You need Node 22 or
 newer. You do not need an account until you upload.
 
-Files of this skill (`${CLAUDE_PLUGIN_ROOT}` is the folder that holds them):
+Files of this skill. `<skill-dir>` is the folder that holds this `SKILL.md` (in Claude Code:
+`${CLAUDE_SKILL_DIR}`). Use its full path in commands, since you run them from the game folder.
 
-- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/code-game-format.md`: the package format (folder,
+- `<skill-dir>/code-game-format.md`: the package format (folder,
   `manifest.json`, `meta.json`, texts, `content.json`, `puzzles.json`, `tests/playthrough.json`,
   statistics events, limits, offline rule). Read it before you write a file.
-- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/game-sdk.md`: the game SDK API (`connect`, `t`,
+- `<skill-dir>/game-sdk.md`: the game SDK API (`connect`, `t`,
   `saveState`, `puzzle.attempt`, hints, `track`, `finish`). It is written for code scenes; in a code game
   the texts come from `texts/<lang>.json`, and `scene.goto` and variables are for code scenes only.
-- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/media.md`: where pictures, sounds and films come from
+- `<skill-dir>/media.md`: where pictures, sounds and films come from
   (the platform library first, then a generator the user connected, or drawn by you).
-- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/library.md`: what the platform library holds (drawing
+- `<skill-dir>/library.md`: what the platform library holds (drawing
   styles, themes, counts) and how to pick from it. Read it before you plan the look.
-- `${CLAUDE_PLUGIN_ROOT}/skills/make-game/look-and-feel.md`: the bar for how a game looks,
+- `<skill-dir>/look-and-feel.md`: the bar for how a game looks,
   moves and sounds, and how to get there. Read it before you write the game.
-- `${CLAUDE_PLUGIN_ROOT}/template/`: a small game that passes every check. Start from it.
-- `${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs`: the game doctor.
-- `${CLAUDE_PLUGIN_ROOT}/tools/preview.mjs`: the local preview.
+- `<skill-dir>/template/`: a small game that passes every check. Start from it.
+- `<skill-dir>/tools/doctor.mjs`: the game doctor.
+- `<skill-dir>/tools/preview.mjs`: the local preview.
 
 A whole escape game for school (story, puzzles, graded hints, images, independent review): use
 the skill `escape-game-gesamt`. It runs the full design process and uses this skill to build.
@@ -33,7 +34,7 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
 ## Steps
 
 1. **Start.** New game: copy the template into a new folder (`cp -R
-   "${CLAUDE_PLUGIN_ROOT}/template" <game-folder>`). Existing game: work in its folder, read its
+   "<skill-dir>/template" <game-folder>`). Existing game: work in its folder, read its
    `GAME.md` and `AGENTS.md` first.
 2. **Plan** in a few lines: scenes, the puzzle in each scene, its answer, how the player gets to
    the end. Plan the look too: one drawing style, the background of each scene and the things
@@ -62,7 +63,7 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
 5. **Check** with the game doctor. It checks the same way the upload does:
 
    ```bash
-   node "${CLAUDE_PLUGIN_ROOT}/tools/doctor.mjs" <game-folder>
+   node "<skill-dir>/tools/doctor.mjs" <game-folder>
    ```
 
    The first line names the doctor version (for example `game-doctor 1.0.0`); `--json` gives
@@ -72,7 +73,7 @@ the skill `escape-game-gesamt`. It runs the full design process and uses this sk
 6. **Preview** on your computer, without an account and without a connection:
 
    ```bash
-   node "${CLAUDE_PLUGIN_ROOT}/tools/preview.mjs" <game-folder> --port 0
+   node "<skill-dir>/tools/preview.mjs" <game-folder> --port 0
    ```
 
    It runs the doctor, then prints the URL (only your computer can open it). Answers are checked

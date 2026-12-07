@@ -48,7 +48,7 @@ A few rules every game follows:
 - It works with touch and mouse, for example on an iPad.
 
 Full details: [code-game-format.md](plugins/exitgame/skills/make-game/code-game-format.md). A
-small working example: [template/](plugins/exitgame/template/).
+small working example: [template/](plugins/exitgame/skills/make-game/template/).
 
 ## Examples
 
@@ -74,7 +74,7 @@ and an independent review, with stops where people decide. Start it with
 `/exitgame:escape-game-gesamt` or write "Build an escape game about fractions for year 6 with
 the full process". Those skills are in German; Claude talks to you in your language. Pictures
 and sounds come from the editor's library; a media generator such as fal.ai is optional (connect
-it as your own MCP server). Details: [content-skills/](plugins/exitgame/content-skills/README.md).
+it as your own MCP server). Details: [skills/](plugins/exitgame/skills/README.md).
 
 ### Call the skill directly
 
@@ -159,31 +159,33 @@ Do not unzip it first. You then get updates only when you upload a new pack.
 Other chat tools (Gemini, Copilot chat and others): most have projects or custom assistants with
 instructions and files. Do the same there.
 
-### Codex
+### Other AI coding tools
 
-1. Add the connection:
+Codex, GitHub Copilot, Cursor, OpenCode, Pi, Antigravity, Cline, Goose, Amp and most others read
+the same skill files. Two steps:
+
+1. **Skills** (needs [Node.js](https://nodejs.org)). In your project folder:
    ```
-   codex mcp add exit-games --url https://exitgames-editor.com/mcp
-   codex mcp login exit-games
+   npx skills add gradientzero/exitgame-ai-plugin --skill '*'
    ```
-2. Unzip `exitgame-skill-pack-….zip` and put the `make-game` folder into `~/.agents/skills/`.
+   Pick your tool. Keep all skills: the others need `make-game`. Add `-g` for all your projects. Update later with
+   `npx skills update`.
+2. **Optional, to upload games:** add the connection `https://exitgames-editor.com/mcp`. You log
+   in once in the browser.
 
-### Cursor
+| Tool | Connection |
+| --- | --- |
+| Codex | `codex mcp add exit-games --url https://exitgames-editor.com/mcp`, then `codex mcp login exit-games` |
+| OpenCode | `opencode mcp add exit-games --url https://exitgames-editor.com/mcp`, then `opencode mcp auth exit-games` |
+| Pi | `.pi/mcp.json`: `{ "mcpServers": { "exit-games": { "url": "https://exitgames-editor.com/mcp" } } }`, then `pi mcp login exit-games` |
+| Cursor | `.cursor/mcp.json`: `{ "mcpServers": { "exit-games": { "url": "https://exitgames-editor.com/mcp" } } }`. It asks you to log in. |
+| Antigravity | `.agents/mcp_config.json`: `{ "mcpServers": { "exit-games": { "serverUrl": "https://exitgames-editor.com/mcp" } } }` |
+| VS Code (Copilot) | Command Palette → **MCP: Add Server** → **HTTP** → the address, name `exit-games` |
+| Copilot CLI | `.mcp.json`: `{ "mcpServers": { "exit-games": { "type": "http", "url": "https://exitgames-editor.com/mcp" } } }` |
+| Others | Add a remote (HTTP) MCP server with the address above. |
 
-1. Add the connection in `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
-   ```json
-   { "mcpServers": { "exit-games": { "url": "https://exitgames-editor.com/mcp" } } }
-   ```
-   Cursor asks you to log in the first time.
-2. Unzip `exitgame-skill-pack-….zip` and put the `make-game` folder into `.cursor/skills/` in
-   your project.
-
-### VS Code (GitHub Copilot)
-
-1. Open the Command Palette and run **MCP: Add Server**. Pick **HTTP**, enter
-   `https://exitgames-editor.com/mcp` and the name `exit-games`. Log in when VS Code asks.
-2. Unzip `exitgame-skill-pack-….zip` and put the `make-game` folder into `.github/skills/` in
-   your project.
+Tools that install plugins in the open [Agent Plugins](https://agent-plugins.org) format can
+install `plugins/exitgame` instead: it brings the skills and the connection.
 
 The game check needs [Node.js](https://nodejs.org) 22 or newer on your computer. Without it, the
 upload runs the same check and shows you what is missing.
@@ -307,15 +309,16 @@ aus `INSTRUCTIONS.md` in die **Anweisungen** des Projekts. Füge unter **Dateien
 `code-game-format.md`, `game-sdk.md` und `exitgame-files.zip` hinzu. Andere Chat-Tools: genauso
 in deren Projekten oder Assistenten.
 
-**Codex, Cursor, VS Code:** Verbindung und Skill-Ordner wie oben im englischen Teil
-([Set it up](#set-it-up)). Die Befehle sind dieselben.
+**Andere KI-Tools (Codex, Copilot, Cursor, OpenCode, Pi, Antigravity und andere):** Skills mit
+`npx skills add gradientzero/exitgame-ai-plugin --skill '*'` (alle Skills), die Verbindung wie in der Tabelle im
+englischen Teil ([Other AI coding tools](#other-ai-coding-tools)). Die Befehle sind dieselben.
 
 Für die Prüfung brauchst du [Node.js](https://nodejs.org) 22 oder neuer. Ohne Node.js prüft der
 Editor beim Hochladen und zeigt dir, was fehlt.
 
 ## What runs where
 
-- The game check (`tools/doctor.mjs`) and the preview (`tools/preview.mjs`) run only on your
+- The game check (`skills/make-game/tools/doctor.mjs`) and the preview (`skills/make-game/tools/preview.mjs`) run only on your
   computer. The preview opens on `127.0.0.1`, so only you can see it.
 - The connection reads and changes games in your editor account. It cannot publish. You publish
   on the game's manage page.
@@ -324,7 +327,7 @@ Editor beim Hochladen und zeigt dir, was fehlt.
 ## For maintainers
 
 - `scripts/sync-from-editor.sh <editor-checkout>`: copy doctor, preview, template and format docs
-  from the editor repo. `tools/SOURCE.txt` names the commit.
+  from the editor repo. `skills/make-game/tools/SOURCE.txt` names the commit.
 - `scripts/build-skill-pack.sh`: build both packs into `dist/`. CI attaches them to release tags.
 - `scripts/smoke-preview.sh` and `scripts/check-skills.mjs`: quick checks. CI runs both on every
   pull request.

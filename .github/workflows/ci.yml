@@ -20,9 +20,18 @@ jobs:
 
       - name: JSON files parse
         run: |
-          for f in .claude-plugin/marketplace.json plugins/exitgame/.claude-plugin/plugin.json plugins/exitgame/.mcp.json; do
+          for f in .claude-plugin/marketplace.json plugins/exitgame/.claude-plugin/plugin.json plugins/exitgame/.mcp.json plugins/exitgame/plugin.json plugins/exitgame/mcp.json; do
             node -e "JSON.parse(require('fs').readFileSync('$f', 'utf8'))" || { echo "Bad JSON: $f"; exit 1; }
           done
+
+      - name: Both plugin manifests agree (Claude Code and Agent Plugins)
+        run: |
+          node -e '
+            const r = (f) => JSON.parse(require("fs").readFileSync("plugins/exitgame/" + f, "utf8"));
+            const c = r(".claude-plugin/plugin.json"), a = r("plugin.json");
+            const bad = ["name", "version", "description"].filter((k) => c[k] !== a[k]);
+            if (bad.length) { console.error("plugin.json differs from .claude-plugin/plugin.json in: " + bad.join(", ")); process.exit(1); }
+          '
 
       # Pinned: a version older than a few days, like the editor repo's minimumReleaseAge.
       - name: Validate marketplace and plugin
@@ -35,7 +44,7 @@ jobs:
         run: node scripts/check-skills.mjs
 
       - name: Doctor on the template
-        run: node plugins/exitgame/tools/doctor.mjs plugins/exitgame/template
+        run: node plugins/exitgame/skills/make-game/tools/doctor.mjs plugins/exitgame/skills/make-game/template
 
       - name: Preview smoke test
         run: scripts/smoke-preview.sh

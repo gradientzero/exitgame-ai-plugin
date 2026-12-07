@@ -1,15 +1,21 @@
-# Content skills
+# Skills
 
-This folder belongs to the content team. The skills here design escape games for maths and
+Every skill sits in its own folder here (`<name>/SKILL.md`), so every agent tool finds it.
+Technical skills (gradientzero): `make-game` (with `template/` and `tools/`) and `publish-game`.
+All `escape-game-*` skills belong to the content team.
+
+## Content skills
+
+The `escape-game-*` skills design escape games for maths and
 science (lower secondary school, iPad, teams of two): from the brief to the storyboard, the
 interactions, graded hints, the scene list, the images, the build and an independent review.
-They build each game as a code game for the Exit-Game Editor, with the technical skills in
-`../skills/` (`make-game`, `publish-game`).
+They build each game as a code game for the Exit-Game Editor, with the technical skills
+`make-game` and `publish-game`.
 
 Authors: Prof. Dr. Daniel Thurm and team, Universität Siegen (plugin `mathe-escape-games`
 0.3.9, imported 2026-12-03). Adapted to the platform by gradientzero.
 
-The skills are written in German. Claude talks to each user in the user's own language.
+The skills are written in German. The AI talks to each user in the user's own language.
 
 | Skill | What it does |
 |---|---|

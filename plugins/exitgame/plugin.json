@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "exitgame",
+  "version": "0.11.0",
+  "description": "Make code games for the Exit-Game Editor: the content team's escape-game design process (storyboard, hints, images, build, review), format, game SDK, game doctor, local preview, library assets and upload through the platform's MCP server",
+  "author": {
+    "name": "gradientzero"
+  },
+  "homepage": "https://exitgames-editor.com",
+  "repository": "https://github.com/gradientzero/exitgame-ai-plugin",
+  "license": "CC-BY-NC-ND-4.0",
+  "keywords": [
+    "exit-game",
+    "escape-room",
+    "education",
+    "game"
+  ]
+}

@@ -5,12 +5,14 @@
 /.github/                   @gradientzero/gradient0-developers
 /scripts/                   @gradientzero/gradient0-developers
 /skill-pack/                @gradientzero/gradient0-developers
-/plugins/exitgame/skills/   @gradientzero/gradient0-developers
-/plugins/exitgame/tools/    @gradientzero/gradient0-developers
-/plugins/exitgame/template/ @gradientzero/gradient0-developers
-/plugins/exitgame/.mcp.json @gradientzero/gradient0-developers
+/plugins/exitgame/skills/make-game/    @gradientzero/gradient0-developers
+/plugins/exitgame/skills/publish-game/ @gradientzero/gradient0-developers
+/plugins/exitgame/skills/README.md     @gradientzero/gradient0-developers
+/plugins/exitgame/.mcp.json   @gradientzero/gradient0-developers
+/plugins/exitgame/mcp.json    @gradientzero/gradient0-developers
+/plugins/exitgame/plugin.json @gradientzero/gradient0-developers
 /plugins/exitgame/.claude-plugin/ @gradientzero/gradient0-developers
 
 # Content skills: the content team. No owner yet, so no required review.
-/plugins/exitgame/content-skills/
+/plugins/exitgame/skills/escape-game-*/
 /docs/anleitung.md

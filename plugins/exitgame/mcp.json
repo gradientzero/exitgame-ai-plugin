@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "exit-games": {
+      "type": "streamable-http",
+      "url": "https://exitgames-editor.com/mcp"
+    }
+  }
+}

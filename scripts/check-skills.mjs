@@ -1,4 +1,4 @@
-// Check every skill of the plugin (ours in skills/, the content team's in content-skills/).
+// Check every skill of the plugin (all in skills/: ours and the content team's).
 // `claude plugin validate` passes a SKILL.md without front matter, and claude.ai refuses an upload
 // whose name or description breaks these rules. So CI runs this on every change.
 // Usage: node scripts/check-skills.mjs   (exit 1 on any problem)
@@ -10,7 +10,7 @@ const plugin = fileURLToPath(new URL('../plugins/exitgame/', import.meta.url));
 const problems = [];
 let count = 0;
 
-for (const area of ['skills', 'content-skills']) {
+for (const area of ['skills']) {
   for (const entry of readdirSync(join(plugin, area), { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     const where = `${area}/${entry.name}/SKILL.md`;
