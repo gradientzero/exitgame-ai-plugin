@@ -27,6 +27,10 @@ server) has three tools for it:
 3. `get_asset_file` with `{ gameId, type, assetId }` answers `{ url, fileName, contentType,
    bytes, ... }`. Download it: `curl -o assets/<fileName> "<url>"`. Check `bytes`: one file may
    have at most 25 MB.
+4. Add the file to `libraryAssets` in `meta.json`:
+   `{ "type": "image", "id": "<assetId>", "path": "assets/<fileName>" }`. This is only a back
+   link: the game's page on the platform shows which files came from the library. The game
+   always loads its own copy, so it keeps working when the library changes.
 
 The tools need a game: create it on the platform first (`create_code_game`).
 Never put the library URL into the game. Keep one drawing style per game: pick it from the
