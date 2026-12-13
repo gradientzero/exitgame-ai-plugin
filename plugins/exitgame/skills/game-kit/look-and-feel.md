@@ -1,8 +1,8 @@
 # Look and feel: how to build it
 
 What a game shows, how it moves and sounds, and how it answers the player is set by the rules of
-the skill `make-game` (`anlagen/GEMEINSAME-VORGABEN.md`: "Bilder und Figuren", "Ton und
-Bewegung") and the choices of the game (`GAME.md` or storyboard). This file says how to build it
+the skill `make-game` (`anlagen/BAUVORGABEN.md`: "Bilder und Figuren", "Ton und
+Bewegung") and the choices of the game (`GAME.md`). This file says how to build it
 so it runs smoothly, offline and on an iPad.
 
 ## How (all work offline and on an iPad)
@@ -34,8 +34,7 @@ so it runs smoothly, offline and on an iPad.
 
 ## Drawing your own
 
-When the game draws its own pictures (no library, no generator, or the choice "Gezeichneter
-Stil"), it can still look like a game, not like clip art:
+When the game draws its own pictures (no library and no generator), it can still look like a game, not like clip art:
 - **One style for everything:** pick one (flat with soft shadows, paper cut-out, ink and wash,
   low-poly, pixel art, silhouettes against a lit sky) and keep it in every scene and thing.
 - **One palette** of 5–7 colours plus a light and a dark tone; warm light against cool shadow.

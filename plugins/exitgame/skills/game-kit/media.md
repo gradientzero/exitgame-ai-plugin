@@ -58,7 +58,6 @@ drawn like chalk or ink on the picture of a thing.
 Pictures of things and places you make yourself (SVG, canvas) come last, but they are allowed:
 - when there is neither the library (no connection to the platform) nor a generator, or neither
   has what the game needs;
-- when the user wants a drawn look (choice "Gezeichneter Stil" in `make-game`);
 - as placeholders until the real pictures come.
 Before you draw, offer the better sources once: the library comes with the connection to the
 platform (skill `publish-game`, "Connect"), a generator with the user's own MCP server. If the
