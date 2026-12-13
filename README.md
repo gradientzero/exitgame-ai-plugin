@@ -66,22 +66,18 @@ Write things like this to the AI:
 
 Tip: stay in one chat while you work on one game. Then the AI remembers what it built.
 
-### Quick or the full process
+### How a game comes about
 
-Every game starts with the skill `make-game`. It asks which way fits:
+Every game starts with the skill `make-game`. It works like a tutor: it helps you develop your
+own game (from notes and sketches, a rough idea or from scratch), gives feedback and ideas when
+you ask, and keeps your plan at the top of `GAME.md`. Then it builds, checks and uploads the game.
 
-- **Quick path:** a good game in one session. You answer a few questions, agree to a short
-  plan, and get the finished game.
-- **Full process:** the content team's design process (storyboard, interactions on a test
-  page, graded hints, scene list, images, build, independent review), with stops where people
-  decide. Write for example "Build an escape game about fractions for year 6 with the full
-  process".
+- **New game:** write for example "I want to develop an escape game about fractions for year 6".
 - **Change a game:** attach the zip, name the game, or paste the upload report.
 
-Both ways follow the same rules for how a game looks and plays; you can change a few of them for
-your game (for example a narrator's text). The design skills are in German; the AI talks to you
-in your language. Pictures and sounds come from the editor's library; a media generator such as
-fal.ai is optional (connect it as your own MCP server). Details: [skills/](plugins/exitgame/skills/README.md).
+The tutor is written in German; the AI talks to you in your language. Pictures and sounds come
+from the editor's library, from your own drawings or photos, or from a media generator such as
+fal.ai (optional, connect it as your own MCP server). Details: [skills/](plugins/exitgame/skills/README.md).
 
 ### Call the skill directly
 
@@ -161,7 +157,7 @@ Do not unzip it first. You then get updates only when you upload a new pack.
 1. Unzip `exitgame-chat-pack-….zip`.
 2. Make a new **Project**, for example "Exit games".
 3. Project settings → **Instructions**: paste all the text from `INSTRUCTIONS.md`.
-4. Under **Files**, add `code-game-format.md`, `game-sdk.md`, `schnellweg.md` and
+4. Under **Files**, add `code-game-format.md`, `game-sdk.md`, `tutor.md` and
    `exitgame-files.zip`.
 
 Other chat tools (Gemini, Copilot chat and others): most have projects or custom assistants with
@@ -314,7 +310,7 @@ neuen Paket.
 
 **ChatGPT:** Entpacke `exitgame-chat-pack-….zip`. Leg ein neues **Projekt** an. Kopiere den Text
 aus `INSTRUCTIONS.md` in die **Anweisungen** des Projekts. Füge unter **Dateien**
-`code-game-format.md`, `game-sdk.md`, `schnellweg.md` und `exitgame-files.zip` hinzu. Andere Chat-Tools: genauso
+`code-game-format.md`, `game-sdk.md`, `tutor.md` und `exitgame-files.zip` hinzu. Andere Chat-Tools: genauso
 in deren Projekten oder Assistenten.
 
 **Andere KI-Tools (Codex, Copilot, Cursor, OpenCode, Pi, Antigravity und andere):** Skills mit

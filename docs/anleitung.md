@@ -59,26 +59,21 @@ Schlüssel brauchst du nicht.
 Claude lädt das Spiel hoch, aber veröffentlicht es nicht. Claude gibt dir den Link zur
 Verwaltungsseite des Spiels. Dort klickst du auf „Veröffentlichen“, sobald die Prüfung fertig ist.
 
-## Ein ganzes Escape-Game mit eurem Ablauf
+## Ein Escape-Game entwickeln
 
-Eure Skills (Storyboard, Interaktion, Hilfen, Szenenliste, Bilder, Bau, Spielprüfung) sind im
-Plugin. Alles beginnt beim Skill `make-game` (früher `escape-game-gesamt`), dem einen Einstieg
-für jedes Spiel. Schreib zum Beispiel: „Bau ein Escape-Game zu Brüchen für Klasse 6, mit dem
-ganzen Ablauf“. `make-game` führt dann durch alle Schritte und hält an, wo ihr entscheidet. Ohne
-„ganzer Ablauf“ fragt er, ob ein Schnellweg in einer Sitzung reicht (`make-game/schnellweg.md`);
-auch dort gelten eure gemeinsamen Vorgaben.
+Alles beginnt beim Skill `make-game`, dem einen Einstieg für jedes Spiel. Er begleitet dich wie
+ein Tutor: Die Ideen kommen von dir, er fragt nach, gibt Rückmeldung und macht Vorschläge, wenn
+du darum bittest. Den Spielplan hält er oben in `GAME.md` fest. Danach baut er das Spiel, prüft
+es und lädt es hoch. Schreib zum Beispiel: „Ich möchte ein Escape-Game zu Brüchen für Klasse 6
+entwickeln.“
 
-- **Testlink:** Claude lädt jede Runde als neue Version hoch, veröffentlicht sie aber nicht. Ihr
-  spielt sie auf der Verwaltungsseite des Spiels an (Vorschau). Dafür braucht ihr ein Konto im
-  Arbeitsbereich des Spiels.
-- **Veröffentlichen:** erst nach eurer Freigabe 3, genau die geprüfte Version.
-- **Bilder und Klänge:** aus der Bibliothek des Editors. Habt ihr einen Bildgenerator verbunden
-  (zum Beispiel fal.ai als eigene MCP-Verbindung), nutzt Claude ihn auch. Ohne ihn gibt es kein
-  Intro-Video.
-- **Technik:** Was sich gegenüber eurem bisherigen Bau ändert (kein `dist/`, keine Prüfsummen,
-  Hilfen in `puzzles.json`, KI-Figuren in `characters.json`), steht in
-  `skills/make-game/anlagen/PLATTFORM.md`. Drei Punkte dort brauchen eure
-  Bestätigung (Abschnitt „Bitte bestätigen“).
+- **Anspielen:** Claude lädt das Spiel hoch und gibt die Version für dein Team und deine Klassen
+  frei, nicht für die Öffentlichkeit. Du bekommst einen Link zum Anspielen. Die vorige Version
+  bleibt als Rückweg. Öffentlich machst du das Spiel selbst auf der Verwaltungsseite.
+- **Bilder und Klänge:** aus der Bibliothek des Editors, aus eigenen Zeichnungen oder Fotos oder,
+  wenn ihr einen verbunden habt, aus einem Bildgenerator (zum Beispiel fal.ai als eigene
+  MCP-Verbindung).
+- **Standards beim Bauen** für alles, was du nicht festlegst: `skills/make-game/anlagen/BAUVORGABEN.md`.
 
 ## Eigene Inhalts-Skills
 

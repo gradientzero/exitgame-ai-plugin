@@ -4,8 +4,9 @@
 # dist/exitgame-skill-pack-<version>.zip  claude.ai: upload under Customize > Skills. One folder
 #                                         make-game/ (the folder name must match the skill name).
 # dist/exitgame-chat-pack-<version>.zip   ChatGPT and other AI tools: INSTRUCTIONS.md (paste into
-#                                         the project or GPT instructions) plus four files to
-#                                         attach: three docs and exitgame-files.zip.
+#                                         the project instructions) plus four files to attach:
+#                                         three docs and exitgame-files.zip (free ChatGPT: at most
+#                                         five files per project).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 plugin="$root/plugins/exitgame"
@@ -18,20 +19,33 @@ rm -rf "$out"
 mkdir -p "$pack" "$chat/files"
 
 # --- claude.ai skill zip ---
-# One skill named make-game: the technique of game-kit plus the quick path and the shared rules
-# of make-game (the full process needs the other skills and is not in the pack).
+# One skill named make-game: the technique of game-kit as SKILL.md, plus the tutor of make-game
+# (tutor.md), the plan template, the build standards and the movement guide, all in one folder.
 kit="$plugin/skills/game-kit"
 mg="$plugin/skills/make-game"
 cp "$kit/"*.md "$pack/"
 cp -R "$kit/template" "$kit/tools" "$pack/"
-cp "$mg/schnellweg.md" "$mg/anlagen/GEMEINSAME-VORGABEN.md" \
-  "$plugin/skills/escape-game-interaktion/anhang-muster.md" "$root/LICENSE" "$pack/"
+cp "$mg/spielplan-vorlage.md" "$mg/anlagen/BAUVORGABEN.md" "$mg/anlagen/bewegung.md" \
+  "$mg/skripte/teile_freistellen.py" "$root/LICENSE" "$pack/"
+cp -R "$mg/beispiele" "$pack/"
+# tutor.md: the SKILL.md of make-game without its front matter, with a note on what the pack lacks.
+node -e '
+  const fs = require("fs");
+  const [src, dst] = process.argv.slice(1);
+  let s = fs.readFileSync(src, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
+  const note = "> **Im Paket:** Was hier über den Skill `game-kit` steht, steht in `SKILL.md` dieses Ordners; alle genannten Dateien liegen in diesem Ordner. Eine Verbindung zur Plattform (Skill `publish-game`, Bildbibliothek, Hochladen) gibt es im Paket nicht: Übergib das Spiel am Ende als ZIP-Datei, die Person lädt sie selbst hoch.\n\n";
+  s = s.replace(/^(\s*#[^\n]*\n)/, "$1\n" + note);
+  fs.writeFileSync(dst, s);
+' "$mg/SKILL.md" "$pack/tutor.md"
 # A chat has no local preview (nobody can open a link into the sandbox) and no MCP server.
 rm -f "$pack/tools/SOURCE.txt" "$pack/tools/preview.mjs"
 # All files lie next to SKILL.md in the pack.
 sed -i.bak \
-  -e 's#`anlagen/GEMEINSAME-VORGABEN.md`#`GEMEINSAME-VORGABEN.md`#g' \
-  -e 's#`make-game/anlagen/GEMEINSAME-VORGABEN.md`#`GEMEINSAME-VORGABEN.md`#g' \
+  -e 's#`make-game/anlagen/BAUVORGABEN.md`#`BAUVORGABEN.md`#g' \
+  -e 's#`anlagen/BAUVORGABEN.md`#`BAUVORGABEN.md`#g' \
+  -e 's#`anlagen/bewegung.md`#`bewegung.md`#g' \
+  -e 's#`skripte/teile_freistellen.py`#`teile_freistellen.py`#g' \
+  -e 's#`game-kit/\([a-z-]*\.md\)`#`\1`#g' \
   -e 's#the skill `game-kit`#this skill#g' -e 's#skill `game-kit`#this skill#g' \
   "$pack/"*.md
 rm "$pack/"*.md.bak
@@ -47,11 +61,11 @@ node -e '
   };
   s = s.replace(/^---\n[\s\S]*?\n---\n/, "---\nname: make-game\ndescription: Make or change a code game for the Exit-Game Editor (a game of your own HTML/JS, uploaded as a zip) and check it with the game doctor. Use when the user asks to build, change, fix or check an exit game, escape room or code game for the Exit-Game Editor.\n---\n");
   swap(s.slice(s.indexOf("This skill holds only the technique."), s.indexOf("Files of this skill.")),
-    "**What a game is and how it looks and plays** (puzzles, interactions, hints, feedback, pictures,\nmotion, sound): follow `schnellweg.md` (quick path, with the bar a finished game meets) and the\nshared rules `GEMEINSAME-VORGABEN.md` (German); interaction patterns: `anhang-muster.md`. All\nthree lie in this folder.\n\n");
+    "**Start here.** Before you build, guide the person through developing their own game as\n`tutor.md` (German) says: the ideas come from them, you give feedback, and proposals only on\nrequest. Their plan goes at the top of `GAME.md` (template: `spielplan-vorlage.md`). Standards\nfor whatever they left open: `BAUVORGABEN.md`; movement and real physics: `bewegung.md` and\n`beispiele/`. All lie in this folder.\n\n");
   swap("# Game kit: the technical side of a code game", "# Make a code game");
-  swap("the plan comes from `make-game` (scenes, puzzles, interactions, look).", "by `schnellweg.md`, steps 1 and 2.");
-  swap("by the rules of `make-game`\n   (`GEMEINSAME-VORGABEN.md`)", "by `schnellweg.md` and\n   `GEMEINSAME-VORGABEN.md`");
-  swap("Check it against the\nrules of `make-game` and the choices in `GAME.md`.", "Check it against the\nbar in `schnellweg.md` and the choices in `GAME.md`.");
+  swap("the plan comes from `make-game` (scenes, puzzles, interactions, look).", "develop it with the person as `tutor.md` says.");
+  swap("by the rules of `make-game`\n   (`BAUVORGABEN.md`)", "and, where the person left\n   something open, by `BAUVORGABEN.md`");
+  swap("Check it against the\nrules of `make-game` and the choices in `GAME.md`.", "Check it against the\nplan in `GAME.md` and `BAUVORGABEN.md`.");
   fs.writeFileSync(file, s);
 ' "$pack/SKILL.md"
 sed -i.bak -e '/tools\/preview\.mjs`: the local preview/d' "$pack/SKILL.md"
@@ -75,13 +89,14 @@ find "$out" -name .DS_Store -delete
 
 # --- ChatGPT & co. ---
 cp "$root/skill-pack/INSTRUCTIONS.md" "$kit/code-game-format.md" "$kit/game-sdk.md" \
-  "$pack/schnellweg.md" "$root/LICENSE" "$chat/"
+  "$pack/tutor.md" "$root/LICENSE" "$chat/"
 cp -R "$kit/template" "$chat/files/template"
 mkdir -p "$chat/files/tools"
 cp "$kit/tools/doctor.mjs" "$chat/files/tools/"
-cp "$pack/look-and-feel.md" "$pack/GEMEINSAME-VORGABEN.md" "$pack/anhang-muster.md" "$chat/files/"
+cp "$pack/look-and-feel.md" "$pack/BAUVORGABEN.md" "$pack/spielplan-vorlage.md" "$pack/bewegung.md" "$chat/files/"
+cp -R "$pack/beispiele" "$chat/files/"
 find "$chat" -name .DS_Store -delete
-(cd "$chat/files" && zip -qr -X ../exitgame-files.zip template tools look-and-feel.md GEMEINSAME-VORGABEN.md anhang-muster.md)
+(cd "$chat/files" && zip -qr -X ../exitgame-files.zip template tools beispiele look-and-feel.md BAUVORGABEN.md spielplan-vorlage.md bewegung.md)
 rm -rf "$chat/files"
 # ChatGPT custom GPTs take at most 8000 characters of instructions.
 chars="$(node -p "require('fs').readFileSync('$chat/INSTRUCTIONS.md', 'utf8').length")"
