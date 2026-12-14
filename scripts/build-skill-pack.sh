@@ -93,10 +93,10 @@ cp "$root/skill-pack/INSTRUCTIONS.md" "$kit/code-game-format.md" "$kit/game-sdk.
 cp -R "$kit/template" "$chat/files/template"
 mkdir -p "$chat/files/tools"
 cp "$kit/tools/doctor.mjs" "$chat/files/tools/"
-cp "$pack/look-and-feel.md" "$pack/BAUVORGABEN.md" "$pack/spielplan-vorlage.md" "$pack/bewegung.md" "$chat/files/"
+cp "$pack/look-and-feel.md" "$pack/BAUVORGABEN.md" "$pack/spielplan-vorlage.md" "$pack/bewegung.md" "$pack/teile_freistellen.py" "$chat/files/"
 cp -R "$pack/beispiele" "$chat/files/"
 find "$chat" -name .DS_Store -delete
-(cd "$chat/files" && zip -qr -X ../exitgame-files.zip template tools beispiele look-and-feel.md BAUVORGABEN.md spielplan-vorlage.md bewegung.md)
+(cd "$chat/files" && zip -qr -X ../exitgame-files.zip template tools beispiele look-and-feel.md BAUVORGABEN.md spielplan-vorlage.md bewegung.md teile_freistellen.py)
 rm -rf "$chat/files"
 # ChatGPT custom GPTs take at most 8000 characters of instructions.
 chars="$(node -p "require('fs').readFileSync('$chat/INSTRUCTIONS.md', 'utf8').length")"
