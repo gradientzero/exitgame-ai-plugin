@@ -12,8 +12,8 @@ newer. You do not need an account until you upload.
 
 This skill holds only the technique. **What a game is and how it looks and plays** (puzzles,
 interactions, hints, feedback, pictures, motion, sound) comes from the skill `make-game`: start
-there for a new game or a change. Its rules are in `make-game/anlagen/GEMEINSAME-VORGABEN.md`;
-the choices for one game are in its `GAME.md` (quick path) or storyboard (full path).
+there for a new game or a change. Its rules are in `make-game/anlagen/BAUVORGABEN.md`;
+the choices for one game are in its `GAME.md`.
 
 Files of this skill. `<skill-dir>` is the folder that holds this `SKILL.md` (in Claude Code:
 `${CLAUDE_SKILL_DIR}`). Use its full path in commands, since you run them from the game folder.
@@ -45,7 +45,7 @@ Files of this skill. `<skill-dir>` is the folder that holds this `SKILL.md` (in 
    `texts/<lang>.json`, teacher values in `content.json`, answers only in `puzzles.json`, code in
    `src/` (one file per scene), media in `assets/` loaded with `game.asset(path)` (where to get them: `media.md`). No files from
    other sites. Build what the plan says, by the rules of `make-game`
-   (`anlagen/GEMEINSAME-VORGABEN.md`); `look-and-feel.md` says how. For statistics beyond puzzles, hints and the finish (counted without code),
+   (`anlagen/BAUVORGABEN.md`); `look-and-feel.md` says how. For statistics beyond puzzles, hints and the finish (counted without code),
    declare events in `manifest.json` `events` and send them with `game.track(name, data)`.
    **Poster:** replace the template's placeholder `assets/poster.svg` with a picture of this
    game (its setting, mood and title) in the manifest `aspect` (1200×900 for 4:3). Teachers
@@ -111,7 +111,7 @@ rules of `make-game` and the choices in `GAME.md`. Fix what does not hold.
   so a script can check that the game can be won.
 - Make it work with touch and mouse, no hover-only controls. Sizes on the smallest iPad: tap
   targets at least 1 × 1 cm, puzzle inputs and keys 1.5 cm, 2 mm between targets
-  (`GEMEINSAME-VORGABEN.md`, "Bildschirm und Bedienung" 2).
+  (`make-game/anlagen/BAUVORGABEN.md`, "Bildschirm und Bedienung" 2).
 - Honour `prefers-reduced-motion` (less motion, no flashing).
 - Give every element a teacher may want to change (titles, buttons, pictures, inputs) a unique
   `data-id` (or `id`): the platform's AI studio picks elements by it.
