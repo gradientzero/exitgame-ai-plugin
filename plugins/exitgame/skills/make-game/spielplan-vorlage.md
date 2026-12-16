@@ -11,8 +11,8 @@ Der Spielplan steht oben in `GAME.md` des Spiels, in den Worten der Person. Er i
 - Spielzeit:
 - Sprache:
 
-## Welt und Bilder
-- Welt bzw. Ort:
+## Schauplatz und Bilder
+- Wo das Spiel spielt:
 - Bilder aus: <Bibliothek, Generator oder eigene Bilder; Stil>
 - Ton: <was die Person will, auch „kein Ton“>
 

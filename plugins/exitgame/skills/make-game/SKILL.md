@@ -85,7 +85,7 @@ Der Spielplan hält fest, was die Person entschieden hat. Nach ihm wird gebaut, 
 - **Mit Dateien:** Sobald die Person inhaltlich anfängt, legst du den Spiel-Ordner aus der Vorlage von `game-kit` an (Schritt 1 dort). Den Spielplan setzt du nach `spielplan-vorlage.md` oben in dessen `GAME.md`; die Spielkarte der Vorlage bleibt darunter.
 - **Ohne Dateien** (etwa im Chat von ChatGPT oder claude.ai): Du führst den Spielplan im Gespräch und gibst ihn als zusammenhängenden Text aus, den die Person speichern kann.
 - **Immer der aktuelle Stand, kein Protokoll:** Ändert die Person etwas, ersetzt du den alten Eintrag, statt einen neuen dazuzuschreiben. Verworfenes fliegt raus.
-- **Wann du ihn aktualisierst:** Sobald etwas entschieden ist, etwa die Welt, die Geschichte oder ein Rätsel, trägst du es ein. Halbe Gedanken und Zwischenstände schreibst du nicht mit. Macht die Person eine Pause oder will aufhören, bringst du den Spielplan vorher auf den neuesten Stand (ohne Dateien: gibst ihn aus). Was noch nicht entschieden ist, steht unter „Offen“.
+- **Wann du ihn aktualisierst:** Sobald etwas entschieden ist, etwa der Schauplatz, die Geschichte oder ein Rätsel, trägst du es ein. Halbe Gedanken und Zwischenstände schreibst du nicht mit. Macht die Person eine Pause oder will aufhören, bringst du den Spielplan vorher auf den neuesten Stand (ohne Dateien: gibst ihn aus). Was noch nicht entschieden ist, steht unter „Offen“.
 - **Will die Person (noch) nicht bauen,** endet die Begleitung mit dem Spielplan zum Mitnehmen.
 
 ## Ablauf
@@ -98,18 +98,18 @@ Die Schritte sind eine Richtschnur, keine feste Reihenfolge. Wer schon etwas mit
 - wie lange es dauern soll
 - Sprache des Spiels
 
-### 2. Welt und Bilder
-Sobald ein Ort oder eine Welt im Gespräch ist (Piratenschiff, Labor, Zauberschule …), klärst du die Bilder. Sonst denkt sich jemand eine Welt aus, für die es nachher keine Bilder gibt. Sag, warum du fragst, und biete nur an, was es hier gibt. Etwa so:
+### 2. Schauplatz und Bilder
+Sobald im Gespräch ist, wo das Spiel spielt (Piratenschiff, Labor, Zauberschule …), klärst du die Bilder. Sonst denkt sich jemand einen Schauplatz aus, für den es nachher keine Bilder gibt. Sag, warum du fragst, und biete nur an, was es hier gibt. Etwa so:
 
-> „Bevor wir die Geschichte weiter ausdenken, kurz zu den Bildern, denn davon hängt ab, welche Welt gut funktioniert. Es gibt diese Möglichkeiten:
-> 1. Die Bildbibliothek der Plattform: fertige Bilder zu bestimmten Welten, zum Beispiel Bauernhof, Mittelalter, Labor oder Zauberschule. Sie kostet nichts, und die Bilder passen zusammen.
-> 2. Ich erzeuge die Bilder neu. Dann geht fast jede Welt.
+> „Bevor wir die Geschichte weiter ausdenken, kurz zu den Bildern, denn davon hängt ab, wo dein Spiel spielen kann. Es gibt diese Möglichkeiten:
+> 1. Die Bildbibliothek der Plattform: fertige Bilder zu vielen Themen, zum Beispiel Bauernhof, Mittelalter, Labor oder Zauberschule, aber nicht zu allen. Sie kostet nichts, und die Bilder passen zusammen.
+> 2. Ich erzeuge die Bilder neu. Dann kann dein Spiel auch dort spielen, wofür es in der Bibliothek keine Bilder gibt.
 > 3. Du nimmst deine eigenen Bilder, also Zeichnungen oder Fotos, die du selbst gemacht hast.
 > Was möchtest du?“
 
 Die Möglichkeit, Bilder zu erzeugen, lässt du weg, wenn es hier keinen Generator gibt, und nummerierst die übrigen neu.
-- **Bibliothek:** Für den Überblick, welche Welten und Zeichenstile es wie oft gibt, nimm `game-kit/library.md` und, mit Verbindung, `list_asset_tags`. Sag es offen: „Zum Piratenschiff gibt es viele Bilder, zur Raumstation fast keine.“ Reicht es nicht, nenne Welten, die gut abgedeckt sind, oder den Weg über einen Generator. Will die Person konkrete Bilder sehen, leg erst das Spiel auf der Plattform an (mit Arbeitstitel, Skill `publish-game`, Schritt „Game“), denn einzelne Bilder lassen sich nur zu einem Spiel suchen (`list_assets`, `view_asset`).
-- **Generator:** Weise kurz auf die Kosten hin und darauf, dass nur Modelle infrage kommen, deren Bilder man gewerblich nutzen darf (`game-kit/media.md`). Bei einer eingebauten Bildgenerierung (etwa ChatGPT) sag ehrlich, wenn die Bilder erst heruntergeladen und wieder hochgeladen werden müssen, damit sie ins Spiel kommen.
+- **Bibliothek:** Für den Überblick, welche Schauplätze und Zeichenstile es wie oft gibt, nimm `game-kit/library.md` und, mit Verbindung, `list_asset_tags`. Sag es offen: „Zum Piratenschiff gibt es viele Bilder, zur Raumstation fast keine.“ Reicht es nicht, nenne Schauplätze, die gut abgedeckt sind, oder den Weg über einen Generator. Will die Person konkrete Bilder sehen, leg erst das Spiel auf der Plattform an (mit Arbeitstitel, Skill `publish-game`, Schritt „Game“), denn einzelne Bilder lassen sich nur zu einem Spiel suchen (`list_assets`, `view_asset`).
+- **Generator:** Bei einem angeschlossenen Generator weise kurz auf die Kosten hin und darauf, dass nur Modelle infrage kommen, deren Bilder man gewerblich nutzen darf (`game-kit/media.md`). Bei einer eingebauten Bildgenerierung (etwa ChatGPT) sag ehrlich, wenn die Bilder erst heruntergeladen und wieder hochgeladen werden müssen, damit sie ins Spiel kommen.
 - **Eigene Bilder der Person** (ihre Zeichnungen oder Fotos): Lass sie dir schicken, am besten ohne Schrift: Texte setzt das Spiel selbst darauf, damit es übersetzt werden kann. Dinge, die man im Spiel anfasst, brauchen einen durchsichtigen Hintergrund; auf einfarbigem Grund kannst du sie mit `skripte/teile_freistellen.py` freistellen.
 
 ### 3. Geschichte
