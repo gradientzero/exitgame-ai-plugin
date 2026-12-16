@@ -267,6 +267,10 @@ Saving: every `saveState()` is saved at once; in a class session it goes to the 
 
 Restart: a page reload (`location.reload()`, a link to another page) stops the game. To start over, call `game.restart()`: the platform clears the saved state and the puzzle progress and loads your page again. `restart()` loads the page from the network, so it needs a connection: offline the player refuses it with a short message.
 
+Unsolve: `game.puzzle.unsolve(id)` puts a solved puzzle back to unsolved (for example the player took a piece out again). Its tries still count, and it can be solved again. In a class session the teacher's results keep the solve.
+
+Pause: in a class session the teacher can pause the game. The platform then shows an overlay and blocks input, but it cannot stop your own clocks, timers and animations. Do that yourself: `const stop = game.onPause(() => clock.stop())` and `game.onResume(() => clock.start())`; both return an unsubscribe. If the game is paused at the moment you call `onPause`, the callback runs at once.
+
 iPad (Safari): Safari does not use its cache for files the game loads later, and a `<video>` loads its film in parts from the network. So set `src` of pictures, sounds and films to `game.asset(path)`, not to the plain path, if the game must keep working without a connection. Files your page links in its HTML (scripts, styles) are loaded before `connect()` and need nothing.
 
 ## Element ids (AI studio)

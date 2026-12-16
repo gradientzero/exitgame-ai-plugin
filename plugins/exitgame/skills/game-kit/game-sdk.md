@@ -36,6 +36,7 @@ await game.puzzle.report('puzzleId', true); // manual puzzle only: your code che
 await game.puzzle.hints('puzzleId'); // { unlocked: [{ level, text }], next? }
 await game.puzzle.showHint('puzzleId'); // { level, text } of the next unlocked hint, or null
 await game.puzzle.start('puzzleId');
+await game.puzzle.unsolve('puzzleId'); // a solved puzzle is unsolved again (tries still count); can be solved again
 
 game.track('opened-drawer', { drawer: 2 }); // fire-and-forget; code scenes do not store it yet (code games do, EGM-430)
 await game.finish(); // ends the game

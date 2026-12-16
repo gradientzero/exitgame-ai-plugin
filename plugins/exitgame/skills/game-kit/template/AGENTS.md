@@ -7,6 +7,7 @@ Read `GAME.md` first: it maps the scenes and where the logic lives.
 - Puzzles and their answers live only in `puzzles.json`. Never write an answer into another file.
 - Talk to the platform only through the game SDK (`/vendor/game-sdk/game-sdk.js`): saving, puzzles, hints, finish.
 - Statistics: puzzle tries, hints and the finish are counted without code. For more, declare an event in `manifest.json` `events` (fields: `number`, `boolean` or a list of texts, never free text) and send it with `game.track(name, data)`.
+- Pause: in a class session the teacher can pause the game. Stop your clocks, timers and animations in `game.onPause(cb)` and restart them in `game.onResume(cb)`; the platform shows the overlay and blocks input.
 - Offline rule: after the load the game must work without a connection. Load pictures, sounds and films with `game.asset(path)`; never load files from other sites.
 - Code goes into `src/` (`src/scenes/<sceneId>.js`), media into `assets/`.
 - A file copied from the platform library (MCP `get_asset_file`): add `{ "type", "id", "path" }` to `libraryAssets` in `meta.json` (type and assetId from the tool, path in this folder). The game still loads its own copy; the list only links back to the library.
