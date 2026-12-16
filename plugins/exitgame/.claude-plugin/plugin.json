@@ -1,7 +1,7 @@
 {
   "name": "exitgame",
   "displayName": "Exit-Game Editor",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "description": "Develop your own escape game with a tutor that asks, gives feedback and ideas on request, then builds, checks and uploads it as a code game for the Exit-Game Editor (format, game SDK, game doctor, local preview, library assets, upload through the platform's MCP server)",
   "author": {
     "name": "gradientzero"
